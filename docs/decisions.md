@@ -111,3 +111,22 @@ At the end of this stage, `investigator/` had about 1,550 lines, over the 1,200-
 
 - `investigator/` has 1,599 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. No file is over 170. The templates and JSON files come on top: about 750 lines. Any later stage that adds code has to remove some first.
 - The page doesn't show that a question is running, and a double click asks twice. That is P9, which is marked Should.
+
+## Stage 6: one change after the first live answers
+
+- **The change is one line in `prompts/system.md`: give at most four items in `explanation`.** The owner chose it in `runs/eval-before/owner-change.md`. `runs/eval-before/decision.json` holds the evidence, and the commit is `9dbf6d6`.
+- **My reading of the 15 runs agrees with the owner's.** All 8 failures have that one cause. Two more answers, 2-2 and 4-1, also broke the limit in their first report, then met it in the second. So 10 of the 12 answers to questions 1 to 4 ran into it.
+- **The rejected reports were run through the checks afterwards, to look for a second cause.** All 18 pass every check and every rule that code scores, so the item limit was hiding no other failure. A throwaway script did this, and nothing from it was saved as an answer.
+- **An answer that ended without a report fails the wording rules.** The reader saw no explanation, so it can't name a driver or say that no cause is recorded. This covers 3-1, 3-2, 3-3 and 4-3. Each reason says what the rejected reports held, because their wording was sound.
+- **A test checks that the prompt states the same limit as `config.py`.** The number is now in both places, and this mismatch is what caused the failures.
+- **The saved simulated runs keep the earlier prompt.** Their replies are prepared, so the prompt can't affect them, and they still replay.
+
+### Known issues
+
+These came up while reading the runs. None was changed, so that the effect of the one change can be measured.
+
+- After a failed format, the model gets the same request again and isn't told what was wrong. L10 asks for that. Of the 10 answers that broke the item limit, only 2 met it on the second try.
+- All three answers to question 2 follow answer 1-1, because 1-2 and 1-3 ended without a report. They share one first answer, so they are less independent than three separate conversations. If the second set has more first answers to follow, its question 2 isn't an exact match for this one.
+- Answer 5-1 lists something under “what the records can't show” that they can: which September refunds belong to earlier orders. No check covers that.
+- Answer 4-2 suggests checking that a refund on O3 isn't a duplicate. The prompt says not to suggest a possible reason, and this comes close.
+- Answer 4-1 says that O3 has “more than one refund”. The prompt rules out counts in words, and the number filter only finds digits.

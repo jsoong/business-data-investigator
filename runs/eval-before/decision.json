@@ -1,0 +1,12 @@
+{
+ "change": "Told the model, in prompts/system.md, to give at most four items in `explanation`. The limit in the code stays as it is.",
+ "why": "The owner read the first answers and chose this change, and reading all 15 runs gave the same cause. 8 of the 15 answers failed, and each one ended as Invalid report because both of its reports had more than four explanation items. The app enforces that limit, but neither the prompt nor the report schema told the model about it. Two more answers, 2-2 and 4-1, broke it in their first report and met it in the second. Nothing else was wrong: run through the checks and the coded pass rules afterwards, all 18 rejected reports pass everything except the limit. The change should lead to fewer reports rejected for their length, and so fewer answers that end as Invalid report. The second set of runs will show whether it does. All five questions are asked again, as the owner wanted.",
+ "commit": "9dbf6d6",
+ "rerun": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ]
+}
