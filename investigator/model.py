@@ -19,6 +19,9 @@ class RequestRejected(Exception):
     """The API refused the request itself, so sending it again can't help."""
 
 
+ERRORS = {kind.__name__: kind for kind in (ModelUnavailable, RequestRejected)}  # a saved run keeps the name
+
+
 def build_request(system, messages):
     """Every call sends these settings. Only the messages grow."""
     return {
@@ -82,12 +85,7 @@ class ReplayModel(ScriptedModel):
     mode = "replayed"
 
     def __init__(self, exchanges):
-        super().__init__(exchange["reply"] if "reply" in exchange else _saved_error(exchange["error"]) for exchange in exchanges)
-
-
-def _saved_error(error):
-    kinds = {kind.__name__: kind for kind in (ModelUnavailable, RequestRejected)}
-    return kinds[error["type"]](error["message"])
+        super().__init__(exchange["reply"] if "reply" in exchange else ERRORS[exchange["error"]["type"]](exchange["error"]["message"]) for exchange in exchanges)
 
 
 def _translate(error):

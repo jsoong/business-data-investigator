@@ -9,13 +9,12 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from .metrics import DEFINITIONS, MEASURES
-
-MODES = {"live": "Live", "replayed": "Replayed", "simulated": "Simulated"}
+from .metrics import DEFINITIONS
 
 
-def money(cents):
-    return f"{'−' if cents < 0 else ''}${abs(cents) // 100:,}.{abs(cents) % 100:02}"
+def money(cents, plus=""):
+    """Dollars from cents. A change passes “+” as `plus`, so that a rise shows its sign too."""
+    return f"{'−' if cents < 0 else plus if cents else ''}${abs(cents) // 100:,}.{abs(cents) % 100:02}"
 
 
 def period_name(start, end):
@@ -26,13 +25,9 @@ def period_name(start, end):
     return f"{first:%B %Y}" if whole_month else f"the period {first} to {last}"
 
 
-def signed(cents):
-    return f"+{money(cents)}" if cents > 0 else money(cents)
-
-
 TEMPLATES = Environment(loader=FileSystemLoader(Path(__file__).with_name("templates")), autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
-TEMPLATES.filters.update(money=money, signed=signed)
-TEMPLATES.globals.update(modes=MODES, definitions=DEFINITIONS, period_name=period_name)
+TEMPLATES.filters.update(money=money)
+TEMPLATES.globals.update(definitions=DEFINITIONS, period_name=period_name)
 
 
 def fill(template, **values):

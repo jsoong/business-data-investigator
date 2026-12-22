@@ -10,7 +10,7 @@
 <line class="rule" x1="{{ left + 110 }}" x2="{{ left + 150 }}" y1="{{ 30 + (top - end) * scale }}" y2="{{ 30 + (top - end) * scale }}"/>
 {% endif %}
 <rect class="bar{{ " change" if change }}" x="{{ left }}" width="110" y="{{ 30 + (top - [start, end]|max) * scale }}" height="{{ [(end - start)|abs * scale, 1]|max }}"/>
-<text class="amount" x="{{ left + 55 }}" y="{{ 22 + (top - [start, end]|max) * scale }}">{{ (end - start)|signed if change else (end - start)|money }}</text>
+<text class="amount" x="{{ left + 55 }}" y="{{ 22 + (top - [start, end]|max) * scale }}">{{ (end - start)|money("+") if change else (end - start)|money }}</text>
 <text x="{{ left + 55 }}" y="215">{{ label }}</text>
 {% endfor %}
 </svg>

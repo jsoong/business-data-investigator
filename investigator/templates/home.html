@@ -41,7 +41,7 @@
 <div class="scroll"><table>
 <tr><th>Question</th><th>Data</th><th>First answered</th><th>Status</th><th>Saved run</th></tr>
 {% for run in saved %}
-<tr><td><a href="/replay/{{ run.id|urlencode }}">{{ run.question }}</a></td><td>{{ run.data }}</td><td>{{ modes[run.mode] }}, {{ run.asked_at[:10] }}</td><td>{{ run.status }}</td><td>{{ run.id }}</td></tr>
+<tr><td><a href="/replay/{{ run.id|urlencode }}">{{ run.question }}</a></td><td>{{ run.data }}</td><td>{{ run.mode|capitalize }}, {{ run.asked_at[:10] }}</td><td>{{ run.status }}</td><td>{{ run.id }}</td></tr>
 {% endfor %}
 </table></div>
 {% else %}

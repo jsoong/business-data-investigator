@@ -19,9 +19,8 @@ REMOVED = "[number removed]"
 def missing_from(database, report, inherited):
     """What a report lacks before it can be checked, in words. A period with no records needs no totals."""
     recorded = [period for period in _periods(report) if recorded_dates(database, *period)]
-    totals = {_place(item) for item in [*report["figures"], *inherited]}
-    wanted = [(measure, start, end, "total", None) for start, end in recorded for measure in MEASURES]
-    missing = [f"total {measure} from {start} up to {end}" for measure, start, end, *_ in wanted if (measure, start, end, "total", None) not in totals]
+    given = {_place(item) for item in [*report["figures"], *inherited]}
+    missing = [f"total {measure} from {start} up to {end}" for start, end in recorded for measure in MEASURES if (measure, start, end, "total", None) not in given]
     if recorded and not report["figures"]:
         missing.append("at least one figure of its own")
     return missing

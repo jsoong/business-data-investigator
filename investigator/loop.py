@@ -4,14 +4,13 @@ A run is a plain dict and the only state. A follow-up rebuilds its conversation 
 before it, so it works the same after a restart.
 """
 
-import functools
 import hashlib
 import json
 import time
 from datetime import datetime, timezone
 
 from . import config
-from .answer import CHECKED, write_answer
+from .answer import CHECKED, WORDING, write_answer
 from .checks import missing_from, run_checks
 from .metrics import recorded_dates
 from .model import ModelUnavailable, RequestRejected, build_request, last_text
@@ -19,12 +18,6 @@ from .query_tool import QueryTool, file_hash
 from .schemas import read_report
 
 INCOMPLETE, UNAVAILABLE, INVALID_REPORT = "Incomplete", "Model unavailable", "Invalid report"
-CUT_SHORT = {
-    "max_tokens": f"The model's reply was cut off at the limit of {config.MAX_TOKENS:,} tokens.",
-    "refusal": "The model declined to answer.",
-    "model_context_window_exceeded": "The conversation grew too long for the model.",
-    "pause_turn": "The model paused before it finished.",
-}
 
 
 class CannotAsk(Exception):
@@ -60,8 +53,7 @@ def ask(question, model, data=config.DEFAULT_DATA, parents=(), settings=None):
 
     run = _new_run(question, data, model.mode, parent, settings)
     try:
-        lacks = functools.partial(missing_from, database, inherited=inherited)
-        run["report"] = _investigate(model, settings, messages, tool, run["exchanges"], lacks)
+        run["report"] = _investigate(model, settings, messages, tool, run["exchanges"], lambda report: missing_from(database, report, inherited))
         run["figures"], run["checks"] = run_checks(database, run["report"], inherited, tool.log)
         run.update(write_answer(database, run["report"], run["figures"], run["checks"]))
     except Stopped as stop:
@@ -107,7 +99,7 @@ def _investigate(model, settings, messages, tool, exchanges, lacks):
             messages += [said_by_model(reply), {"role": "user", "content": run_queries(reply, tool)}]
             continue
         if stop not in ("end_turn", "schema_enforcement_failed"):
-            raise Stopped(INCOMPLETE, CUT_SHORT.get(stop, f"The model stopped for a reason this app doesn't know: {stop}."))
+            raise Stopped(INCOMPLETE, WORDING.cut_short(stop, config.MAX_TOKENS))
 
         report, problems = read_report(last_text(reply)) if stop == "end_turn" else (None, ["The API couldn't make it match the schema."])
         missing = [] if problems else lacks(report)

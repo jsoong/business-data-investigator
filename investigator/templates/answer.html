@@ -39,7 +39,7 @@
 {% endmacro %}
 {% block title %}{{ run.question }}{% endblock %}
 {% block main %}
-<p><span class="label">{{ modes[run.mode] }}</span> <span class="label{{ " fail" if run.status not in ("Checked", "No records") }}">{{ run.status }}</span>
+<p><span class="label">{{ run.mode|capitalize }}</span> <span class="label{{ " fail" if run.status not in ("Checked", "No records") }}">{{ run.status }}</span>
 <span class="soft">{{ run.data|capitalize }} data · asked {{ (original or run).asked_at[:16]|replace("T", " ") }} UTC</span></p>
 {% if simulated %}
 <p class="warning">This is a simulated run. Its replies were prepared in advance to show what the app does, so no model wrote them.{{ " Its failure is simulated too." if run.status not in ("Checked", "No records") }}</p>
@@ -116,7 +116,7 @@
 {% for measure in ("gross", "refunds") %}<td class="number{{ " starts" if loop.first }}">{% if cell[measure] is none %}–{% else %}<a href="#{{ sources[row.level, row.group, measure, period.start, period.end] }}">{{ cell[measure]|money }}</a>{% endif %}</td>{% endfor %}
 <td class="number">{{ "–" if cell.net is none else cell.net|money }}</td>
 {% endfor %}
-{% for measure in ("gross", "refunds", "net") if answer.compared %}<td class="number{{ " starts" if loop.first }}">{{ "–" if row.change[measure] is none else row.change[measure]|signed }}</td>{% endfor %}
+{% for measure in ("gross", "refunds", "net") if answer.compared %}<td class="number{{ " starts" if loop.first }}">{{ "–" if row.change[measure] is none else row.change[measure]|money("+") }}</td>{% endfor %}
 </tr>
 {% endfor %}
 </table></div>

@@ -11,6 +11,12 @@
 
 {% macro customer(who, measure, change, total) %}{% if change|abs > total|abs %}{{ who }}’s {{ names[measure] }} {{ moved(change) }}; the total {{ moved(total) }}.{% else %}{{ who }} accounts for {{ change|abs|money }} of the {{ total|abs|money }} {{ "rise" if total > 0 else "fall" }} in {{ names[measure] }}.{% endif %}{% endmacro %}
 {% macro order(which, held, total, period) %}Order {{ which }} holds {{ held|money }} of the {{ total|money }} refunded in {{ period }}.{% endmacro %}
+{% macro cut_short(stop, tokens) %}{{ {
+  "max_tokens": "The model's reply was cut off at the limit of {:,} tokens.".format(tokens),
+  "refusal": "The model declined to answer.",
+  "model_context_window_exceeded": "The conversation grew too long for the model.",
+  "pause_turn": "The model paused before it finished.",
+}.get(stop, "The model stopped for a reason this app doesn't know: " ~ stop ~ ".") }}{% endmacro %}
 {% macro nothing(periods) %}Nothing is recorded in {{ periods|map(attribute="name")|join(" or ") }}.{% endmacro %}
 {% macro one_day(period) %}Every record in {{ period.name }} is dated {{ period.first_record }}, so the data may cover only part of it.{% endmacro %}
 {% macro gap(level, left_out) %}The {{ level.level }}s shown leave out {{ level.gap|money }} of {{ level.measure }} in {{ period_name(level.start, level.end) }}: {{ left_out|join(", ") }}.{% endmacro %}

@@ -13,9 +13,7 @@ from .loop import run_queries, said_by_model
 from .model import LiveModel, ModelUnavailable, RequestRejected, build_request, last_text
 from .query_tool import QueryTool
 from .schemas import read_report
-
-SAVED = config.RUNS / "live-check.json"
-QUESTION = "Why did net sales change from August to September 2026?"
+from .simulate import QUESTION
 
 
 def check(model, record):
@@ -44,7 +42,7 @@ def check(model, record):
     return None
 
 
-def main(model=None, saved=SAVED):
+def main(model=None, saved=config.RUNS / "live-check.json"):
     sys.stdout.reconfigure(encoding="utf-8")
     record = {"model": config.MODEL_ID, "effort": config.EFFORT, "requests": [], "replies": [], "report": None}
     try:
