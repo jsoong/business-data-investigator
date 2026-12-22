@@ -1,5 +1,5 @@
 {
-  "clock_minutes": 15.2,
+  "clock_minutes": 39.2,
   "usage_limit_wait_minutes": 0.0,
   "stages": [
     {
@@ -56,6 +56,30 @@
       "repairs": 0,
       "commits": 2,
       "live_steps": [],
+      "answers_set_aside": [],
+      "unmet": [],
+      "reason": null
+    },
+    {
+      "stage": "engine",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "xhigh",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort xhigh --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-04-engine",
+      "clock_minutes": 24.1,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 7,
+      "live_steps": [
+        {
+          "command": "python -m investigator demo",
+          "exit": 0,
+          "last_line": "Checked: Refunds rose $20.00 in September 2026, to $30.00. Net sales fell from $90.00 to $70.00, and gross stayed at $100.00.",
+          "at": "2026-12-22T13:07:16-05:00"
+        }
+      ],
       "answers_set_aside": [],
       "unmet": [],
       "reason": null
