@@ -71,19 +71,24 @@ def all_runs():
     return [run_id(path) for path in sorted(config.RUNS.rglob("*.json")) if "exchanges" in json.loads(path.read_text(encoding="utf-8"))]
 
 
-def replay(run):
-    """Ask a saved question again with its saved replies, and return each (field, saved value, new value) that differs.
+def rerun(run):
+    """Ask a saved question again with its saved replies. Return the new conversation, and each (field, saved value, new value) that differs.
 
     Every query and check runs again. The runs it follows go first, because it can cite their queries.
     """
     fresh = []
+    for saved in conversation(run):
+        again = ask(saved["question"], ReplayModel(saved["exchanges"]), saved["data"], fresh, saved["exchanges"][0]["request"])
+        fresh.append({**again, "id": saved["id"], "code_version": code_version()})
+    return fresh, list(_differences(_compared(saved), _compared(fresh[-1])))
+
+
+def replay(run):
+    """What differs when a saved run is replayed. A replay that can't run is a difference too."""
     try:
-        for saved in conversation(run):
-            again = ask(saved["question"], ReplayModel(saved["exchanges"]), saved["data"], fresh, saved["exchanges"][0]["request"])
-            fresh.append({**again, "id": saved["id"]})
+        return rerun(run)[1]
     except (BadData, CannotAsk) as error:
         return [("replay", "worked", str(error))]
-    return list(_differences(_compared(saved), _compared(fresh[-1])))
 
 
 def _compared(run):

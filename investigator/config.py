@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "runs"
+DOCS = ROOT / "docs"
+EXPECTED = ROOT / "expected"
 SYSTEM_PROMPT = ROOT / "prompts" / "system.md"
 
 DATABASES = {

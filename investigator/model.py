@@ -50,11 +50,12 @@ class LiveModel:
     def reply(self, request):
         """Return the API's reply as a plain dict that can be saved and sent back unchanged."""
         try:
-            return self._connect().messages.create(**request).to_dict(mode="json")
+            return self.connect().messages.create(**request).to_dict(mode="json")
         except anthropic.APIError as error:
             raise _translate(error) from error
 
-    def _connect(self):
+    def connect(self):
+        """The API client. Raises ModelUnavailable if there is no key."""
         key = os.environ.get(config.API_KEY_NAME, "").strip()
         if not key:  # without this, the SDK looks for other sign-ins, then raises a plain TypeError
             raise ModelUnavailable(f"No API key. Set {config.API_KEY_NAME} to ask a live question.")

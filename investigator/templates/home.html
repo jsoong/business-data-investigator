@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set home = true %}
+{% set suggestions = [
+  ("Why did net sales change from August to September 2026?", "seed"),
+  ("Which segments and customers were behind the change in net sales from August to September 2026?", "extended"),
+  ("What drove the change in net sales from July to August 2026?", "extended"),
+  ("Why did customers ask for more refunds in September 2026?", "seed"),
+  ("What were sales in September 2026?", "seed"),
+] %}
+{% set datasets = {"seed": "Supplied data: August and September 2026", "extended": "Extended data: July to 1 October 2026, with three more customers"} %}
+{% block main %}
+<h1>Why did sales change?</h1>
+<p>Ask about net sales, gross sales or refunds. A Claude model looks into it with read-only queries, and code checks every figure before you see it.</p>
+<form method="post" action="/ask">
+<label for="question">Your question</label>
+<textarea id="question" name="question" rows="2" required>{{ question }}</textarea>
+<fieldset>
+<legend>Data to use</legend>
+{% for name, about in datasets.items() %}
+<label><input type="radio" name="data" value="{{ name }}"{{ " checked" if name == data }}> {{ about }}</label>
+{% endfor %}
+</fieldset>
+<button>Ask</button>
+{% if has_key %}
+<p class="soft">A new question is answered <b>Live</b>, and the page waits until the answer is ready.</p>
+{% else %}
+<p class="warning">No API key is set, so a new question will end as Model unavailable. Set <code>{{ key_name }}</code> and start the page again. The saved answers below need no key.</p>
+{% endif %}
+</form>
+
+<h2>Suggested questions</h2>
+<ul>
+{% for text, name in suggestions %}
+<li><a href="/?question={{ text|urlencode }}&amp;data={{ name }}">{{ text }}</a> <span class="soft">{{ name }} data</span></li>
+{% endfor %}
+</ul>
+
+<h2>Saved answers</h2>
+{% if saved %}
+<p>Opening one <b>replays</b> it: the model’s saved replies are used again, and every query and check runs again on the data here.</p>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Data</th><th>First answered</th><th>Status</th><th>Saved run</th></tr>
+{% for run in saved %}
+<tr><td><a href="/replay/{{ run.id|urlencode }}">{{ run.question }}</a></td><td>{{ run.data }}</td><td>{{ modes[run.mode] }}, {{ run.asked_at[:10] }}</td><td>{{ run.status }}</td><td>{{ run.id }}</td></tr>
+{% endfor %}
+</table></div>
+{% else %}
+<p>There are none yet.</p>
+{% endif %}
+{% endblock %}

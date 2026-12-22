@@ -11,7 +11,7 @@ from investigator import config
 from investigator.checks import NumberFilter
 from investigator.loop import CannotAsk, ask
 from investigator.model import LiveModel, ScriptedModel
-from investigator.simulate import AUGUST, JULY, SEPTEMBER, call, figure, query, reply, report
+from scripted import AUGUST, JULY, SEPTEMBER, call, figure, query, reply, report
 
 JUNE, OCTOBER = ("2026-06-01", "2026-07-01"), ("2026-10-01", "2026-11-01")
 BOTH = [AUGUST, SEPTEMBER]

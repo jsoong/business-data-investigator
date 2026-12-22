@@ -11,7 +11,7 @@ from investigator import config
 from investigator.loop import ask
 from investigator.model import ScriptedModel
 from investigator.query_tool import run_query
-from investigator.simulate import AUGUST, JULY, SEPTEMBER, figure, query, report
+from scripted import AUGUST, JULY, SEPTEMBER, figure, query, report
 
 KEY = json.loads((config.ROOT / "expected" / "answer_key.json").read_text(encoding="utf-8"))
 MONTHS = {"2026-07": JULY, "2026-08": AUGUST, "2026-09": SEPTEMBER}

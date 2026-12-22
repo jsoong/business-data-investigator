@@ -11,7 +11,8 @@ from investigator import config, store
 from investigator.cli import DEMO, main
 from investigator.loop import ask
 from investigator.model import LiveModel, ModelUnavailable, ScriptedModel
-from investigator.simulate import AUGUST, BOTH, QUESTION, SCENARIOS, SEED_REPORT, SEPTEMBER, TOTALS, figures, query, report
+from investigator.simulate import SCENARIOS
+from scripted import AUGUST, BOTH, QUESTION, SEED_REPORT, SEPTEMBER, TOTALS, figures, query, report
 
 SEGMENTS = query(
     "SELECT substr(r.refund_date, 1, 7) AS month, c.segment, SUM(r.amount_cents) AS refunds_cents FROM refunds r JOIN orders USING (order_id) JOIN customers c USING (customer_id) GROUP BY 1, 2"
@@ -25,13 +26,6 @@ OUTAGE = ModelUnavailable("The API is having an outage (529): busy")
 @pytest.fixture(autouse=True)
 def no_key(monkeypatch):
     monkeypatch.delenv(config.API_KEY_NAME, raising=False)
-
-
-@pytest.fixture
-def runs(tmp_path, monkeypatch):
-    """An empty runs folder."""
-    monkeypatch.setattr(config, "RUNS", (tmp_path / "runs").resolve())
-    return config.RUNS
 
 
 @pytest.fixture

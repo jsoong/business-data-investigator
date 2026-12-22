@@ -8,7 +8,7 @@ import pytest
 from investigator import config
 from investigator.loop import CannotAsk, ask
 from investigator.model import ModelUnavailable, RequestRejected, ScriptedModel, build_request
-from investigator.simulate import AUGUST, SEPTEMBER, call, figure, query, reply, report
+from scripted import AUGUST, SEPTEMBER, call, figure, query, reply, report
 
 QUESTION = "Why did net sales change from August to September 2026?"
 MONTHS = "WITH m(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) "

@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% set answer = run.answer or {} %}
+{% set checked = run.status == "Checked" %}
+{% set levels = {"segment": "By segment", "customer": "By customer", "order": "By order"} %}
+{% set query_words = {
+  "worked": "Worked", "no_rows": "Worked, with no rows", "cut_off": "Cut off", "failed": "Failed",
+  "refused": "Refused", "timed_out": "Timed out", "over_limit": "Over the limit, so not run"} %}
+{% set check_words = {
+  "Match": "Each figure is in the result of the query it cites.",
+  "Recalculate": "Code works out the same figure from the raw rows, without SQL.",
+  "Add up": "The groups in each breakdown add up to the total, or the answer says what it leaves out.",
+  "Counts and rates": "Each count or rate is in the result of the query it cites. It is traced, not recalculated."} %}
+{% set no_answer = {
+  "Incomplete": "No answer: the question stopped before there was a report that could be checked.",
+  "Model unavailable": "No answer: the model is unavailable. No saved answer is shown in its place.",
+  "Invalid report": "No answer: the model’s report was in the wrong format twice, so none of its figures are shown."} %}
+{% macro from(query) %}<a href="#{{ query }}">{{ query }}</a>{% endmacro %}
+{% macro query_log(queries) %}
+{% for query in queries %}
+<details id="{{ query.query_id }}">
+<summary><b>{{ query.query_id }}</b> · <span{% if query.status not in ("worked", "no_rows") %} class="fail"{% endif %}>{{ query_words[query.status] }}</span> · <span class="soft">Model’s note, not checked:</span> {{ query.purpose }}</summary>
+<pre>{{ query.sql }}</pre>
+{% if query.error %}
+<p class="fail">{{ query.error }}</p>
+{% endif %}
+{% if query.columns %}
+<div class="scroll"><table>
+<tr>{% for column in query.columns %}<th>{{ column }}</th>{% endfor %}</tr>
+{% for row in query.rows %}
+<tr>{% for value in row %}<td{% if value is number %} class="number"{% endif %}>{{ "(blank)" if value is none else value }}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% endif %}
+</details>
+{% else %}
+<p>No query ran.</p>
+{% endfor %}
+{% endmacro %}
+{% block title %}{{ run.question }}{% endblock %}
+{% block main %}
+<p><span class="label">{{ modes[run.mode] }}</span> <span class="label{{ " fail" if run.status not in ("Checked", "No records") }}">{{ run.status }}</span>
+<span class="soft">{{ run.data|capitalize }} data · asked {{ (original or run).asked_at[:16]|replace("T", " ") }} UTC</span></p>
+{% if run.mode == "simulated" or original and original.mode == "simulated" %}
+<p class="warning">This is a simulated run. Its replies were prepared in advance to show what the app does, so no model wrote them{{ " and its failure is simulated too" if not checked }}.</p>
+{% endif %}
+{% if original %}
+<p class="soft">The model’s replies are the saved ones. Every query and check ran again just now{{ ", and the results are the same as before" if not differences }}.</p>
+{% endif %}
+{% if differences %}
+<p class="warning fail">This replay differs from the saved run in: {{ differences|join(", ") }}.</p>
+{% endif %}
+<h1>{{ run.question }}</h1>
+{% for before in earlier %}
+<p class="soft">Follows: {% if exported %}{{ before.question }}{% else %}<a href="/{{ "replay" if original else "run" }}/{{ before.id|urlencode }}">{{ before.question }}</a>{% endif %}</p>
+{% endfor %}
+<p class="headline">{{ answer.headline or no_answer[run.status] }}</p>
+{% if not answer %}
+<p>{{ run.reason }}</p>
+{% endif %}
+
+{% if answer and run.status != "No records" %}
+{% if checked %}
+<p class="soft">Code wrote this from checked figures. The totals come from {% for query in total_queries %}{{ from(query) }}{{ ", " if not loop.last }}{% endfor %}. Net and every change are worked out by code.</p>
+{% endif %}
+<p>{% if answer.metric == "net" %}“Sales” here means <b>net sales</b>: gross sales minus refunds.{% else %}This answer is about <b>{{ "gross sales" if answer.metric == "gross" else "refunds" }}</b>. Net sales are gross sales minus refunds.{% endif %} Gross counts orders by order date, and refunds count by refund date. Amounts are in US dollars.</p>
+<ul>
+{% for period in answer.periods %}
+<li>{{ period.name|replace("the period ", "") }}: {% if period.first_record %}records dated {{ period.first_record }} to {{ period.last_record }}{% else %}nothing is recorded{% endif %}</li>
+{% endfor %}
+</ul>
+{% for note in answer.notes %}
+<p class="warning">{{ note }}</p>
+{% endfor %}
+{% endif %}
+
+{% if answer.failures %}
+<h2>What failed</h2>
+<div class="scroll"><table>
+<tr><th>Check</th><th>Figure</th><th class="number">The model reported</th><th class="number">Code worked out</th></tr>
+{% for failure in answer.failures %}
+<tr><td class="fail">{{ failure.check }}</td><td>{{ failure.what }}</td><td class="number">{{ failure.reported }}</td><td class="number">{{ failure.recalculated }}</td></tr>
+{% endfor %}
+</table></div>
+{% endif %}
+
+{% if checked %}
+<h2>{{ "Where the change came from" if answer.compared else "What the records show" }}</h2>
+<ul>
+{% for item in answer.explanation %}
+<li>{{ item.sentence }}</li>
+{% endfor %}
+</ul>
+<p class="soft">The model wrote these sentences. Numbers removed from its sentences: {{ answer.numbers_removed }}.</p>
+{% if answer.drivers %}
+<ul>
+{% for driver in answer.drivers %}
+<li>{{ driver.text }} <span class="soft">({% if driver.note %}{{ driver.note }}{% else %}from {{ from(sources[driver.level, driver.group, driver.measure, last_start]) }}{% endif %})</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if steps %}
+{% include "chart.html" %}
+<p class="soft">From the first period’s net sales to the last’s. A rise in refunds lowers net sales, so it counts as a minus here. Code worked out these steps from the totals above.</p>
+{% endif %}
+<div class="scroll"><table>
+<caption>An amount with a link opens the query it came from. Net and change are worked out by code.</caption>
+<tr><th rowspan="2">Group</th>{% for period in answer.periods %}<th class="starts" colspan="3">{{ period.name|replace("the period ", "") }}</th>{% endfor %}{% if answer.compared %}<th class="starts" colspan="3">Change</th>{% endif %}</tr>
+<tr>{% for _ in range(answer.periods|length + (1 if answer.compared else 0)) %}<th class="number starts">Gross</th><th class="number">Refunds</th><th class="number">Net</th>{% endfor %}</tr>
+{% for row in answer.table %}
+{% if row.level in levels and loop.previtem.level != row.level %}
+<tr class="level"><th colspan="{{ 4 + 3 * answer.periods|length }}">{{ levels[row.level] }}</th></tr>
+{% endif %}
+<tr{% if row.level == "total" %} class="total"{% endif %}><th>{{ row.group or "Total" }}</th>
+{% for cell in row.amounts %}{% set start = answer.periods[loop.index0].start %}
+{% for measure in ("gross", "refunds") %}<td class="number{{ " starts" if loop.first }}">{% if cell[measure] is none %}–{% else %}<a href="#{{ sources[row.level, row.group, measure, start] }}">{{ cell[measure]|money }}</a>{% endif %}</td>{% endfor %}
+<td class="number">{{ "–" if cell.net is none else cell.net|money }}</td>
+{% endfor %}
+{% for measure in ("gross", "refunds", "net") if answer.compared %}<td class="number{{ " starts" if loop.first }}">{{ "–" if row.change[measure] is none else row.change[measure]|signed }}</td>{% endfor %}
+</tr>
+{% endfor %}
+</table></div>
+{% if has_gaps %}
+<p class="soft">– means that the model didn’t report this amount{{ ", or that nothing is recorded for the period" if answer.periods|rejectattr("first_record")|list }}.</p>
+{% endif %}
+{% if answer.counts %}
+<h3>Counts and rates</h3>
+<ul>
+{% for count in answer.counts %}
+<li>{{ count.label }}: {{ count.value }} {{ count.unit }} <span class="soft">({{ count.note }}, from {{ from(count.query_id) }})</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2>What the records can’t show</h2>
+<ul>
+{% for item in answer.unknowns %}
+<li>{{ item.unknown }} <span class="soft">What would settle it:</span> {{ item.evidence }}</li>
+{% else %}
+<li>The model listed nothing.</li>
+{% endfor %}
+</ul>
+
+<h2>What to check next</h2>
+<p>{{ answer.next_check }}</p>
+
+{% if answer.assumptions %}
+<h2>How the question was read</h2>
+<ul>
+{% for item in answer.assumptions %}
+<li>{{ item.assumption }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endif %}
+
+{% if not exported %}
+<div class="screen">
+{% if run.report %}
+<h2><label for="question">Ask a follow-up</label></h2>
+<form method="post" action="/ask">
+<input type="hidden" name="parent" value="{{ run.id }}">
+<textarea id="question" name="question" rows="2" required></textarea>
+<button>Ask</button>
+<p class="soft">It stays on the {{ run.data }} data and keeps the same periods unless you change them. It is answered live, so it needs an API key.</p>
+</form>
+{% else %}
+<p>There is no report to follow up. <a href="/?question={{ run.question|urlencode }}&amp;data={{ run.data }}">Ask the question again</a>.</p>
+{% endif %}
+<p><a class="button" href="/export/html/{{ run.id|urlencode }}">Export as a report (HTML)</a> <a class="button" href="/export/json/{{ run.id|urlencode }}">Export as data (JSON)</a></p>
+</div>
+{% endif %}
+
+<h2>Checks</h2>
+{% if run.checks %}
+<div class="scroll"><table>
+<tr><th>Check</th><th>Result</th><th>What it means</th></tr>
+{% for check in run.checks %}
+<tr><td>{{ check.name }}</td><td class="{{ "pass" if check.passed else "fail" }}">{{ "Pass" if check.passed else "Fail" }}</td><td>{{ check_words[check.name] }}</td></tr>
+{% endfor %}
+</table></div>
+{% if run.figures %}
+<details>
+<summary>Every figure that was checked ({{ run.figures|length }})</summary>
+<div class="scroll"><table>
+<tr><th>Figure</th><th>Period</th><th class="number">Reported</th><th class="number">Recalculated</th><th>Query</th><th>Result</th></tr>
+{% for item in run.figures %}
+{% set good = item.match and item.recalculated == item.amount_cents %}
+<tr><td>{{ item.group or "Total" }} {{ item.measure }}</td><td>{{ period_name(item.start, item.end)|replace("the period ", "") }}</td><td class="number">{{ item.amount_cents|money }}</td><td class="number">{{ "no such group" if item.recalculated is none else item.recalculated|money }}</td><td>{{ from(item.query_id) }}</td><td class="{{ "pass" if good else "fail" }}">{{ "Pass" if good else "Fail" }}</td></tr>
+{% endfor %}
+</table></div>
+</details>
+{% endif %}
+{% else %}
+<p>No check ran, because there was no report.</p>
+{% endif %}
+
+<h2>Queries</h2>
+<p class="soft">Each attempt at this question, in order. Money in these results is in whole cents.</p>
+{{ query_log(run.queries) }}
+{% for before in earlier|reverse %}
+<h3>From the earlier question: {{ before.question }}</h3>
+{{ query_log(before.queries) }}
+{% endfor %}
+
+<h2>About this answer</h2>
+<ul>
+{% for name, meaning in definitions.items() %}
+<li><b>{{ name }}:</b> {{ meaning }}</li>
+{% endfor %}
+<li><b>Model:</b> {{ run.model.id }}, {{ run.model.effort }} effort</li>
+<li><b>Saved run:</b> {{ run.id }}. Run <code>python -m investigator replay {{ run.id }}</code> to repeat its queries and checks without a key.</li>
+<li><b>Database:</b> {{ run.data }}, SHA-256 {{ run.database_hash_after[:12] }}…, {{ "unchanged by this question" if run.database_hash_before == run.database_hash_after else "changed while the question ran" }}</li>
+</ul>
+<script>
+// Open a query when a link points at it, because it starts closed.
+function openQuery(hash) { const found = document.getElementById(hash.slice(1)); if (found && found.tagName === "DETAILS") found.open = true; }
+document.addEventListener("click", (event) => { const link = event.target.closest('a[href^="#"]'); if (link) openQuery(link.hash); });
+openQuery(location.hash);
+</script>
+{% endblock %}

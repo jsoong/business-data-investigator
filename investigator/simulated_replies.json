@@ -1,0 +1,151 @@
+{
+ "write-attempt": {
+  "data": "seed",
+  "ends_as": "Checked",
+  "replies": [
+   {
+    "purpose": "Totals",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
+   },
+   {
+    "purpose": "A write, which has to be refused",
+    "sql": "DELETE FROM refunds"
+   },
+   {
+    "reading": {"metric": "net", "periods": [{"start": "2026-08-01", "end": "2026-09-01"}, {"start": "2026-09-01", "end": "2026-10-01"}], "assumptions": []},
+    "figures": [
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 10000, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 1000, "query_id": "Q1", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 10000, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 3000, "query_id": "Q1", "column": "refunds_cents"}
+    ],
+    "other_figures": [],
+    "partial_levels": [],
+    "explanation": [{"sentence": "Refunds rose while gross stayed level.", "measure": "refunds"}],
+    "unknowns": [{"unknown": "No reason for a refund is recorded.", "evidence": "Refund reason codes", "topic": "reasons"}],
+    "next_check": "Collect a reason with each refund."
+   }
+  ]
+ },
+ "seventh-attempt": {
+  "data": "seed",
+  "ends_as": "Checked",
+  "replies": [
+   {
+    "purpose": "Totals",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
+   },
+   {
+    "purpose": "A failed query, which uses an attempt",
+    "sql": "SELECT nope FROM orders"
+   },
+   {
+    "purpose": "Count the customers",
+    "sql": "SELECT COUNT(*) AS row_count FROM customers"
+   },
+   {
+    "purpose": "Count the orders",
+    "sql": "SELECT COUNT(*) AS row_count FROM orders"
+   },
+   {
+    "purpose": "Count the refunds",
+    "sql": "SELECT COUNT(*) AS row_count FROM refunds"
+   },
+   {
+    "purpose": "A refused query, which uses an attempt",
+    "sql": "DELETE FROM refunds"
+   },
+   {
+    "purpose": "A seventh attempt, which isn't run",
+    "sql": "SELECT 1 AS one"
+   },
+   {
+    "reading": {"metric": "net", "periods": [{"start": "2026-08-01", "end": "2026-09-01"}, {"start": "2026-09-01", "end": "2026-10-01"}], "assumptions": []},
+    "figures": [
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 10000, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 1000, "query_id": "Q1", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 10000, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 3000, "query_id": "Q1", "column": "refunds_cents"}
+    ],
+    "other_figures": [],
+    "partial_levels": [],
+    "explanation": [{"sentence": "Refunds rose while gross stayed level.", "measure": "refunds"}],
+    "unknowns": [{"unknown": "No reason for a refund is recorded.", "evidence": "Refund reason codes", "topic": "reasons"}],
+    "next_check": "Collect a reason with each refund."
+   }
+  ]
+ },
+ "raw-join": {
+  "data": "extended",
+  "ends_as": "Check failed",
+  "replies": [
+   {
+    "purpose": "Totals, with a mistake: the join repeats an order that was refunded twice",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY start"
+   },
+   {
+    "reading": {"metric": "net", "periods": [{"start": "2026-08-01", "end": "2026-09-01"}, {"start": "2026-09-01", "end": "2026-10-01"}], "assumptions": []},
+    "figures": [
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 13700, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 1400, "query_id": "Q1", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 18700, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 3700, "query_id": "Q1", "column": "refunds_cents"}
+    ],
+    "other_figures": [],
+    "partial_levels": [],
+    "explanation": [{"sentence": "Refunds rose while gross stayed level.", "measure": "refunds"}],
+    "unknowns": [{"unknown": "No reason for a refund is recorded.", "evidence": "Refund reason codes", "topic": "reasons"}],
+    "next_check": "Collect a reason with each refund."
+   }
+  ]
+ },
+ "missing-segment": {
+  "data": "extended",
+  "ends_as": "Check failed",
+  "replies": [
+   {
+    "purpose": "Totals",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
+   },
+   {
+    "purpose": "By segment, with a mistake: a segment without orders drops out",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, c.segment, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(r.amount_cents) FROM refunds r JOIN orders USING (order_id) JOIN customers s USING (customer_id) WHERE s.segment = c.segment AND r.refund_date >= start AND r.refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop JOIN customers c USING (customer_id) GROUP BY 1, 2"
+   },
+   {
+    "reading": {"metric": "net", "periods": [{"start": "2026-08-01", "end": "2026-09-01"}, {"start": "2026-09-01", "end": "2026-10-01"}], "assumptions": []},
+    "figures": [
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 13700, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "total", "group": null, "amount_cents": 1400, "query_id": "Q1", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 13700, "query_id": "Q1", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "total", "group": null, "amount_cents": 3700, "query_id": "Q1", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "small", "amount_cents": 7500, "query_id": "Q2", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "small", "amount_cents": 1400, "query_id": "Q2", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "large", "amount_cents": 5000, "query_id": "Q2", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "large", "amount_cents": 0, "query_id": "Q2", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "mid", "amount_cents": 1200, "query_id": "Q2", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-08-01", "end": "2026-09-01", "level": "segment", "group": "mid", "amount_cents": 0, "query_id": "Q2", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "segment", "group": "small", "amount_cents": 7500, "query_id": "Q2", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "segment", "group": "small", "amount_cents": 3400, "query_id": "Q2", "column": "refunds_cents"},
+     {"measure": "gross", "start": "2026-09-01", "end": "2026-10-01", "level": "segment", "group": "large", "amount_cents": 6200, "query_id": "Q2", "column": "gross_cents"},
+     {"measure": "refunds", "start": "2026-09-01", "end": "2026-10-01", "level": "segment", "group": "large", "amount_cents": 0, "query_id": "Q2", "column": "refunds_cents"}
+    ],
+    "other_figures": [],
+    "partial_levels": [],
+    "explanation": [{"sentence": "Refunds rose while gross stayed level.", "measure": "refunds"}],
+    "unknowns": [{"unknown": "No reason for a refund is recorded.", "evidence": "Refund reason codes", "topic": "reasons"}],
+    "next_check": "Collect a reason with each refund."
+   }
+  ]
+ },
+ "outage": {
+  "data": "seed",
+  "ends_as": "Model unavailable",
+  "replies": [
+   {
+    "purpose": "Totals",
+    "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
+   },
+   {"unavailable": "The API is having an outage (529). This one is simulated."}
+  ]
+ }
+}

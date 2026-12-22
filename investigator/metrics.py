@@ -8,6 +8,13 @@ from .load_checks import is_date, load
 
 MEASURES = ("gross", "refunds")
 LEVELS = ("total", "segment", "customer", "order")
+DEFINITIONS = {  # the same rules in words, for the page and the exports
+    "Gross sales": "Orders, added up by order date.",
+    "Refunds": "Refunds, added up by refund date. Each belongs to the segment and customer of the order it refunds.",
+    "Net sales": "Gross sales minus refunds. Plain “sales” means this.",
+    "Periods": "UTC dates. The start date is included and the end date is excluded.",
+    "Units": "Amounts are stored and compared in whole US cents, and shown in dollars.",
+}
 
 
 def figure(database_path, measure, start, end, level, group):

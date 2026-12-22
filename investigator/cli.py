@@ -1,16 +1,19 @@
 """The commands. Exit codes: 0 it worked, 1 something didn't match, 2 called wrongly, 3 model unavailable."""
 
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
 
-from . import config, store
+from . import config, evals, store
+from .app import create_app
 from .answer import CHECKED
 from .load_checks import BadData
 from .loop import UNAVAILABLE, CannotAsk, ask
-from .model import LiveModel, ScriptedModel
-from .simulate import QUESTION, SCENARIOS
+from .model import LiveModel, ModelUnavailable, ScriptedModel
+from .render import exports, file_name
+from .simulate import QUESTION, SCENARIOS, prepared
 
 DEMO = {  # name: the question, and the run it follows
     "1-net-sales": (QUESTION, None),
@@ -30,6 +33,9 @@ def main(arguments=None):
     except (BadData, CannotAsk) as error:
         print(error)
         return 1
+    except ModelUnavailable as error:
+        print(f"{UNAVAILABLE}: {error}")
+        return 3
 
 
 def _parser():
@@ -51,6 +57,16 @@ def _parser():
     replaying = command(replay, "replay", "Run the queries and checks of saved runs again. Needs no key.").add_mutually_exclusive_group(required=True)
     replaying.add_argument("run", nargs="?", metavar="RUN", help="a path, or an ID such as demo/1-net-sales")
     replaying.add_argument("--all", action="store_true", help="every run under runs/")
+    exporting = command(export, "export", "Write a saved run as an HTML and a JSON report. Needs no key.")
+    exporting.add_argument("run", metavar="RUN")
+    exporting.add_argument("--out", metavar="FOLDER", type=Path, required=True)
+    serving = command(serve, "serve", "Open the page on this computer.")
+    serving.add_argument("--port", type=int, default=config.PORT)
+    evaluating = command(evaluate, "eval", "Ask the five evaluation questions three times each, and score them. Needs a key.")
+    evaluating.add_argument("--tag", type=_tag, required=True)
+    evaluating.add_argument("--questions", type=_numbers, default=list(evals.TESTS), metavar="1,3")
+    evaluating.add_argument("--without-metric-rules", action="store_true", help="an experiment: leave the metric rules out of the prompt")
+    command(review, "review", "Judge the wording of saved evaluation answers.").add_argument("--tag", type=_tag, required=True)
     return parser
 
 
@@ -58,6 +74,18 @@ def _question(text):
     if not text.strip():
         raise argparse.ArgumentTypeError("the question is empty")
     return text.strip()
+
+
+def _tag(text):
+    if not re.fullmatch(r"[\w-]+", text):  # it becomes part of a folder and a file name
+        raise argparse.ArgumentTypeError("use letters, digits, - and _ only")
+    return text
+
+
+def _numbers(text):
+    if not re.fullmatch(r"[1-5](,[1-5])*", text):
+        raise argparse.ArgumentTypeError("use numbers from 1 to 5, such as 1,3")
+    return sorted({int(number) for number in text.split(",")})
 
 
 def ask_one(options):
@@ -88,10 +116,10 @@ def demo(options):
 
 def simulate(options):
     unexpected = 0
-    for name, (data, status, replies) in SCENARIOS.items():
-        run = ask(QUESTION, ScriptedModel(replies), data)
+    for name, scenario in SCENARIOS.items():
+        run = ask(QUESTION, ScriptedModel(prepared(scenario["replies"])), scenario["data"])
         _show(run, store.save(run, config.RUNS / "simulated", name))
-        unexpected += run["status"] != status
+        unexpected += run["status"] != scenario["ends_as"]
     return int(unexpected > 0)
 
 
@@ -108,6 +136,30 @@ def replay(options):
         failed += unexpected > 0
     print(f"{len(runs)} saved runs replayed, {failed} with a difference." if runs else "There are no saved runs to replay.")
     return int(failed > 0 or not runs)
+
+
+def export(options):
+    runs = store.conversation(options.run)
+    options.out.mkdir(parents=True, exist_ok=True)
+    for ending, text in exports(runs).items():
+        path = options.out / file_name(runs[-1], ending)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print(path)
+    return 0
+
+
+def serve(options):
+    create_app().run(config.HOST, options.port, debug=False)
+    return 0
+
+
+def evaluate(options):
+    return evals.evaluate(options.tag, options.questions, options.without_metric_rules, _show)
+
+
+def review(options):
+    evals.review(options.tag)
+    return 0
 
 
 def _show(run, path):

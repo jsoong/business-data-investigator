@@ -1,0 +1,20 @@
+
+---- Answer {{ name }}: {{ run.question }}
+Status: {{ run.status }}. {{ run.answer.headline if run.answer else run.reason }}
+
+{% if run.report %}
+The model’s own sentences, as it wrote them:
+{% for item in run.report.explanation %}
+- {{ item.sentence }}
+{% endfor %}
+What the records can’t show:
+{% for item in run.report.unknowns %}
+- {{ item.unknown }} What would settle it: {{ item.evidence }}
+{% endfor %}
+Next: {{ run.report.next_check }}
+
+{% endif %}
+It passes when it:
+{% for rule in rules if rule.startswith("Wording:") %}
+- {{ rule[9:] }}
+{% endfor %}
