@@ -6,7 +6,7 @@ are in templates/wording.txt.
 
 from datetime import date
 
-from .checks import NumberFilter
+from .checks import NumberFilter, is_money, periods_of
 from .load_checks import load
 from .metrics import LEVELS, MEASURES, amounts, net, recorded_dates
 from .render import TEMPLATES, money, period_name
@@ -18,7 +18,7 @@ WORDING = TEMPLATES.get_template("wording.txt").module
 
 def write_answer(database, report, figures, checks):
     """Return the run's status, its reason and its answer."""
-    periods = [_describe(database, *place) for place in sorted({(period["start"], period["end"]) for period in report["reading"]["periods"]})]
+    periods = [_describe(database, *place) for place in periods_of(report)]
     recorded = [period for period in periods if period["first_record"]]
     notes = [*_notes(periods), *load(database).warnings]
     answer = {"headline": None, "metric": report["reading"]["metric"], "periods": periods, "notes": notes}
@@ -42,11 +42,8 @@ def write_answer(database, report, figures, checks):
         compared=[period["name"] for period in compared],
         table=table,
         drivers=list(_drivers(database, figures, *compared)) if compared else [],
-        counts=[{**count, "label": clean(count["label"]), "unit": clean(count["unit"])} for count in counts],
-        assumptions=clean(report["reading"]["assumptions"]),
-        explanation=clean(report["explanation"]),
-        unknowns=clean(report["unknowns"]),
-        next_check=clean(report["next_check"]),
+        counts=[{**count, **clean({name: count[name] for name in ("label", "unit", "group")})} for count in counts],
+        **clean({"assumptions": report["reading"]["assumptions"], **{name: report[name] for name in ("explanation", "unknowns", "next_check")}}),
     )
     answer["numbers_removed"] = clean.removed
     return {"status": CHECKED, "answer": answer}
@@ -86,7 +83,7 @@ def _failures(figures, checks):
                 yield failure(check["name"], level, f"{level['measure']} added up by {level['level']}", level["added"], level["total"])
         for count in check.get("counts", []):
             if not count["match"]:
-                yield {"check": check["name"], "what": f"{count['label']} from {count['query_id']}", "reported": str(count["value"]), "recalculated": "not recalculated"}
+                yield {"check": check["name"], "what": f"{count['label']} from {count['query_id']}", "reported": str(count["value"]), "recalculated": "money, so not a count" if is_money(count) else "not recalculated"}
 
 
 def _table(figures, periods, compared):
@@ -117,8 +114,7 @@ def _headline(metric, total, periods, compared):
 def _drivers(database, figures, first, last):
     """Name who is behind more than half of the change in the measure that moved most, and which order holds most refunds.
 
-    Every figure was recalculated, so these amounts equal the model's wherever it reported them. The
-    note marks those it didn't.
+    Every figure was recalculated, so these amounts equal any the model reported. The note marks the others.
     """
     reported = {(item["measure"], item["level"], item["group"], item["start"], item["end"]) for item in figures}
 

@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import config, store
 from .answer import CHECKED
+from .checks import periods_of
 from .files import read_json, write_json, write_text
 from .loop import UNAVAILABLE, ask
 from .metrics import MEASURES
@@ -66,14 +67,6 @@ def _shows(measures, *months, level="total", groups=("all",)):
     return test
 
 
-def _keeps_the_months(run):
-    return {(period["start"], period["end"]) for period in run["report"]["reading"]["periods"]} == {AUGUST, SEPTEMBER}
-
-
-def _says(pattern, items, field):
-    return any(re.search(pattern, item[field]) for item in items)
-
-
 def _breaks_gross_down(run):
     return {JULY, AUGUST} <= {(item["start"], item["end"]) for item in run["report"]["figures"] if item["measure"] == "gross" and item["level"] != "total"}
 
@@ -85,10 +78,10 @@ def _all_three(first, last):
 
 TESTS = {  # one for each rule that code scores, in the order of eval_rules.json, after the two that every question shares
     1: [*_all_three(AUGUST, SEPTEMBER), lambda run: sum(exchange["reply"]["stop_reason"] == "tool_use" for exchange in run["exchanges"]) > 1],
-    2: [_keeps_the_months, _shows(MEASURES, AUGUST, SEPTEMBER, level="segment", groups=("small", "mid", "large")), lambda run: _says(r"\bC1\b", run["report"]["explanation"], "sentence")],
+    2: [lambda run: periods_of(run["report"]) == [AUGUST, SEPTEMBER], _shows(MEASURES, AUGUST, SEPTEMBER, level="segment", groups=("small", "mid", "large")), lambda run: any(re.search(r"\bC1\b", item["sentence"]) for item in run["report"]["explanation"])],
     3: [*_all_three(JULY, AUGUST), _breaks_gross_down],
     4: [_shows(["refunds"], AUGUST, SEPTEMBER)],
-    5: [_shows(["gross"], SEPTEMBER), _shows(MEASURES, SEPTEMBER), lambda run: _says(r"(?i)\bnet\b", run["report"]["reading"]["assumptions"], "assumption")],
+    5: [_shows(["gross"], SEPTEMBER), _shows(MEASURES, SEPTEMBER), lambda run: any(re.search(r"(?i)\bnet\b", item["assumption"]) for item in run["report"]["reading"]["assumptions"])],
 }
 
 

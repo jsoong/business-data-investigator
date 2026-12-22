@@ -10,7 +10,7 @@
   "Match": "Each figure is in the result of the query it cites.",
   "Recalculate": "Code works out the same figure from the raw rows, without SQL.",
   "Add up": "The groups in each breakdown add up to the total, or the answer says what it leaves out.",
-  "Counts and rates": "Each count or rate is in the result of the query it cites. It is traced, not recalculated."} %}
+  "Counts and rates": "Each count or rate is in the result of the query it cites. It is traced, not recalculated, so an amount of money isn’t allowed here."} %}
 {% set no_answer = {
   "Incomplete": "No answer: the question stopped before there was a report that could be checked.",
   "Model unavailable": "No answer: the model is unavailable. No saved answer is shown in its place.",
@@ -127,7 +127,7 @@
 <h3>Counts and rates</h3>
 <ul>
 {% for count in answer.counts %}
-<li>{{ count.label }}: {{ count.value }} {{ count.unit }} <span class="soft">({{ count.note }}, from {{ from(count.query_id) }})</span></li>
+<li>{{ count.label }}{{ " (" ~ count.group ~ ")" if count.group }}: {{ count.value }} {{ count.unit }} <span class="soft">({{ count.note }}, from {{ from(count.query_id) }})</span></li>
 {% endfor %}
 </ul>
 {% endif %}

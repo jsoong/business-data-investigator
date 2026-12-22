@@ -134,6 +134,9 @@ CUSTOMER_REFUNDS = query("SELECT o.customer_id, SUM(r.amount_cents) AS refunds_c
         (left_out(measure="gross"), False),
         (left_out(period=AUGUST), False),
         (left_out(groups=()), False),
+        (left_out(groups=("C3",)), False),  # C5 is missing too
+        (left_out(groups=("the rest",)), False),
+        (left_out(groups=("C1",)), False),  # reported, so it can't be what was left out
     ],
 )
 def test_a_gap_passes_only_if_the_report_names_what_it_left_out_there(partial, passes):
@@ -239,6 +242,17 @@ def test_a_count_is_traced_and_labelled_and_a_wrong_one_fails(value, passes):
         assert run["answer"]["failures"] == [{"check": "Counts and rates", "what": "Refunds in September from Q2", "reported": "3", "recalculated": "not recalculated"}]
 
 
+@pytest.mark.parametrize("unit, column, passes", [("cents", "n", False), ("", "n", False), ("units", "gross_cents", False), ("orders", "n", True), ("percent of gross", "n", True)])
+def test_an_amount_of_money_cannot_pass_as_a_count(unit, column, passes):
+    """Only `figures` are recalculated, so a raw join's $150.00 could otherwise be shown under “Checked”."""
+    raw_join = query(f"SELECT SUM(o.amount_cents) AS {column} FROM orders o LEFT JOIN refunds USING (order_id) WHERE order_date >= '2026-09-01'")
+    count = {"label": "September gross sales", "value": 15000, "unit": unit, "group": None, "query_id": "Q2", "column": column}
+    run = ask_about(BOTH, queries=[raw_join], other_figures=[count])
+    assert run["status"] == ("Checked" if passes else "Check failed")
+    if not passes:
+        assert run["answer"]["failures"] == [{"check": "Counts and rates", "what": "September gross sales from Q2", "reported": "15000", "recalculated": "money, so not a count"}]
+
+
 # Numbers in sentences (C7)
 
 
@@ -256,12 +270,19 @@ def test_a_count_is_traced_and_labelled_and_a_wrong_one_fails(value, passes):
         ("From 5 September to Sept. 21, 2026, or 2025", "From 5 September to Sept. 21, 2026, or 2025"),
         ("In August 14 orders came in, 3x more, ½ of them USD37", "In August # orders came in, # more, # of them #"),
         ("$2026, 2026.50 and 2026 cents for O99", "#, # and # cents for #"),
+        ("In September 30 more dollars went back, on 21 September, 2026", "In September # more dollars went back, on 21 September, 2026"),
     ],
 )
 def test_numbers_go_but_dates_years_and_ids_stay(sentence, cleaned):
     clean = NumberFilter(config.DATABASES["extended"], {"reading": {"periods": [{"start": "2026-08-01", "end": "2026-09-01"}]}})
     assert clean(sentence).replace("[number removed]", "#") == cleaned
     assert clean.removed == cleaned.count("#")
+
+
+@pytest.mark.parametrize("period, kept", [(("0001-01-01", "2027-01-01"), "#, # and 2026"), (("2000-01-01", "2027-01-01"), "#, # and 2026"), (("2000-01-01", "2000-02-01"), "2000, # and 2026")])
+def test_a_long_period_does_not_turn_amounts_into_years(period, kept):
+    clean = NumberFilter(config.DATABASES["seed"], {"reading": {"periods": [{"start": period[0], "end": period[1]}]}})
+    assert clean("2000, 30 and 2026").replace("[number removed]", "#") == kept
 
 
 def test_an_amount_in_any_of_the_models_sentences_is_removed_and_the_answer_still_passes():
