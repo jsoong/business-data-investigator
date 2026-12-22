@@ -36,7 +36,7 @@ A simulated run makes that mistake on purpose, on a larger set of test data. It 
 
 Five test questions were asked three times each. The first time, 8 of the 15 answers failed. None of them had a wrong figure. The app rejects an explanation with more than four points, and nobody had told the model.
 
-The owner read the results and chose one change: a line in the prompt that states the limit. The limit itself stayed. All 15 were asked again, and none failed.
+Claude traced all 8 failures to that rule and suggested ways to fix it. The owner chose one: a line in the prompt that states the limit. The limit itself stayed. All 15 were asked again, and none failed.
 
 That is encouraging, but it isn't proof. Three tries at a question can go well by luck. Two of the new answers also suggest checking for a duplicate refund, which comes close to guessing at a reason. The owner judged the wording of those answers, with suggestions from Claude: 6 of 6 passed.
 

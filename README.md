@@ -220,7 +220,6 @@ None. All 524 tests pass, and all 38 saved runs replay without a difference. Of 
 ## What doesn't meet the spec, and unfinished work
 
 - **The code is longer than planned.** The spec asks for under 1,200 lines in `investigator/`, and it has 1,598.
-- **The GitHub workflow hasn't been seen to run.** Its commands passed in clean clones on Windows and Ubuntu.
 - **Not built, all optional:** a `verify` command for exported reports (S6), a sign that a question is running (P9), and tokens, cost and time in the evaluation reports (E6).
 - **Nobody new to the project has followed this README yet** (R12).
 

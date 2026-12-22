@@ -197,4 +197,5 @@ These came up while reading the runs. None was changed, so that the effect of th
 - **The owner added their verdicts on wording, their review time and what they had read.** The stage notes above were written before that, so where they say something isn't recorded, the usage note is newer.
 - **The usage note now says that Claude analyzed the first 15 answers and drafted the note on the change.** The build could only see the note, and credited the owner with both. The owner's part was the choice.
 - **The live check ran again and passed.** It had not called the API since stage 5 changed it, and the audit had since changed how replies are read. Its replies are in `runs/live-check.json`.
+- **The GitHub workflow ran for the first time and passed on Windows and Ubuntu.** The stage 7 note that it hasn't run is older.
 - **No code, prompt, test or saved answer changed.**
