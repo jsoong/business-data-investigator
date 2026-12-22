@@ -1,8 +1,8 @@
 {
-  "planning_hours": 6.5,
+  "planning_hours": 4.5,
   "data_prep_minutes": 10,
-  "assistants_before_the_build": "Claude Opus 5.6 and Gemini 4 Neon",
-  "prototypes": "No",
+  "assistants_before_the_build": "Claude Opus 5.6 wrote the build spec, frozen tests and runner, and tested them. Gemini 4 Neon wrote a competing draft and reviewed each version. Claude listed the amounts that go into each total; I checked them against the rows and did the sums.",
+  "prototypes": "During the planning hours, AI assistants tested the rules in the spec on throwaway code. None of it was reused in the build.",
   "written_before_the_build": "Claude (Opus 5.6) finalised ai-workflow/build-spec.md and wrote the runner, its stage prompts, CLAUDE.md, .claude/settings.json and tests/test_acceptance.py. It checked the frozen tests against a throwaway query tool and recalculation, which weren't reused.",
   "build": "Claude Code built the project unattended. The runner made every live call, checked each stage and merged it."
 }
