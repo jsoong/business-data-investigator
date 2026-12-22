@@ -124,7 +124,7 @@ These come from reading the answers, and three runs are too few to be sure of an
 
 ### Wording of questions 3 and 4
 
-Code can't score wording. The verdicts below are provisional and come from the build model. **No person has judged any of these answers yet.**
+Code can't score wording. The verdicts below are provisional and come from the build model. The owner's own verdicts come after the table.
 
 | Answer | Before | After |
 | --- | --- | --- |
@@ -133,7 +133,9 @@ Code can't score wording. The verdicts below are provisional and come from the b
 | 4-2 | Pass, though it hints at a duplicate | Pass, though it still does |
 | 4-3 | Fail: there was no report to read | Pass |
 
-Each verdict's reason is in the two evaluation reports. A person can add theirs with `python -m investigator review --tag after`.
+**The owner's verdicts,** given with suggestions from Claude. First set: 2 of 6 passed. They failed 3-1, 3-2, 3-3 and 4-3. Second set: 6 of 6 passed. Answers where they differ from the build model: none of them.
+
+Each verdict's reason is in the two evaluation reports.
 
 ### Second tries and answers set aside
 

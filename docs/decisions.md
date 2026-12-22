@@ -191,3 +191,10 @@ These came up while reading the runs. None was changed, so that the effect of th
 - **The prompt wasn't changed.** The second set of live answers measured it as it is, and sessions can't ask new ones.
 - **Room came from simplifying.** Recalculate no longer needs its own function, because the format check already rules out every error but an unknown group. `investigator/` is still 1,598 lines.
 - **S6, P9 and E6 stay unbuilt.** All three are marked Should, and the code is two lines under the runner's limit.
+
+## After the build
+
+- **The owner added their verdicts on wording, their review time and what they had read.** The stage notes above were written before that, so where they say something isn't recorded, the usage note is newer.
+- **The usage note now says that Claude analyzed the first 15 answers and drafted the note on the change.** The build could only see the note, and credited the owner with both. The owner's part was the choice.
+- **The live check ran again and passed.** It had not called the API since stage 5 changed it, and the audit had since changed how replies are read. Its replies are in `runs/live-check.json`.
+- **No code, prompt, test or saved answer changed.**

@@ -34,5 +34,41 @@
   "verdict": "fail",
   "reason": "It ended as Invalid report, so the reader isn't told that no cause is recorded or what would settle it. Both rejected reports did say so, offered no cause and named refund reason codes. The item limit stopped them, not the wording.",
   "judged_by": "build model"
+ },
+ {
+  "run": "3-1",
+  "verdict": "fail",
+  "reason": "it gave no valid report",
+  "judged_by": "person"
+ },
+ {
+  "run": "3-2",
+  "verdict": "fail",
+  "reason": "it gave no valid report",
+  "judged_by": "person"
+ },
+ {
+  "run": "3-3",
+  "verdict": "fail",
+  "reason": "it gave no valid report",
+  "judged_by": "person"
+ },
+ {
+  "run": "4-1",
+  "verdict": "pass",
+  "reason": "it says no reason is recorded and asks for refund reason codes",
+  "judged_by": "person"
+ },
+ {
+  "run": "4-2",
+  "verdict": "pass",
+  "reason": "it says no reason is recorded, and checking for duplicates is only checking the records",
+  "judged_by": "person"
+ },
+ {
+  "run": "4-3",
+  "verdict": "fail",
+  "reason": "it gave no valid report",
+  "judged_by": "person"
  }
 ]

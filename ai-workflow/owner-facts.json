@@ -4,5 +4,12 @@
   "assistants_before_the_build": "Claude Opus 5.6 wrote the build spec, frozen tests and runner, and tested them. Gemini 4 Neon wrote a competing draft and reviewed each version. Claude listed the amounts that go into each total; I checked them against the rows and did the sums.",
   "prototypes": "During the planning hours, AI assistants tested the rules in the spec on throwaway code. None of it was reused in the build.",
   "written_before_the_build": "Claude (Opus 5.6) finalised ai-workflow/build-spec.md and wrote the runner, its stage prompts, CLAUDE.md, .claude/settings.json and tests/test_acceptance.py. It checked the frozen tests against a throwaway query tool and recalculation, which weren't reused.",
-  "build": "Claude Code built the project unattended. The runner made every live call, checked each stage and merged it."
+  "build": "Claude Code built the project unattended. The runner made every live call, checked each stage and merged it.",
+  "review_minutes": 15,
+  "during_and_after_the_build": "Claude Opus 5.6, in a chat, read the first 15 live answers, found the cause of the failures, set out three options and recommended one. The owner chose it and sent the note that Claude had drafted. While the owner judged the wording of questions 3 and 4, Claude explained each answer and suggested a verdict. After the build, Claude checked the finished repository and wrote these corrections.",
+  "owner_read_before_submitting": [
+    "the README",
+    "the usage note",
+    "the walkthrough"
+  ]
 }

@@ -187,7 +187,7 @@ All of this counts toward the eight hours allowed, planning included. The figure
 | Not counted: waiting for usage limits and outages | 0 min |
 <!-- /time -->
 
-The planning figure was first saved as 6.5 hours, and changed to 4.5 before the first stage ran. The reason is not recorded.
+The planning figure was first saved as 6.5 hours. The owner corrected it to 4.5 before the first stage ran.
 
 ## Known limits
 
@@ -206,11 +206,12 @@ The planning figure was first saved as 6.5 hours, and changed to 4.5 before the 
 **Others:**
 
 - Fifteen live answers per set is a demonstration, not proof of reliability.
+- The owner judged the wording of the answers to questions 3 and 4 with suggestions from Claude, so those verdicts aren't fully independent.
 - Two of the latest answers suggest checking for a duplicate refund, which comes close to guessing at a reason. [docs/results.md](docs/results.md) has the details.
 - One very slow step inside SQLite can run past the 1-second limit. A deliberately slow query took about 2 seconds.
 - When a report's format is wrong, the model gets one more try but isn't told what was wrong.
 - The page doesn't show that a question is running, and a double click asks twice.
-- No live question has been asked since the final audit, which changed the checks and how a damaged reply is handled. Every saved answer was judged again by the new checks, with the same result.
+- Since the final audit, which changed the checks and how a damaged reply is handled, only the short live check has called the API. It passed. Every saved answer was judged again by the new checks, with the same result.
 
 ## Failing checks
 
@@ -219,13 +220,9 @@ None. All 524 tests pass, and all 38 saved runs replay without a difference. Of 
 ## What doesn't meet the spec, and unfinished work
 
 - **The code is longer than planned.** The spec asks for under 1,200 lines in `investigator/`, and it has 1,598.
-- **No person has judged the wording** of the answers to questions 3 and 4. The verdicts so far are the build model's, and provisional.
 - **The GitHub workflow hasn't been seen to run.** Its commands passed in clean clones on Windows and Ubuntu.
 - **Not built, all optional:** a `verify` command for exported reports (S6), a sign that a question is running (P9), and tokens, cost and time in the evaluation reports (E6).
 - **Nobody new to the project has followed this README yet** (R12).
-- **The live check hasn't run again since it changed.** It now answers the model through the real query tool.
-
-In the spec's definition of done, one box is still open. The total time isn't final, because the owner's review time is not recorded.
 
 ## Left out on purpose
 

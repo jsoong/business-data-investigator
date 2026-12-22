@@ -38,7 +38,7 @@ Five test questions were asked three times each. The first time, 8 of the 15 ans
 
 The owner read the results and chose one change: a line in the prompt that states the limit. The limit itself stayed. All 15 were asked again, and none failed.
 
-That is encouraging, but it isn't proof. Three tries at a question can go well by luck. Two of the new answers also suggest checking for a duplicate refund, which comes close to guessing at a reason. No person has judged the wording yet.
+That is encouraging, but it isn't proof. Three tries at a question can go well by luck. Two of the new answers also suggest checking for a duplicate refund, which comes close to guessing at a reason. The owner judged the wording of those answers, with suggestions from Claude: 6 of 6 passed.
 
 *Saved runs: `runs/eval-before/` and `runs/eval-after/`*
 

@@ -21,7 +21,7 @@ This is the command for stage 1. The other stages differ only in the effort and 
 claude -p --model claude-opus-5-6 --effort high --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-01-answer-key
 ```
 
-Claude Opus 5.6 and Gemini 4 Neon helped to plan the project before the build. Their versions and settings are not recorded, and those chats are `not-exportable`: they took place outside this repository.
+Claude Opus 5.6 and Gemini 4 Neon helped to plan the project before the build. Claude Opus 5.6 also analyzed the first live answers and checked the finished repository. Their versions and settings are not recorded, and those chats are `not-exportable`: they took place outside this repository.
 
 ### Inside the app
 
@@ -57,7 +57,7 @@ Left out: the API key, the session logs and a notification topic. The runner kee
 
 ## One workflow example
 
-**The instruction.** After the first 15 live answers, the owner wrote this note, saved as [owner-change.md](../runs/eval-before/owner-change.md):
+**The instruction.** After the first 15 live answers, the owner sent this note, which Claude had drafted in a chat. It is saved as [owner-change.md](../runs/eval-before/owner-change.md):
 
 > 8 of the 15 answers failed, all because the explanation had more than four items. The app enforces that limit, but the prompt never mentions it. Change: tell the model in prompts/system.md to give at most four explanation items. Keep the limit in the code as it is. Ask all five questions again so I can compare before and after.
 
@@ -106,4 +106,4 @@ This feeds the saved replies back in, runs every query again and repeats every c
 - **The answer key came before the app code.** The commit order shows it, so the key wasn't fitted to what the app returned.
 - **No skill, subagent, hook or MCP server was added.** None was needed.
 - **The same model family wrote the spec, the tests and the code.** A mistake they share could pass every check. The supplied seed results and the owner's hand sums are the checks from outside it, and Claude listed the amounts for those sums.
-- **What to change next:** have a person judge the wording of the answers, and use more questions, before anyone relies on the results.
+- **What to change next:** have someone in finance judge the wording of the answers, and use more questions, before anyone relies on the results.
