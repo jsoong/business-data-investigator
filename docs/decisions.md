@@ -70,6 +70,43 @@ One date error can't be seen from refunds alone: a range shifted a day at both e
 - **`code_version` is the last commit that changed `investigator/` or `prompts/`.** Commits that only save runs don't change it.
 - **`answer.py` and `simulate.py` aren't in the spec's layout.** What code writes from checked figures is separate from the checks, and the prepared replies serve both `simulate` and the tests.
 
-### Known issue
+At the end of this stage, `investigator/` had about 1,550 lines, over the 1,200-line aim. Stage 5 says where it stands now.
 
-`investigator/` has about 1,550 lines, over the 1,200-line aim and under the runner's limit of 1,600. No file is over 250. The page and the evaluation are still to come, so the next stage will need to save lines elsewhere.
+## Stage 5: page, statuses, export and evaluation
+
+**The page**
+
+- **Opening a saved answer replays it.** The label then says Replayed, and every query and check has just run on the data here. Only the page that follows a new question shows the saved file as it is, labeled Live.
+- **A replay of a simulated run says that it was simulated.** “Replayed” alone would hide that no model wrote the replies.
+- **An export keeps the label of the saved answer, with the date it was asked.** The export is of that answer, not of the replay.
+- **The step chart counts a rise in refunds as a minus.** That is how it moves net, and the caption says so.
+- **A dash in the breakdown means the model didn't report that amount.** Showing $0.00 would claim something nobody checked.
+- **A suggested question sets the data switch too.** July is only in the extended data.
+- **An answer without a report offers “ask again” in place of the follow-up box.** There is no conversation to continue.
+- **The page refuses a form sent from another site, and any address except this computer's.** Listening on `127.0.0.1` alone wouldn't stop another open tab from spending the owner's credit.
+- **The page opens only what is under `runs/`.** A command can still name any path.
+- **The JSON export leaves out the raw report and the API messages.** They hold the model's sentences before their numbers were removed, and the explanation of a failed answer. The saved run keeps both.
+- **Queries start closed, and a link to one opens it.** That needs a few lines of script. Without it, the link still goes to the right query.
+
+**The evaluation**
+
+- **Three workers each ask every question once, with question 2 last.** That gives three at once, and the first answers are ready before a follow-up needs one.
+- **A follow-up takes the same repeat of question 1, or another repeat if that one has no report.** If none has one, question 2 can't be asked and the command exits with 1.
+- **An API error is saved as `4-1-error-1.json` and doesn't count as an answer.** The command stops, and running it again asks only what is missing. With no key, nothing is saved.
+- **A request the API rejects makes `eval` exit with 1.** It is a mistake in the app, so counting it as a wrong answer would blame the model.
+- **“Shows net” means that the report gives both gross and refunds as the answer key has them.** Net follows from those two, and the model never reports it.
+- **“Names customer C1” needs C1 in the explanation.** A row in a table of every customer doesn't say who was behind the change.
+- **“Says which one it means by sales” needs an assumption that says “net”.** The page always states the meaning, but code writes that line.
+- **`review` doesn't show the build model's verdict.** A person should judge the answer first.
+
+**Making room**
+
+- **The report schema, the tool and the simulated replies are JSON files beside the code.** They are data. What the API is sent is the same, byte for byte.
+- **The sentences that code writes are in `templates/wording.txt`.** All the wording is then in one folder. The saved runs give the same answers as before.
+- **`files.py` holds the one way to read and write a file.** It isn't in the spec's layout.
+- **The live check now answers with the real query tool.** Stage 2 worked the totals out in code because the tool didn't exist yet. It hasn't run against the API since this change, though its tests pass. Its prompt moved to `prompts/live-check.md`.
+
+### Known issues
+
+- `investigator/` has 1,597 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. No file is over 170. The templates and JSON files come on top: about 750 lines. Any later stage that adds code has to remove some first.
+- The page doesn't show that a question is running, and a double click asks twice. That is P9, which is marked Should.

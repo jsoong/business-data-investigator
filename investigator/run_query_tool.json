@@ -1,0 +1,23 @@
+{
+  "name": "run_query",
+  "description": "Run one read-only SQLite SELECT on the tables customers, orders and refunds. The reply holds query_id, status, columns, rows, error and attempts_left. Each question allows {attempts} attempts, and failed or refused queries use one too. A result is cut off after {rows} rows, and its status then says cut_off.",
+  "strict": true,
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "sql": {
+        "type": "string",
+        "description": "One SELECT statement"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "One short line: what this query checks, and which earlier result prompted it"
+      }
+    },
+    "required": [
+      "sql",
+      "purpose"
+    ],
+    "additionalProperties": false
+  }
+}

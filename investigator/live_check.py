@@ -8,25 +8,20 @@ import json
 import sys
 
 from . import config
+from .files import write_json
 from .loop import run_queries, said_by_model
 from .model import LiveModel, ModelUnavailable, RequestRejected, build_request, last_text
 from .query_tool import QueryTool
 from .schemas import read_report
 
 SAVED = config.RUNS / "live-check.json"
-SYSTEM = """You explain changes in sales from a SQLite database. Amounts are whole US cents.
-Gross counts orders by order_date, and refunds count by refund_date. Net is gross minus refunds.
-
-{schema}
-First call run_query once, for total gross and total refunds in each period. Then write the report
-from its result, without another query. Report only the totals, and never report net or a change."""
 QUESTION = "Why did net sales change from August to September 2026?"
 
 
 def check(model, record):
     """Return the report, or None if there wasn't a good one. `record` keeps every request and reply."""
     schema = (config.ROOT / "data" / "seed" / "schema.sql").read_text(encoding="utf-8")
-    system = SYSTEM.format(schema=schema)
+    system = (config.ROOT / "prompts" / "live-check.md").read_text(encoding="utf-8").strip().format(schema=schema)
     messages = [{"role": "user", "content": QUESTION}]
     tool = QueryTool(config.DATABASES["seed"])
     for number in range(1, config.LIVE_CHECK_CALLS + 1):
@@ -54,16 +49,13 @@ def main(model=None, saved=SAVED):
     record = {"model": config.MODEL_ID, "effort": config.EFFORT, "requests": [], "replies": [], "report": None}
     try:
         record["report"] = check(model or LiveModel(), record)
-    except ModelUnavailable as error:
-        print(f"Model unavailable: {error}")
-        return 3
-    except RequestRejected as error:
-        print(error)
-        return 1
+    except (ModelUnavailable, RequestRejected) as error:
+        unavailable = isinstance(error, ModelUnavailable)
+        print(f"Model unavailable: {error}" if unavailable else error)
+        return 3 if unavailable else 1
     finally:
         if record["replies"]:
-            saved.parent.mkdir(exist_ok=True)
-            saved.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+            write_json(saved, record)
     if record["report"] is None:
         print(f"No report matched the schema. The replies are in {saved}")
         return 1

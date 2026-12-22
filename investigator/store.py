@@ -4,13 +4,13 @@ A run's ID is its path under runs/ without the ending, such as `demo/1-net-sales
 """
 
 import functools
-import json
 import secrets
 import subprocess
 from datetime import datetime
 from pathlib import Path
 
 from . import config
+from .files import read_json, write_json
 from .load_checks import BadData
 from .loop import CannotAsk, ask
 from .model import ReplayModel
@@ -26,10 +26,7 @@ def save(run, folder, name=None):
     """Write a run as soon as it ends, give it its ID, and return its path."""
     path = Path(folder).resolve() / f"{name or f'{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(2)}'}.json"
     run["id"], run["code_version"] = run_id(path), code_version()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(run, indent=1, ensure_ascii=False) + "\n"
-    path.write_text(text, encoding="utf-8", errors="backslashreplace", newline="\n")  # for half a character, which JSON can escape
-    return path
+    return write_json(path, run)
 
 
 def run_id(path):
@@ -54,7 +51,7 @@ def read(run):
     """Load a run by its path or its ID."""
     for path in (Path(run), config.RUNS / f"{run}.json"):
         if path.is_file():
-            saved = json.loads(path.read_text(encoding="utf-8"))
+            saved = read_json(path)
             if "exchanges" in saved:
                 return saved
     raise NoRun(f"There is no saved run called {run}.")
@@ -68,18 +65,15 @@ def conversation(run):
 
 def all_runs():
     """The ID of every saved run. Other JSON files under runs/ hold no exchanges."""
-    return [run_id(path) for path in sorted(config.RUNS.rglob("*.json")) if "exchanges" in json.loads(path.read_text(encoding="utf-8"))]
+    return [run_id(path) for path in sorted(config.RUNS.rglob("*.json")) if "exchanges" in read_json(path)]
 
 
 def rerun(run):
-    """Ask a saved question again with its saved replies. Return the new conversation, and each (field, saved value, new value) that differs.
-
-    Every query and check runs again. The runs it follows go first, because it can cite their queries.
-    """
-    fresh = []
+    """Replay a run after the runs it follows. Return the new conversation, and each (field, saved value, new value) that differs."""
+    fresh = []  # the runs it follows go first, because it can cite their queries
     for saved in conversation(run):
         again = ask(saved["question"], ReplayModel(saved["exchanges"]), saved["data"], fresh, saved["exchanges"][0]["request"])
-        fresh.append({**again, "id": saved["id"], "code_version": code_version()})
+        fresh.append({**again, "id": saved["id"]})
     return fresh, list(_differences(_compared(saved), _compared(fresh[-1])))
 
 
@@ -111,8 +105,5 @@ def _differences(saved, new, field=""):
 
 def known_difference(run, field):
     """The entry in runs/known-differences.json that explains this difference, or None. It also covers the parts of its field."""
-    path = config.RUNS / "known-differences.json"
-    for entry in json.loads(path.read_text(encoding="utf-8")) if path.exists() else []:
-        if entry["run"] == run and (field == entry["field"] or field.startswith((f"{entry['field']}.", f"{entry['field']}["))):
-            return entry
-    return None
+    entries = [entry for entry in read_json(config.RUNS / "known-differences.json", []) if entry["run"] == run]
+    return next((entry for entry in entries if f"{field}.".startswith((f"{entry['field']}.", f"{entry['field']}["))), None)

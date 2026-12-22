@@ -37,13 +37,7 @@ def run_checks(database, report, inherited, log):
     periods, own = _periods(report), {_place(item) for item in report["figures"]}
     borrowed = [item for item in inherited if (item["start"], item["end"]) in periods and _place(item) not in own]
     figures = [
-        {
-            **item,
-            "amount_cents": int(item["amount_cents"]),
-            "inherited": item in borrowed,
-            "match": _matches(item, queries),
-            "recalculated": _recalculate(database, item),
-        }
+        {**item, "amount_cents": int(item["amount_cents"]), "inherited": item in borrowed, "match": _matches(item, queries), "recalculated": _recalculate(database, item)}
         for item in [*report["figures"], *borrowed]
     ]
     levels = list(_add_up(database, figures, report["partial_levels"]))

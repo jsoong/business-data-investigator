@@ -22,10 +22,7 @@ class RequestRejected(Exception):
 def build_request(system, messages):
     """Every call sends these settings. Only the messages grow."""
     return {
-        "model": config.MODEL_ID,
-        "max_tokens": config.MAX_TOKENS,
-        "system": system,
-        "messages": list(messages),
+        **{"model": config.MODEL_ID, "max_tokens": config.MAX_TOKENS, "system": system, "messages": list(messages)},
         "tools": [RUN_QUERY_TOOL],
         "tool_choice": {"type": "auto", "disable_parallel_tool_use": True},
         "output_config": {"effort": config.EFFORT, "format": {"type": "json_schema", "schema": REPORT_SCHEMA}},
@@ -94,20 +91,16 @@ def _saved_error(error):
 
 
 def _translate(error):
+    """Say what went wrong in plain words. The SDK has already retried an outage and a rate limit."""
     detail = " ".join((getattr(error, "api_message", None) or error.message).split())
-    status = getattr(error, "status_code", None)
+    status = getattr(error, "status_code", None) or 0
     if isinstance(error, anthropic.APITimeoutError):
         return ModelUnavailable(f"The API timed out. Each try waits up to {config.API_TIMEOUT_SECONDS} seconds.")
     if isinstance(error, anthropic.APIConnectionError):
         return ModelUnavailable("The API couldn't be reached. Check the network connection.")
-    if status is None or status < 400:
+    if status < 400:
         return ModelUnavailable(f"The API sent a reply that couldn't be read: {detail}")
-    if status in (401, 403):
-        return ModelUnavailable(f"The API key was rejected ({status}): {detail}")
-    if status == 402:
-        return ModelUnavailable(f"The API account has a billing problem ({status}): {detail}")
-    if status == 429:
-        return ModelUnavailable(f"The API's rate limit was reached ({status}): {detail}")
-    if status in (408, 409) or status >= 500:  # the SDK has already retried these
-        return ModelUnavailable(f"The API is having an outage ({status}): {detail}")
+    known = {401: "The API key was rejected", 402: "The API account has a billing problem", 403: "The API key was rejected", 429: "The API's rate limit was reached"}
+    if status in known or status in (408, 409) or status >= 500:
+        return ModelUnavailable(f"{known.get(status, 'The API is having an outage')} ({status}): {detail}")
     return RequestRejected(f"The API rejected the request ({status}): {detail}")

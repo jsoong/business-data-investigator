@@ -1,0 +1,16 @@
+{# The sentences that code writes. answer.py picks which to use, and passes amounts in cents. #}
+{% set names = {"net": "net sales", "gross": "gross", "refunds": "refunds"} %}
+{% macro sentence(text) %}{{ text[0]|upper }}{{ text[1:] }}.{% endmacro %}
+{% macro moved(change) %}{{ "rose" if change > 0 else "fell" }} {{ change|abs|money }}{% endmacro %}
+{% macro was(name, cells) %}{{ names[name] }} {{ "was" if name == "gross" else "were" }} {{ cells[name]|money }}{% endmacro %}
+{% macro went(name, before, after) %}{{ names[name] }} {% if before[name] == after[name] %}stayed at {{ after[name]|money }}{% else %}{{ "rose" if after[name] > before[name] else "fell" }} from {{ before[name]|money }} to {{ after[name]|money }}{% endif %}{% endmacro %}
+
+{# The measure asked about comes first. The other two follow, so gross always stands beside net. #}
+{% macro state(measures, period) %}{{ sentence(was(measures[0], period) ~ " in " ~ period.name) }} {{ sentence(was(measures[1], period) ~ ", and " ~ was(measures[2], period)) }}{% endmacro %}
+{% macro compare(measures, before, after, adjacent) %}{% set lead = measures[0] %}{% set change = after[lead] - before[lead] %}{{ sentence(names[lead] ~ (" " ~ moved(change) ~ " in " ~ after.name ~ ", to " ~ after[lead]|money if change else " stayed at " ~ after[lead]|money ~ " in " ~ after.name) ~ ("" if adjacent else ", compared with " ~ before.name)) }} {{ sentence(went(measures[1], before, after) ~ ", and " ~ went(measures[2], before, after)) }}{% endmacro %}
+
+{% macro customer(who, measure, change, total) %}{% if change|abs > total|abs %}{{ who }}’s {{ names[measure] }} {{ moved(change) }}; the total {{ moved(total) }}.{% else %}{{ who }} accounts for {{ change|abs|money }} of the {{ total|abs|money }} {{ "rise" if total > 0 else "fall" }} in {{ names[measure] }}.{% endif %}{% endmacro %}
+{% macro order(which, held, total, period) %}Order {{ which }} holds {{ held|money }} of the {{ total|money }} refunded in {{ period }}.{% endmacro %}
+{% macro nothing(periods) %}Nothing is recorded in {{ periods|map(attribute="name")|join(" or ") }}.{% endmacro %}
+{% macro one_day(period) %}Every record in {{ period.name }} is dated {{ period.first_record }}, so the data may cover only part of it.{% endmacro %}
+{% macro gap(level, left_out) %}The {{ level.level }}s shown leave out {{ level.gap|money }} of {{ level.measure }} in {{ period_name(level.start, level.end) }}: {{ left_out|join(", ") }}.{% endmacro %}

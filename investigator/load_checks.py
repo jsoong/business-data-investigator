@@ -1,35 +1,19 @@
 """Read every row and stop if one breaks a rule. SQLite doesn't enforce links or number types by default."""
 
 import contextlib
-import sqlite3
+from collections import namedtuple
 from datetime import date
-from pathlib import Path
-from typing import NamedTuple
+
+from .query_tool import open_read_only
 
 
 class BadData(Exception):
     """A row breaks a rule, so no figure from this database can be trusted."""
 
 
-class Order(NamedTuple):
-    order_id: str
-    customer_id: str
-    date: str
-    cents: int
-
-
-class Refund(NamedTuple):
-    refund_id: str
-    order_id: str
-    date: str
-    cents: int
-
-
-class Records(NamedTuple):
-    segments: dict[str, str]  # by customer ID
-    orders: dict[str, Order]  # by order ID
-    refunds: list[Refund]
-    warnings: list[str]
+Order = namedtuple("Order", "order_id customer_id date cents")
+Refund = namedtuple("Refund", "refund_id order_id date cents")
+Records = namedtuple("Records", "segments orders refunds warnings")  # segments by customer ID, orders by order ID
 
 
 def load(database_path):
@@ -50,8 +34,7 @@ def is_date(text):
 
 
 def _read(database_path):
-    address = Path(database_path).resolve().as_uri() + "?mode=ro"
-    with contextlib.closing(sqlite3.connect(address, uri=True)) as connection:
+    with contextlib.closing(open_read_only(database_path)) as connection:
         segments = dict(connection.execute("SELECT customer_id, segment FROM customers"))
         orders = [Order(*row) for row in connection.execute("SELECT order_id, customer_id, order_date, amount_cents FROM orders")]
         refunds = [Refund(*row) for row in connection.execute("SELECT refund_id, order_id, refund_date, amount_cents FROM refunds")]

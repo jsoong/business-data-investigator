@@ -9,6 +9,7 @@ from pathlib import Path
 from . import config, evals, store
 from .app import create_app
 from .answer import CHECKED
+from .files import write_text
 from .load_checks import BadData
 from .loop import UNAVAILABLE, CannotAsk, ask
 from .model import LiveModel, ModelUnavailable, ScriptedModel
@@ -26,13 +27,10 @@ def main(arguments=None):
     sys.stdout.reconfigure(encoding="utf-8")  # redirected output on Windows can't hold “−” otherwise
     options = _parser().parse_args(arguments)
     try:
-        return options.command(options)
-    except store.NoRun as error:
+        return options.command(options) or 0
+    except (store.NoRun, BadData, CannotAsk) as error:
         print(error)
-        return 2
-    except (BadData, CannotAsk) as error:
-        print(error)
-        return 1
+        return 2 if isinstance(error, store.NoRun) else 1
     except ModelUnavailable as error:
         print(f"{UNAVAILABLE}: {error}")
         return 3
@@ -48,7 +46,7 @@ def _parser():
         return added
 
     asking = command(ask_one, "ask", "Ask one question and save the run. Needs a key.")
-    asking.add_argument("question", type=_question)
+    asking.add_argument("question", type=_text(".+", "the question is empty"))
     asking.add_argument("--data", choices=config.DATABASES, default=config.DEFAULT_DATA, help="a follow-up stays on its parent's data")
     asking.add_argument("--parent", metavar="RUN", help="the run this question follows")
     asking.add_argument("--out", metavar="FOLDER", type=Path, default=config.RUNS)
@@ -60,32 +58,25 @@ def _parser():
     exporting = command(export, "export", "Write a saved run as an HTML and a JSON report. Needs no key.")
     exporting.add_argument("run", metavar="RUN")
     exporting.add_argument("--out", metavar="FOLDER", type=Path, required=True)
-    serving = command(serve, "serve", "Open the page on this computer.")
-    serving.add_argument("--port", type=int, default=config.PORT)
-    evaluating = command(evaluate, "eval", "Ask the five evaluation questions three times each, and score them. Needs a key.")
-    evaluating.add_argument("--tag", type=_tag, required=True)
-    evaluating.add_argument("--questions", type=_numbers, default=list(evals.TESTS), metavar="1,3")
+    command(lambda options: create_app().run(config.HOST, options.port, debug=False), "serve", "Open the page on this computer.").add_argument("--port", type=int, default=config.PORT)
+    tag = _text(r"[\w-]+", "use letters, digits, - and _ only")  # it becomes part of a folder's name
+    evaluating = command(lambda options: evals.evaluate(options, _show), "eval", "Ask the five evaluation questions three times each, and score them. Needs a key.")
+    evaluating.add_argument("--tag", type=tag, required=True)
+    evaluating.add_argument("--questions", type=_text("[1-5](,[1-5])*", "use numbers from 1 to 5, such as 1,3"), default="1,2,3,4,5")
     evaluating.add_argument("--without-metric-rules", action="store_true", help="an experiment: leave the metric rules out of the prompt")
-    command(review, "review", "Judge the wording of saved evaluation answers.").add_argument("--tag", type=_tag, required=True)
+    command(lambda options: evals.review(options.tag), "review", "Judge the wording of saved evaluation answers.").add_argument("--tag", type=tag, required=True)
     return parser
 
 
-def _question(text):
-    if not text.strip():
-        raise argparse.ArgumentTypeError("the question is empty")
-    return text.strip()
+def _text(pattern, hint):
+    """A check on an argument. A wrong one stops the command with the hint."""
 
+    def check(text):
+        if not re.fullmatch(pattern, text.strip(), re.S):
+            raise argparse.ArgumentTypeError(hint)
+        return text.strip()
 
-def _tag(text):
-    if not re.fullmatch(r"[\w-]+", text):  # it becomes part of a folder and a file name
-        raise argparse.ArgumentTypeError("use letters, digits, - and _ only")
-    return text
-
-
-def _numbers(text):
-    if not re.fullmatch(r"[1-5](,[1-5])*", text):
-        raise argparse.ArgumentTypeError("use numbers from 1 to 5, such as 1,3")
-    return sorted({int(number) for number in text.split(",")})
+    return check
 
 
 def ask_one(options):
@@ -115,12 +106,10 @@ def demo(options):
 
 
 def simulate(options):
-    unexpected = 0
-    for name, scenario in SCENARIOS.items():
-        run = ask(QUESTION, ScriptedModel(prepared(scenario["replies"])), scenario["data"])
+    runs = {name: ask(QUESTION, ScriptedModel(prepared(scenario["replies"])), scenario["data"]) for name, scenario in SCENARIOS.items()}
+    for name, run in runs.items():
         _show(run, store.save(run, config.RUNS / "simulated", name))
-        unexpected += run["status"] != scenario["ends_as"]
-    return int(unexpected > 0)
+    return int(any(run["status"] != SCENARIOS[name]["ends_as"] for name, run in runs.items()))
 
 
 def replay(options):
@@ -140,34 +129,15 @@ def replay(options):
 
 def export(options):
     runs = store.conversation(options.run)
-    options.out.mkdir(parents=True, exist_ok=True)
     for ending, text in exports(runs).items():
-        path = options.out / file_name(runs[-1], ending)
-        path.write_text(text, encoding="utf-8", newline="\n")
-        print(path)
-    return 0
-
-
-def serve(options):
-    create_app().run(config.HOST, options.port, debug=False)
-    return 0
-
-
-def evaluate(options):
-    return evals.evaluate(options.tag, options.questions, options.without_metric_rules, _show)
-
-
-def review(options):
-    evals.review(options.tag)
-    return 0
+        print(write_text(options.out / file_name(runs[-1], ending), text))
 
 
 def _show(run, path):
     """The outcome goes last, because the last line has to say why a model was unavailable."""
-    print(f"{path} ({run['mode']})")
-    for failure in (run["answer"] or {}).get("failures", []):
-        print(f"  {failure['check']}: {failure['what']}. Reported: {failure['reported']}. Recalculated: {failure['recalculated']}")
-    print(f"{run['status']}: {run['reason'] or run['answer']['headline']}", flush=True)
+    failures = (run["answer"] or {}).get("failures", [])
+    lines = [f"  {item['check']}: {item['what']}. Reported: {item['reported']}. Recalculated: {item['recalculated']}" for item in failures]
+    print(f"{path} ({run['mode']})", *lines, f"{run['status']}: {run['reason'] or run['answer']['headline']}", sep="\n", flush=True)
 
 
 def _exit_code(runs):

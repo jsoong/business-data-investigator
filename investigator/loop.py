@@ -18,10 +18,7 @@ from .model import ModelUnavailable, RequestRejected, build_request, last_text
 from .query_tool import QueryTool, file_hash
 from .schemas import read_report
 
-INCOMPLETE = "Incomplete"
-UNAVAILABLE = "Model unavailable"
-INVALID_REPORT = "Invalid report"
-
+INCOMPLETE, UNAVAILABLE, INVALID_REPORT = "Incomplete", "Model unavailable", "Invalid report"
 CUT_SHORT = {
     "max_tokens": f"The model's reply was cut off at the limit of {config.MAX_TOKENS:,} tokens.",
     "refusal": "The model declined to answer.",
@@ -41,9 +38,8 @@ class Stopped(Exception):
 def ask(question, model, data=config.DEFAULT_DATA, parents=(), settings=None):
     """Answer one question and return its run, ready to save.
 
-    `parents` holds the conversation's earlier runs, oldest first. A follow-up stays on their database
-    and sends their settings and messages again, unchanged. A replay passes the saved request as
-    `settings`, so a later prompt can't change an old run.
+    `parents` holds the conversation's earlier runs, oldest first. A follow-up stays on their database and sends their settings
+    and messages again, unchanged. A replay passes the saved request as `settings`, so a later prompt can't change an old run.
     """
     started = time.perf_counter()
     parent, inherited = parents[-1] if parents else None, []
@@ -70,10 +66,6 @@ def ask(question, model, data=config.DEFAULT_DATA, parents=(), settings=None):
         run.update(write_answer(database, run["report"], run["figures"], run["checks"]))
     except Stopped as stop:
         run["status"], run["reason"] = stop.args
-    except ModelUnavailable as error:
-        run["status"], run["reason"] = UNAVAILABLE, str(error)
-    except RequestRejected as error:  # a mistake in the app, so waiting for the API won't help
-        run["status"], run["reason"] = INCOMPLETE, str(error)
     run.update(tool.record(), tokens=_tokens(run["exchanges"]), seconds=round(time.perf_counter() - started, 1))
     if run["database_hash_before"] != run["database_hash_after"]:
         run.update(status=INCOMPLETE, reason="The database file changed while the question ran. Ask it again.", answer=None)
@@ -92,15 +84,12 @@ def _continue(parent, database):
 
 def _new_run(question, data, mode, parent, settings):
     """The fields known at the start, in the order a reader wants them. `ask` and `store.save` add the rest."""
-    model = {"id": settings["model"], "max_tokens": settings["max_tokens"], "effort": settings["output_config"]["effort"]}
     return {
         **{"id": None, "question": question, "data": data, "mode": mode, "parent": parent and parent["id"]},
         **{"status": None, "reason": None, "answer": None, "checks": [], "figures": [], "report": None, "queries": []},
         "asked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "model": model,
-        "prompt_hash": hashlib.sha256(settings["system"].encode()).hexdigest(),
-        "code_version": None,
-        "exchanges": [],
+        "model": {"id": settings["model"], "max_tokens": settings["max_tokens"], "effort": settings["output_config"]["effort"]},
+        **{"prompt_hash": hashlib.sha256(settings["system"].encode()).hexdigest(), "code_version": None, "exchanges": []},
     }
 
 
@@ -144,7 +133,8 @@ def _call(model, request, exchanges):
         exchange["reply"] = model.reply(request)
     except (ModelUnavailable, RequestRejected) as error:
         exchange["error"] = {"type": type(error).__name__, "message": str(error)}
-        raise
+        # A rejected request is a mistake in the app, so waiting for the API won't help.
+        raise Stopped(UNAVAILABLE if isinstance(error, ModelUnavailable) else INCOMPLETE, str(error)) from error
     return exchange["reply"]
 
 

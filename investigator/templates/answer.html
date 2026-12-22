@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set answer = run.answer or {} %}
+{% set simulated = (original or run).mode == "simulated" %}
 {% set checked = run.status == "Checked" %}
 {% set levels = {"segment": "By segment", "customer": "By customer", "order": "By order"} %}
 {% set query_words = {
@@ -33,15 +34,15 @@
 {% endif %}
 </details>
 {% else %}
-<p>No query ran.</p>
+<p>No query ran for this question.</p>
 {% endfor %}
 {% endmacro %}
 {% block title %}{{ run.question }}{% endblock %}
 {% block main %}
 <p><span class="label">{{ modes[run.mode] }}</span> <span class="label{{ " fail" if run.status not in ("Checked", "No records") }}">{{ run.status }}</span>
 <span class="soft">{{ run.data|capitalize }} data · asked {{ (original or run).asked_at[:16]|replace("T", " ") }} UTC</span></p>
-{% if run.mode == "simulated" or original and original.mode == "simulated" %}
-<p class="warning">This is a simulated run. Its replies were prepared in advance to show what the app does, so no model wrote them{{ " and its failure is simulated too" if not checked }}.</p>
+{% if simulated %}
+<p class="warning">This is a simulated run. Its replies were prepared in advance to show what the app does, so no model wrote them.{{ " Its failure is simulated too." if run.status not in ("Checked", "No records") }}</p>
 {% endif %}
 {% if original %}
 <p class="soft">The model’s replies are the saved ones. Every query and check ran again just now{{ ", and the results are the same as before" if not differences }}.</p>
@@ -94,7 +95,7 @@
 {% if answer.drivers %}
 <ul>
 {% for driver in answer.drivers %}
-<li>{{ driver.text }} <span class="soft">({% if driver.note %}{{ driver.note }}{% else %}from {{ from(sources[driver.level, driver.group, driver.measure, last_start]) }}{% endif %})</span></li>
+<li>{{ driver.text }} <span class="soft">({% if driver.note %}{{ driver.note }}{% else %}from {{ from(sources[driver.level, driver.group, driver.measure, last.start, last.end]) }}{% endif %})</span></li>
 {% endfor %}
 </ul>
 {% endif %}
@@ -111,15 +112,15 @@
 <tr class="level"><th colspan="{{ 4 + 3 * answer.periods|length }}">{{ levels[row.level] }}</th></tr>
 {% endif %}
 <tr{% if row.level == "total" %} class="total"{% endif %}><th>{{ row.group or "Total" }}</th>
-{% for cell in row.amounts %}{% set start = answer.periods[loop.index0].start %}
-{% for measure in ("gross", "refunds") %}<td class="number{{ " starts" if loop.first }}">{% if cell[measure] is none %}–{% else %}<a href="#{{ sources[row.level, row.group, measure, start] }}">{{ cell[measure]|money }}</a>{% endif %}</td>{% endfor %}
+{% for cell in row.amounts %}{% set period = answer.periods[loop.index0] %}
+{% for measure in ("gross", "refunds") %}<td class="number{{ " starts" if loop.first }}">{% if cell[measure] is none %}–{% else %}<a href="#{{ sources[row.level, row.group, measure, period.start, period.end] }}">{{ cell[measure]|money }}</a>{% endif %}</td>{% endfor %}
 <td class="number">{{ "–" if cell.net is none else cell.net|money }}</td>
 {% endfor %}
 {% for measure in ("gross", "refunds", "net") if answer.compared %}<td class="number{{ " starts" if loop.first }}">{{ "–" if row.change[measure] is none else row.change[measure]|signed }}</td>{% endfor %}
 </tr>
 {% endfor %}
 </table></div>
-{% if has_gaps %}
+{% if answer.table|map(attribute="amounts")|sum(start=[])|selectattr("net", "none")|list %}
 <p class="soft">– means that the model didn’t report this amount{{ ", or that nothing is recorded for the period" if answer.periods|rejectattr("first_record")|list }}.</p>
 {% endif %}
 {% if answer.counts %}
@@ -178,7 +179,7 @@
 <tr><td>{{ check.name }}</td><td class="{{ "pass" if check.passed else "fail" }}">{{ "Pass" if check.passed else "Fail" }}</td><td>{{ check_words[check.name] }}</td></tr>
 {% endfor %}
 </table></div>
-{% if run.figures %}
+{% if run.figures and run.status != "No records" %}
 <details>
 <summary>Every figure that was checked ({{ run.figures|length }})</summary>
 <div class="scroll"><table>
@@ -207,7 +208,7 @@
 {% for name, meaning in definitions.items() %}
 <li><b>{{ name }}:</b> {{ meaning }}</li>
 {% endfor %}
-<li><b>Model:</b> {{ run.model.id }}, {{ run.model.effort }} effort</li>
+<li><b>Model:</b> {% if simulated %}none. The replies were prepared in advance.{% else %}{{ run.model.id }}, {{ run.model.effort }} effort{% endif %}</li>
 <li><b>Saved run:</b> {{ run.id }}. Run <code>python -m investigator replay {{ run.id }}</code> to repeat its queries and checks without a key.</li>
 <li><b>Database:</b> {{ run.data }}, SHA-256 {{ run.database_hash_after[:12] }}…, {{ "unchanged by this question" if run.database_hash_before == run.database_hash_after else "changed while the question ran" }}</li>
 </ul>

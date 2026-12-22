@@ -9,10 +9,7 @@ DOCS = ROOT / "docs"
 EXPECTED = ROOT / "expected"
 SYSTEM_PROMPT = ROOT / "prompts" / "system.md"
 
-DATABASES = {
-    "seed": ROOT / "data" / "seed" / "seed.sqlite",
-    "extended": ROOT / "data" / "extended.sqlite",
-}
+DATABASES = {"seed": ROOT / "data" / "seed" / "seed.sqlite", "extended": ROOT / "data" / "extended.sqlite"}
 DEFAULT_DATA = "seed"
 
 # The model

@@ -1,13 +1,10 @@
 """The read-only query tool. Three layers stop a bad query, and each does a different job.
 
-1. The allow-list (`AllowList`). SQLite asks it about each action in a query. It allows reads of three
-   tables and refuses the rest: writes, PRAGMA, ATTACH, VACUUM, temp tables, SQLite's own tables and
-   load_extension.
-2. The one-statement limit. Python raises an error if anything follows the first statement, before
-   any of it runs. In `SELECT 1; DELETE FROM refunds`, the allow-list only ever sees the SELECT.
-3. The read-only connection (`open_read_only`). SQLite can't write to the database file, even if the
-   allow-list missed something. It can't replace the allow-list, because ATTACH, VACUUM INTO and temp
-   tables write somewhere else.
+1. The allow-list (`AllowList`): SQLite asks it about each action. It allows reads of three tables and refuses the rest.
+2. The one-statement limit: Python raises an error if anything follows the first statement, before any of it runs.
+   In `SELECT 1; DELETE FROM refunds`, the allow-list only ever sees the SELECT.
+3. The read-only connection (`open_read_only`): SQLite can't write to the file, even if the allow-list missed something.
+   It can't replace the allow-list, because ATTACH, VACUUM INTO and temp tables write somewhere else.
 
 The attempt counter is separate. It is the length of the log, which `QueryTool.run` adds to first.
 """
@@ -43,28 +40,17 @@ class QueryTool:
     def run(self, sql, purpose):
         """Log an attempt, run it if the question has any left, and return what the model may see."""
         used = len(self.log) - self._first
-        attempt = {
-            "query_id": f"Q{len(self.log) + 1}",
-            "sql": sql,
-            "purpose": purpose,
-            "attempts_left": max(0, config.QUERY_ATTEMPTS - used - 1),
-        }
+        attempt = {"query_id": f"Q{len(self.log) + 1}", "sql": sql, "purpose": purpose, "attempts_left": max(0, config.QUERY_ATTEMPTS - used - 1)}
         self.log.append(attempt)  # counted before it runs, so no error can give an attempt back
         started = time.perf_counter()
-        if used < config.QUERY_ATTEMPTS:
-            outcome = run_query(self.database_path, sql)
-        else:
-            outcome = _outcome("over_limit", f"Not run: all {config.QUERY_ATTEMPTS} attempts for this question are used.")
+        spent = _outcome("over_limit", f"Not run: all {config.QUERY_ATTEMPTS} attempts for this question are used.")
+        outcome = run_query(self.database_path, sql) if used < config.QUERY_ATTEMPTS else spent
         attempt.update(outcome, seconds=round(time.perf_counter() - started, 3))
         return {name: attempt[name] for name in RESULT_FIELDS}
 
     def record(self):
         """What to save for the current question. Call it when the question ends, however it ended."""
-        return {
-            "database_hash_before": self._hash_before,
-            "database_hash_after": file_hash(self.database_path),
-            "queries": self.log[self._first :],
-        }
+        return {"database_hash_before": self._hash_before, "database_hash_after": file_hash(self.database_path), "queries": self.log[self._first :]}
 
 
 class AllowList:

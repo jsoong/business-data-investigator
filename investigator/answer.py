@@ -1,33 +1,19 @@
 """The answer, written by code from checked figures. The model's own sentences follow, with their numbers removed.
 
-Code writes the headline, net and every change, so no amount depends on the model's wording.
+Code writes the headline, net and every change, so no amount depends on the model's wording. The sentences
+are in templates/wording.txt.
 """
 
-from datetime import date, timedelta
+from datetime import date
 
 from .checks import NumberFilter
 from .load_checks import load
 from .metrics import LEVELS, MEASURES, amounts, net, recorded_dates
+from .render import TEMPLATES, money, period_name
 
-CHECKED = "Checked"
-CHECK_FAILED = "Check failed"
-NO_RECORDS = "No records"
-
-NAMES = {"net": "net sales", "gross": "gross", "refunds": "refunds"}
+CHECKED, CHECK_FAILED, NO_RECORDS = "Checked", "Check failed", "No records"
 BY_CODE = "worked out by code, not queried"
-ONE_DAY = timedelta(days=1)
-
-
-def money(cents):
-    return f"{'−' if cents < 0 else ''}${abs(cents) // 100:,}.{abs(cents) % 100:02}"
-
-
-def period_name(start, end):
-    """Words that fit after “in”: “September 2026”, or “the period 2026-09-01 to 2026-09-14”."""
-    first, after = date.fromisoformat(start), date.fromisoformat(end)
-    last = after - ONE_DAY
-    whole_month = first.day == after.day == 1 and (first.year, first.month) == (last.year, last.month)
-    return f"{first:%B %Y}" if whole_month else f"the period {first} to {last}"
+WORDING = TEMPLATES.get_template("wording.txt").module
 
 
 def write_answer(database, report, figures, checks):
@@ -37,7 +23,7 @@ def write_answer(database, report, figures, checks):
     notes = [*_notes(periods), *load(database).warnings]
     answer = {"headline": None, "metric": report["reading"]["metric"], "periods": periods, "notes": notes}
     if not recorded:
-        answer["headline"] = f"Nothing is recorded in {' or '.join(period['name'] for period in periods)}."
+        answer["headline"] = WORDING.nothing(periods)
         return {"status": NO_RECORDS, "reason": answer["headline"], "answer": answer}
 
     clean = NumberFilter(database, report)
@@ -49,7 +35,8 @@ def write_answer(database, report, figures, checks):
     compared = [recorded[0], recorded[-1]] if recorded[0]["end"] <= recorded[-1]["start"] else []
     table = _table(figures, periods, compared)
     counts = [count for check in checks for count in check.get("counts", [])]
-    notes += _gaps(checks, clean)
+    # What a partial breakdown leaves out. The report named the groups, or Add up would have failed.
+    notes += [WORDING.gap(level, clean(level["left_out"])) for check in checks for level in check.get("levels", []) if level["gap"]]
     answer.update(
         headline=_headline(answer["metric"], table[0], periods, compared),
         compared=[period["name"] for period in compared],
@@ -75,16 +62,9 @@ def _notes(periods):
     for period in periods:
         first = period["first_record"]
         if not first:
-            yield f"Nothing is recorded in {period['name']}."
-        elif first == period["last_record"] and date.fromisoformat(period["end"]) - date.fromisoformat(period["start"]) > ONE_DAY:
-            yield f"Every record in {period['name']} is dated {first}, so the data may cover only part of it."
-
-
-def _gaps(checks, clean):
-    """What a partial breakdown leaves out. The report named the groups, or Add up would have failed."""
-    for level in (level for check in checks for level in check.get("levels", []) if level["gap"]):
-        when = period_name(level["start"], level["end"])
-        yield f"The {level['level']}s shown leave out {money(level['gap'])} of {level['measure']} in {when}: {', '.join(clean(level['left_out']))}."
+            yield WORDING.nothing([period])
+        elif first == period["last_record"] and (date.fromisoformat(period["end"]) - date.fromisoformat(period["start"])).days > 1:
+            yield WORDING.one_day(period)
 
 
 def _failures(figures, checks):
@@ -121,41 +101,17 @@ def _table(figures, periods, compared):
             gross, refunds = (known.get((level, group, measure, *place)) for measure in MEASURES)
             cells.append({"net": net(gross, refunds), "gross": gross, "refunds": refunds})
         before, after = (cells[periods.index(period)] for period in compared) if compared else ({}, {})
-        rows.append({"level": level, "group": group, "amounts": cells, "change": {name: _change(before[name], after[name]) for name in after}})
+        rows.append({"level": level, "group": group, "amounts": cells, "change": {name: None if None in (before[name], after[name]) else after[name] - before[name] for name in after}})
     return rows
 
 
-def _change(before, after):
-    return None if before is None or after is None else after - before
-
-
 def _headline(metric, total, periods, compared):
-    """The measure asked about, then the other two, so gross always stands beside net."""
-    lead, *others = sorted(NAMES, key=lambda name: name != metric)  # a stable sort, so only the first one moves
-    cells = {period["name"]: cells for period, cells in zip(periods, total["amounts"]) if period["first_record"]}
+    """The measure asked about, then the other two. A period with no records isn't stated here."""
+    measures = sorted(("net", *MEASURES), key=lambda name: name != metric)  # a stable sort, so only the first one moves
+    shown = [{**period, **cells} for period, cells in zip(periods, total["amounts"]) if period["first_record"]]
     if not compared:
-        return " ".join(_sentences(f"{_was(lead, one)} in {when}", *(_was(name, one) for name in others)) for when, one in cells.items())
-    first, last = (period["name"] for period in compared)
-    before, after, change = cells[first], cells[last], total["change"][lead]
-    opening = f"{NAMES[lead]} {_moved(change)} in {last}, to {money(after[lead])}" if change else f"{NAMES[lead]} stayed at {money(after[lead])} in {last}"
-    against = "" if compared[0]["end"] == compared[1]["start"] else f", compared with {first}"
-    return _sentences(opening + against, *(_went(name, before[name], after[name]) for name in others))
-
-
-def _sentences(lead, second, third):
-    return " ".join(f"{text[0].upper()}{text[1:]}." for text in (lead, f"{second}, and {third}"))
-
-
-def _was(name, cells):
-    return f"{NAMES[name]} {'was' if name == 'gross' else 'were'} {money(cells[name])}"
-
-
-def _moved(change):
-    return f"{'rose' if change > 0 else 'fell'} {money(abs(change))}"
-
-
-def _went(name, before, after):
-    return f"{NAMES[name]} " + (f"{'rose' if after > before else 'fell'} from {money(before)} to {money(after)}" if before != after else f"stayed at {money(after)}")
+        return " ".join(WORDING.state(measures, period) for period in shown)
+    return WORDING.compare(measures, shown[0], shown[-1], shown[0]["end"] == shown[-1]["start"])
 
 
 def _drivers(database, figures, first, last):
@@ -178,11 +134,9 @@ def _drivers(database, figures, first, last):
     total = change(measure, "total")[None]
     for customer, moved in sorted(change(measure, "customer").items()):
         if moved * total > 0 and 2 * abs(moved) > abs(total):
-            share = f"{customer} accounts for {money(abs(moved))} of the {money(abs(total))} {'rise' if total > 0 else 'fall'} in {NAMES[measure]}."
-            offset = f"{customer}’s {NAMES[measure]} {_moved(moved)}; the total {_moved(total)}."
-            yield driver("customer", customer, (first, last), offset if abs(moved) > abs(total) else share)
+            yield driver("customer", customer, (first, last), WORDING.customer(customer, measure, moved, total))
     if measure == "refunds":
         refunds = amounts(database, measure, last["start"], last["end"], "order")
         for order, held in sorted(refunds.items()):
             if 2 * held > sum(refunds.values()):
-                yield driver("order", order, (last,), f"Order {order} holds {money(held)} of the {money(sum(refunds.values()))} refunded in {last['name']}.")
+                yield driver("order", order, (last,), WORDING.order(order, held, sum(refunds.values()), last["name"]))

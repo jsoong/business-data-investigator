@@ -18,16 +18,14 @@ def create_app():
     def home():
         saved = sorted(map(store.read, store.all_runs()), key=lambda run: run["asked_at"], reverse=True)
         chosen = {"question": request.args.get("question", ""), "data": request.args.get("data", config.DEFAULT_DATA)}
-        has_key = bool(os.environ.get(config.API_KEY_NAME, "").strip())
-        return render.fill("home.html", saved=saved, has_key=has_key, key_name=config.API_KEY_NAME, **chosen)
+        return render.fill("home.html", saved=saved, has_key=os.environ.get(config.API_KEY_NAME, "").strip(), key_name=config.API_KEY_NAME, **chosen)
 
     @app.post("/ask")
     def ask_question():
         here = request.host_url.rstrip("/")
         if request.headers.get("Origin", here) != here:  # a form on another site could spend the owner's credit
             abort(403)
-        question, parent = request.form.get("question", "").strip(), request.form.get("parent")
-        data = request.form.get("data", config.DEFAULT_DATA)
+        question, parent, data = (request.form.get(name, default).strip() for name, default in (("question", ""), ("parent", ""), ("data", config.DEFAULT_DATA)))
         if not question or data not in config.DATABASES:
             return _message("Nothing was asked", "Write a question, and choose one of the two datasets.", 400)
         run = ask(question, LiveModel(), data, _conversation(parent) if parent else [])

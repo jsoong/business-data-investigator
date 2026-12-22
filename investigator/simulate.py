@@ -3,10 +3,11 @@
 import json
 from pathlib import Path
 
+from .files import read_json
 from .model import ModelUnavailable
 
 QUESTION = "Why did net sales change from August to September 2026?"
-SCENARIOS = json.loads(Path(__file__).with_name("simulated_replies.json").read_text(encoding="utf-8"))
+SCENARIOS = read_json(Path(__file__).with_name("simulated_replies.json"))
 
 
 def reply(stop_reason, *content):
