@@ -312,8 +312,11 @@ def test_the_seed_report_shows_the_difference_and_gives_no_reason(tmp_path, monk
     assert set(files) == {".html", ".json"}
     text = words(files[".html"])
     assert "Refunds rose $20.00 in September 2026, to $30.00." in text
-    assert "No reason is recorded for any of these refunds." in text
     document = json.loads(files[".json"])
+    # The demo is recorded again now and then, so its sentences come from the saved run and not from here.
+    said = [item["sentence"] for item in document["answer"]["explanation"]] + [item["unknown"] for item in document["answer"]["unknowns"]]
+    assert all(" ".join(sentence.split()) in text for sentence in said)
+    assert any(re.search(r"\b(no|not|don.t)\b.*\b(reasons?|why)\b", sentence, re.I) for sentence in said)
     for name in ("question", "definitions", "answer", "queries", "figures", "checks"):
         assert document[name], name
     assert document["answer"]["assumptions"] and document["answer"]["explanation"] and document["queries"][0]["rows"]
@@ -323,8 +326,9 @@ def test_the_seed_report_shows_the_difference_and_gives_no_reason(tmp_path, monk
 def test_an_exported_follow_up_holds_the_queries_it_cites(tmp_path):
     files = exported("demo/2-segments", tmp_path)
     [earlier] = json.loads(files[".json"])["earlier_questions"]
-    assert [item["query_id"] for item in earlier["queries"]] == ["Q1", "Q2", "Q3", "Q4"]
-    assert '<details id="Q2"' in files[".html"]
+    assert earlier["queries"] == store.read("demo/1-net-sales")["queries"]
+    cited = {item["query_id"] for item in json.loads(files[".json"])["figures"]}
+    assert cited and all(f'<details id="{query_id}"' in files[".html"] for query_id in cited)
 
 
 @pytest.mark.parametrize("run", ["demo/1-net-sales", "demo/2-segments", "simulated/raw-join", "simulated/outage"])
