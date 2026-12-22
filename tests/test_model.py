@@ -8,6 +8,7 @@ import pytest
 
 from investigator import config, live_check
 from investigator.loop import ask
+from investigator.metrics import LEVELS, MEASURES
 from investigator.model import LiveModel, ModelUnavailable, RequestRejected, build_request
 from investigator.schemas import REPORT_SCHEMA, RUN_QUERY_TOOL, read_report
 
@@ -24,7 +25,7 @@ REPORT = {
     "next_check": "Look at the order that was refunded twice.",
 }
 THINKING = {"type": "thinking", "thinking": "", "signature": "made-up"}
-CALL = {"type": "tool_use", "id": "toolu_1", "name": "run_query", "input": {"sql": "SELECT 1", "purpose": "Totals"}}
+CALL = {"type": "tool_use", "id": "toolu_1", "name": "run_query", "input": {"sql": "SELECT SUM(amount_cents) AS gross_cents FROM orders", "purpose": "Totals"}}
 
 
 def reply(stop_reason, *content):
@@ -111,6 +112,11 @@ def test_schemas_use_only_what_the_api_accepts(schema):
     for part in objects(schema):
         assert part["additionalProperties"] is False
         assert part["required"] == list(part["properties"])
+
+
+def test_the_report_schema_names_the_same_measures_and_levels_as_the_metrics():
+    figure = REPORT_SCHEMA["properties"]["figures"]["items"]["properties"]
+    assert (figure["measure"]["enum"], figure["level"]["enum"]) == (list(MEASURES), list(LEVELS))
 
 
 def test_a_good_report_has_no_problems():
@@ -209,7 +215,7 @@ def test_live_check_sends_the_first_reply_back_unchanged_and_reads_the_report(ap
     assert [question] == sent[0]["messages"]
     assert answer == {"role": "assistant", "content": QUERY["content"]}
     assert results["content"][0]["tool_use_id"] == "toolu_1"
-    assert json.loads(results["content"][0]["content"])["rows"] == [["2026-08-01", 10000, 1000], ["2026-09-01", 10000, 3000]]
+    assert json.loads(results["content"][0]["content"])["rows"] == [[20000]]
     printed = capsys.readouterr().out
     assert "Reply 1: tool_use" in printed and "Reply 2: end_turn" in printed and "matches the schema" in printed
 

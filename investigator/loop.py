@@ -87,7 +87,7 @@ def _continue(parent, database):
     if file_hash(database) != parent["database_hash_after"]:
         raise CannotAsk("The database has changed since the earlier answer, so a follow-up could contradict it. Ask a new question instead.")
     last = parent["exchanges"][-1]
-    return last["request"], [*last["request"]["messages"], _said_by_model(last["reply"])]
+    return last["request"], [*last["request"]["messages"], said_by_model(last["reply"])]
 
 
 def _new_run(question, data, mode, parent, settings):
@@ -115,7 +115,7 @@ def _investigate(model, settings, messages, tool, exchanges, lacks):
         reply = _call(model, {**settings, "messages": list(messages)}, exchanges)
         stop = reply["stop_reason"]
         if stop == "tool_use":
-            messages += [_said_by_model(reply), {"role": "user", "content": _run_queries(reply, tool)}]
+            messages += [said_by_model(reply), {"role": "user", "content": run_queries(reply, tool)}]
             continue
         if stop not in ("end_turn", "schema_enforcement_failed"):
             raise Stopped(INCOMPLETE, CUT_SHORT.get(stop, f"The model stopped for a reason this app doesn't know: {stop}."))
@@ -131,7 +131,7 @@ def _investigate(model, settings, messages, tool, exchanges, lacks):
         chances, calls = chances - 1, calls + 1  # the extra chance isn't one of the nine calls
         if missing:
             request = f"Your report lacks {', '.join(missing)}. Query what you need, then send the whole report again."
-            messages += [_said_by_model(reply), {"role": "user", "content": request}]
+            messages += [said_by_model(reply), {"role": "user", "content": request}]
         # After a wrong format, the reply stays out of the messages, so the next request is identical.
     raise Stopped(INCOMPLETE, f"The model used all {config.MODEL_CALLS} calls without giving a report.")
 
@@ -148,7 +148,7 @@ def _call(model, request, exchanges):
     return exchange["reply"]
 
 
-def _run_queries(reply, tool):
+def run_queries(reply, tool):
     """Answer every tool call in a reply, refused ones included."""
     results = []
     for call in (block for block in reply["content"] if block["type"] == "tool_use"):
@@ -157,7 +157,7 @@ def _run_queries(reply, tool):
     return results
 
 
-def _said_by_model(reply):
+def said_by_model(reply):
     return {"role": "assistant", "content": reply["content"]}
 
 

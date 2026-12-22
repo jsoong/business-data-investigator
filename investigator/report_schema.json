@@ -1,0 +1,114 @@
+{
+  "type": "object",
+  "properties": {
+    "reading": {
+      "type": "object",
+      "properties": {
+        "metric": {"type": "string", "enum": ["net", "gross", "refunds"], "description": "What the question's measure was taken to mean"},
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start": {"type": "string", "format": "date", "description": "First date included, YYYY-MM-DD"},
+              "end": {"type": "string", "format": "date", "description": "First date after the period, so it is excluded, YYYY-MM-DD"}
+            },
+            "required": ["start", "end"],
+            "additionalProperties": false
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assumption": {"type": "string", "description": "One assumption, without units"},
+              "topic": {"type": "string", "description": "One or two words"}
+            },
+            "required": ["assumption", "topic"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["metric", "periods", "assumptions"],
+      "additionalProperties": false
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "measure": {"type": "string", "enum": ["gross", "refunds"], "description": "Never net or a change"},
+          "start": {"type": "string", "format": "date", "description": "First date included, YYYY-MM-DD"},
+          "end": {"type": "string", "format": "date", "description": "First date after the period, so it is excluded, YYYY-MM-DD"},
+          "level": {"type": "string", "enum": ["total", "segment", "customer", "order"], "description": "What the figure covers"},
+          "group": {"type": ["string", "null"], "description": "The segment, customer ID or order ID. Null for the total"},
+          "amount_cents": {"type": "integer", "description": "Whole cents, as the query returned it"},
+          "query_id": {"type": "string", "description": "The query whose result holds this value, such as Q1"},
+          "column": {"type": "string", "description": "The result column that holds this value, exactly as the query named it"}
+        },
+        "required": ["measure", "start", "end", "level", "group", "amount_cents", "query_id", "column"],
+        "additionalProperties": false
+      }
+    },
+    "other_figures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {"type": "string", "description": "What was counted or worked out"},
+          "value": {"type": "number"},
+          "unit": {"type": "string", "description": "Such as orders or percent"},
+          "group": {"type": ["string", "null"], "description": "The group it covers. Null for everything"},
+          "query_id": {"type": "string", "description": "The query whose result holds this value, such as Q1"},
+          "column": {"type": "string", "description": "The result column that holds this value, exactly as the query named it"}
+        },
+        "required": ["label", "value", "unit", "group", "query_id", "column"],
+        "additionalProperties": false
+      }
+    },
+    "partial_levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "groups_left_out": {"type": "array", "items": {"type": "string"}, "description": "Groups left out on purpose"},
+          "measure": {"type": "string", "enum": ["gross", "refunds"], "description": "The measure they were left out of"},
+          "start": {"type": "string", "format": "date", "description": "First date included, YYYY-MM-DD"},
+          "end": {"type": "string", "format": "date", "description": "First date after the period, so it is excluded, YYYY-MM-DD"},
+          "level": {"type": "string", "enum": ["segment", "customer", "order"], "description": "The level the groups belong to"}
+        },
+        "required": ["groups_left_out", "measure", "start", "end", "level"],
+        "additionalProperties": false
+      }
+    },
+    "explanation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sentence": {"type": "string", "description": "One plain sentence on what moved, with no amounts"},
+          "measure": {"type": "string", "enum": ["net", "gross", "refunds"], "description": "The measure the sentence is about"}
+        },
+        "required": ["sentence", "measure"],
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unknown": {"type": "string", "description": "What the records can't show"},
+          "evidence": {"type": "string", "description": "The evidence that would settle it"},
+          "topic": {"type": "string", "description": "One or two words"}
+        },
+        "required": ["unknown", "evidence", "topic"],
+        "additionalProperties": false
+      }
+    },
+    "next_check": {"type": "string", "description": "One sentence on what to check next"}
+  },
+  "required": ["reading", "figures", "other_figures", "partial_levels", "explanation", "unknowns", "next_check"],
+  "additionalProperties": false
+}
