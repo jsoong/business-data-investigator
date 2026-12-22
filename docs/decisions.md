@@ -130,3 +130,20 @@ These came up while reading the runs. None was changed, so that the effect of th
 - Answer 5-1 lists something under “what the records can't show” that they can: which September refunds belong to earlier orders. No check covers that.
 - Answer 4-2 suggests checking that a refund on O3 isn't a duplicate. The prompt says not to suggest a possible reason, and this comes close.
 - Answer 4-1 says that O3 has “more than one refund”. The prompt rules out counts in words, and the number filter only finds digits.
+
+## Stage 7: optional extras
+
+**P10, the raw join beside the right totals**
+
+- **It has a page of its own at `/raw-join`, linked from the first page.** Wrong figures then never share a page with an answer. The page is labeled “Deliberate mistake”, and the wrong side of the table says “wrong on purpose”.
+- **The wrong query really runs, on the seed, each time the page opens.** It goes through the same limits and allow-list as the model's queries. The right totals come from `metrics.py`, so neither side is typed in.
+- **It uses the seed, because the $30 rise and the $20 fall are the seed's figures.** The simulated raw join is on the extended data, where September gross is $187.00 against $137.00. The page links to it, to show the check catching the mistake.
+- **The query is in `investigator/raw_join.sql`, and the function that runs it is in `simulate.py`.** That module already holds what is prepared to show a failure. A test sends the same query as an answer, and it ends as Check failed.
+
+**Making room**
+
+- **Room was made before anything was added, because the code was one line under the runner's limit.** The reasons for a cut-off reply moved to `templates/wording.txt`, and one function now writes every amount. The rest is small repetition. All 115 pages and exports of the saved runs stayed the same, byte for byte.
+
+**Tests**
+
+- **Two export tests quoted the first recording of the demo, and failed after it was recorded again.** They now compare the export with the saved run. They still need a sentence that says no reason is recorded.

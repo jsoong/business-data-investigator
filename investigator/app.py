@@ -4,7 +4,7 @@ import os
 
 from flask import Flask, Response, abort, redirect, request
 
-from . import config, render, store
+from . import config, render, simulate, store
 from .load_checks import BadData
 from .loop import CannotAsk, ask
 from .model import LiveModel
@@ -41,6 +41,10 @@ def create_app():
         original = _conversation(run)[-1]
         runs, differences = store.rerun(run)
         return render.answer_page(runs, original=original, differences=[field for field, *_ in differences])
+
+    @app.get("/raw-join")
+    def raw_join():
+        return render.fill("raw_join.html", **simulate.raw_join(config.DATABASES["seed"]))
 
     @app.get("/export/<any(html, json):ending>/<path:run>")
     def export(ending, run):

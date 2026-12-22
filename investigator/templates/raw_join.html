@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}A deliberate mistake{% endblock %}
+{% block main %}
+{% set first, last = months[0], months[-1] %}
+{% macro moved(change) %}{{ "rose" if change > 0 else "fell" }} {{ change|abs|money }}{% endmacro %}
+{% macro cells(row, plus) %}
+{% for name in ("raw_join", "right") %}{% for cents in row[name] %}<td class="number{{ " starts" if loop.first }}{{ " fail" if cents != row.right[loop.index0] }}">{{ cents|money(plus) }}</td>{% endfor %}{% endfor %}
+{% endmacro %}
+<p><span class="label fail">Deliberate mistake</span> <span class="soft">Seed data · no model is involved</span></p>
+<h1>Why code checks every figure</h1>
+<p class="headline">A common mistake says net sales {{ moved(changes.raw_join|last) }}. They really {{ moved(changes.right|last) }}.</p>
+<p class="warning">The raw join’s figures below are wrong on purpose. They are here only to show what the checks are for.</p>
+<div class="scroll"><table>
+<caption>Net sales are gross sales minus refunds. Both sides are worked out from the data each time this page opens.</caption>
+<tr><th rowspan="2">Period</th><th class="starts fail" colspan="3">Raw join (wrong on purpose)</th><th class="starts" colspan="3">Right totals</th></tr>
+<tr>{% for _ in range(2) %}<th class="number starts">Gross</th><th class="number">Refunds</th><th class="number">Net</th>{% endfor %}</tr>
+{% for month in months %}
+<tr><th>{{ period_name(month.start, month.end) }}</th>{{ cells(month, "") }}</tr>
+{% endfor %}
+<tr class="total"><th>Change</th>{{ cells(changes, "+") }}</tr>
+</table></div>
+
+<h2>What goes wrong</h2>
+<p>This query joins each order to its refunds, then adds up both. An order with two refunds comes back as two rows, so its amount counts twice. Here that is order O3, which was refunded twice in {{ period_name(last.start, last.end) }}.</p>
+<pre>{{ sql }}</pre>
+<p>The query runs without an error, and its {{ period_name(first.start, first.end) }} totals are right. Nothing about it looks wrong.</p>
+
+<h2>What stops it</h2>
+<p>The <b>Recalculate</b> check adds up orders and refunds separately, in plain code. When the two disagree, the page shows both figures and holds back the explanation. <a href="/replay/simulated/raw-join">See a simulated answer that makes this mistake</a>, on the extended data.</p>
+{% endblock %}

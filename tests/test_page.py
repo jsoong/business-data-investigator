@@ -12,6 +12,7 @@ from investigator.cli import main
 from investigator.loop import ask
 from investigator.model import LiveModel, ModelUnavailable, RequestRejected, ScriptedModel
 from investigator.render import _steps, answer_page, fill
+from investigator.simulate import RAW_JOIN
 from scripted import AUGUST, BOTH, QUESTION, SEED_REPORT, SEPTEMBER, TOTALS, call, figures, query, reply, report
 
 JUNE = ("2026-06-01", "2026-07-01")
@@ -164,6 +165,28 @@ def test_a_planted_error_turns_one_check_red_and_holds_back_the_explanation():
     assert re.findall(r'<tr><td>([\w ]+)</td><td class="(\w+)">(\w+)</td><td>', page) == checks
     assert "total gross in September 2026 $187.00 $137.00" in words(page)
     assert "Refunds rose while gross stayed level" not in page and "<svg" not in page
+
+
+# P10: a deliberate mistake
+
+
+def test_the_raw_join_stands_beside_the_right_totals_and_is_labeled(browser):
+    assert '<a href="/raw-join">' in browser.get("/").text
+    page = browser.get("/raw-join").text
+    text = words(page)
+    assert "Deliberate mistake" in text and "Raw join (wrong on purpose) Right totals" in text
+    assert "A common mistake says net sales rose $30.00. They really fell $20.00." in text
+    assert "August 2026 $100.00 $10.00 $90.00 $100.00 $10.00 $90.00" in text
+    assert "September 2026 $150.00 $30.00 $120.00 $100.00 $30.00 $70.00" in text
+    assert "Change +$50.00 +$20.00 +$30.00 $0.00 +$20.00 −$20.00" in text
+    wrong = re.findall(r'<td class="number[^"]* fail">([^<]+)<', page)
+    assert wrong == ["$150.00", "$120.00", "+$50.00", "+$30.00"]  # only the raw join's side is marked
+
+
+def test_the_checks_catch_the_same_raw_join_in_an_answer(post):
+    raw = figures("Q1", "total", (AUGUST, None, 10000, 1000), (SEPTEMBER, None, 15000, 3000))
+    text = words(post([query(RAW_JOIN), report(BOTH, raw)]))
+    assert "Simulated Check failed" in text and "total gross in September 2026 $150.00 $100.00" in text
 
 
 # T8: every status and every stop reason
