@@ -182,8 +182,8 @@ All of this counts toward the eight hours allowed, planning included. The figure
 | Planning with AI help: the build spec, the frozen tests, the stage prompts and the build runner | 4 h 30 min |
 | Owner’s own work on the data | 10 min |
 | The build: Claude Code sessions, checks and live runs | 1 h 54 min |
-| Owner’s review: choosing the change, judging answers and checking the documents | 15 min |
-| **Total, of the 8 hours allowed** | **6 h 49 min** |
+| Owner’s review: choosing the change, judging answers and checking the documents | 56 min |
+| **Total, of the 8 hours allowed** | **7 h 30 min** |
 | Not counted: waiting for usage limits and outages | 0 min |
 <!-- /time -->
 
