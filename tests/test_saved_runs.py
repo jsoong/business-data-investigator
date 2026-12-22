@@ -102,6 +102,26 @@ def test_an_edited_row_or_figure_in_a_saved_run_is_found(runs):
     assert [field for field, *_ in store.replay("edited")] == ["figures[0].amount_cents", "queries[0].rows[0][1]"]
 
 
+def test_an_edited_copy_is_replayed_itself_and_not_the_run_it_was_copied_from(runs, tmp_path, capsys):
+    save_conversation(runs)
+    text = (runs / "talk" / "1.json").read_text(encoding="utf-8")
+    copy = tmp_path / "copy.json"
+    copy.write_text(text.replace("to $70.00", "to $75.00"), encoding="utf-8")  # only in the headline, which code wrote
+    assert main(["replay", str(copy)]) == 1
+    assert "amounts[1] was $75.00, now $70.00" in capsys.readouterr().out
+    copy.write_text(text, encoding="utf-8")
+    assert main(["replay", str(copy)]) == 0
+
+
+def test_a_run_whose_parent_is_missing_fails_and_the_rest_still_replay(runs, capsys):
+    save_conversation(runs)
+    store.save(ask(QUESTION, ScriptedModel(FIRST)), runs, "zlast")
+    (runs / "talk" / "1.json").unlink()
+    assert main(["replay", "--all"]) == 1
+    out = capsys.readouterr().out
+    assert "There is no saved run called talk/1." in out and "DIFFERENT: talk/2\nSame: zlast" in out
+
+
 def test_only_a_listed_difference_is_expected(runs, capsys):
     save_conversation(runs)
     saved = store.read("talk/1")

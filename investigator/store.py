@@ -5,6 +5,7 @@ A run's ID is its path under runs/ without the ending, such as `demo/1-net-sales
 
 import functools
 import os
+import re
 import secrets
 import subprocess
 from datetime import datetime
@@ -50,12 +51,11 @@ def code_version():
 
 
 def read(run):
-    """Load a run by its path or its ID."""
+    """Load a run by its path or its ID. Its ID is where the file is now, so a moved copy can't pass for the original."""
     for path in (Path(run), config.RUNS / f"{run}.json"):
-        if path.is_file():
-            saved = read_json(path)
-            if "exchanges" in saved:
-                return saved
+        saved = read_json(path) if path.is_file() else {}
+        if "exchanges" in saved:
+            return {**saved, "id": run_id(path)}
     raise NoRun(f"There is no saved run called {run}.")
 
 
@@ -83,15 +83,20 @@ def replay(run):
     """What differs when a saved run is replayed. A replay that can't run is a difference too."""
     try:
         return rerun(run)[1]
-    except (BadData, CannotAsk) as error:
+    except (BadData, CannotAsk, NoRun) as error:  # NoRun: the run it follows is missing
         return [("replay", "worked", str(error))]
 
 
 def _compared(run):
-    """What a replay must reproduce. Times differ, and so do SQLite's error texts between versions."""
+    """What a replay must reproduce. Times differ, and so do SQLite's error texts between versions.
+
+    The wording of a line that code writes may change, but not the amounts in it.
+    """
+    answer = run["answer"] or {}
+    written = re.findall(r"−?\$[\d.,]*\d", str([answer.get(name) for name in ("headline", "notes", "drivers", "failures")]))
     parts = {name: run[name] for name in ("status", "report", "figures", "checks", "database_hash_before", "database_hash_after")}
     queries = [{name: query[name] for name in QUERY_PARTS} for query in run["queries"]]
-    return {**parts, "queries": queries, "table": (run["answer"] or {}).get("table"), "model_calls": len(run["exchanges"])}
+    return {**parts, "queries": queries, "table": answer.get("table"), "amounts": written, "model_calls": len(run["exchanges"])}
 
 
 def _differences(saved, new, field=""):
