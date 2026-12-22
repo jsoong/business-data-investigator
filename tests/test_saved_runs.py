@@ -140,6 +140,14 @@ def test_a_saved_reply_loads_back_identical(runs):
     assert saved == run
 
 
+def test_an_id_does_not_depend_on_what_windows_says_about_a_file_being_written(runs, monkeypatch):
+    """While another thread saves, Path.resolve can return the long form of a path, which isn't under runs/."""
+    run = ask(QUESTION, ScriptedModel(FIRST))
+    monkeypatch.setattr("pathlib.Path.resolve", lambda path, strict=False: type(path)(f"//?/{path}"))
+    assert store.save(run, runs / "eval-t", "1-3") == runs / "eval-t" / "1-3.json"
+    assert run["id"] == store.run_id(runs / "eval-t" / "1-3.json") == "eval-t/1-3"
+
+
 def test_a_saved_run_holds_what_a_reader_needs_and_no_key(runs, monkeypatch):
     monkeypatch.setenv(config.API_KEY_NAME, "<your-key>")
     path = store.save(ask(QUESTION, ScriptedModel(FIRST)), runs)

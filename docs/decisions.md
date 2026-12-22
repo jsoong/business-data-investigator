@@ -92,6 +92,7 @@ At the end of this stage, `investigator/` had about 1,550 lines, over the 1,200-
 
 - **Three workers each ask every question once, with question 2 last.** That gives three at once, and the first answers are ready before a follow-up needs one.
 - **A follow-up takes the same repeat of question 1, or another repeat if that one has no report.** If none has one, question 2 can't be asked and the command exits with 1.
+- **A run's ID is worked out from the text of its path, without asking Windows about the file.** `Path.resolve()` sometimes returned the long `\\?\` form while another worker was saving, about once in 1,400 saves. The run then had a full path as its ID, which no other computer could replay. The runner's tests found it.
 - **An API error is saved as `4-1-error-1.json` and doesn't count as an answer.** The command stops, and running it again asks only what is missing. With no key, nothing is saved.
 - **A request the API rejects makes `eval` exit with 1.** It is a mistake in the app, so counting it as a wrong answer would blame the model.
 - **“Shows net” means that the report gives both gross and refunds as the answer key has them.** Net follows from those two, and the model never reports it.
@@ -108,5 +109,5 @@ At the end of this stage, `investigator/` had about 1,550 lines, over the 1,200-
 
 ### Known issues
 
-- `investigator/` has 1,597 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. No file is over 170. The templates and JSON files come on top: about 750 lines. Any later stage that adds code has to remove some first.
+- `investigator/` has 1,599 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. No file is over 170. The templates and JSON files come on top: about 750 lines. Any later stage that adds code has to remove some first.
 - The page doesn't show that a question is running, and a double click asks twice. That is P9, which is marked Should.

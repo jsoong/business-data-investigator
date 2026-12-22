@@ -4,6 +4,7 @@ A run's ID is its path under runs/ without the ending, such as `demo/1-net-sales
 """
 
 import functools
+import os
 import secrets
 import subprocess
 from datetime import datetime
@@ -24,13 +25,14 @@ class NoRun(Exception):
 
 def save(run, folder, name=None):
     """Write a run as soon as it ends, give it its ID, and return its path."""
-    path = Path(folder).resolve() / f"{name or f'{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(2)}'}.json"
+    name = name or f"{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(2)}"
+    path = Path(os.path.abspath(folder)) / f"{name}.json"
     run["id"], run["code_version"] = run_id(path), code_version()
     return write_json(path, run)
 
 
 def run_id(path):
-    path = Path(path).resolve().with_suffix("")
+    path = Path(os.path.abspath(path)).with_suffix("")  # resolve() can add “\\?\” while another thread saves
     return (path.relative_to(config.RUNS) if path.is_relative_to(config.RUNS) else path).as_posix()
 
 
