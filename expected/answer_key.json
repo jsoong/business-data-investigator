@@ -1,0 +1,476 @@
+{
+  "seed": {
+    "2026-08": {
+      "total": {
+        "all": {
+          "gross": 10000,
+          "refunds": 1000,
+          "net": 9000
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 5000,
+          "refunds": 1000,
+          "net": 4000
+        },
+        "large": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 5000,
+          "refunds": 1000,
+          "net": 4000
+        },
+        "C2": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 1000
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 0
+        },
+        "O4": {
+          "refunds": 0
+        }
+      }
+    },
+    "2026-09": {
+      "total": {
+        "all": {
+          "gross": 10000,
+          "refunds": 3000,
+          "net": 7000
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 5000,
+          "refunds": 3000,
+          "net": 2000
+        },
+        "large": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 5000,
+          "refunds": 3000,
+          "net": 2000
+        },
+        "C2": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 0
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 3000
+        },
+        "O4": {
+          "refunds": 0
+        }
+      }
+    }
+  },
+  "extended": {
+    "2026-07": {
+      "total": {
+        "all": {
+          "gross": 7000,
+          "refunds": 300,
+          "net": 6700
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 3000,
+          "refunds": 300,
+          "net": 2700
+        },
+        "large": {
+          "gross": 4000,
+          "refunds": 0,
+          "net": 4000
+        },
+        "mid": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        },
+        "C2": {
+          "gross": 4000,
+          "refunds": 0,
+          "net": 4000
+        },
+        "C3": {
+          "gross": 3000,
+          "refunds": 300,
+          "net": 2700
+        },
+        "C4": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        },
+        "C5": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 0
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 0
+        },
+        "O4": {
+          "refunds": 0
+        },
+        "O5": {
+          "refunds": 300
+        },
+        "O6": {
+          "refunds": 0
+        },
+        "O7": {
+          "refunds": 0
+        },
+        "O8": {
+          "refunds": 0
+        },
+        "O9": {
+          "refunds": 0
+        },
+        "O10": {
+          "refunds": 0
+        },
+        "O11": {
+          "refunds": 0
+        },
+        "O12": {
+          "refunds": 0
+        },
+        "O13": {
+          "refunds": 0
+        }
+      }
+    },
+    "2026-08": {
+      "total": {
+        "all": {
+          "gross": 13700,
+          "refunds": 1400,
+          "net": 12300
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 7500,
+          "refunds": 1400,
+          "net": 6100
+        },
+        "large": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        },
+        "mid": {
+          "gross": 1200,
+          "refunds": 0,
+          "net": 1200
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 5000,
+          "refunds": 1000,
+          "net": 4000
+        },
+        "C2": {
+          "gross": 5000,
+          "refunds": 0,
+          "net": 5000
+        },
+        "C3": {
+          "gross": 1250,
+          "refunds": 400,
+          "net": 850
+        },
+        "C4": {
+          "gross": 1250,
+          "refunds": 0,
+          "net": 1250
+        },
+        "C5": {
+          "gross": 1200,
+          "refunds": 0,
+          "net": 1200
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 1000
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 0
+        },
+        "O4": {
+          "refunds": 0
+        },
+        "O5": {
+          "refunds": 400
+        },
+        "O6": {
+          "refunds": 0
+        },
+        "O7": {
+          "refunds": 0
+        },
+        "O8": {
+          "refunds": 0
+        },
+        "O9": {
+          "refunds": 0
+        },
+        "O10": {
+          "refunds": 0
+        },
+        "O11": {
+          "refunds": 0
+        },
+        "O12": {
+          "refunds": 0
+        },
+        "O13": {
+          "refunds": 0
+        }
+      }
+    },
+    "2026-09": {
+      "total": {
+        "all": {
+          "gross": 13700,
+          "refunds": 3700,
+          "net": 10000
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 7500,
+          "refunds": 3400,
+          "net": 4100
+        },
+        "large": {
+          "gross": 6200,
+          "refunds": 0,
+          "net": 6200
+        },
+        "mid": {
+          "gross": 0,
+          "refunds": 300,
+          "net": -300
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 5000,
+          "refunds": 3000,
+          "net": 2000
+        },
+        "C2": {
+          "gross": 6200,
+          "refunds": 0,
+          "net": 6200
+        },
+        "C3": {
+          "gross": 1000,
+          "refunds": 400,
+          "net": 600
+        },
+        "C4": {
+          "gross": 1500,
+          "refunds": 0,
+          "net": 1500
+        },
+        "C5": {
+          "gross": 0,
+          "refunds": 300,
+          "net": -300
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 0
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 3000
+        },
+        "O4": {
+          "refunds": 0
+        },
+        "O5": {
+          "refunds": 0
+        },
+        "O6": {
+          "refunds": 0
+        },
+        "O7": {
+          "refunds": 400
+        },
+        "O8": {
+          "refunds": 0
+        },
+        "O9": {
+          "refunds": 300
+        },
+        "O10": {
+          "refunds": 0
+        },
+        "O11": {
+          "refunds": 0
+        },
+        "O12": {
+          "refunds": 0
+        },
+        "O13": {
+          "refunds": 0
+        }
+      }
+    },
+    "2026-10": {
+      "total": {
+        "all": {
+          "gross": 2000,
+          "refunds": 500,
+          "net": 1500
+        }
+      },
+      "segment": {
+        "small": {
+          "gross": 2000,
+          "refunds": 500,
+          "net": 1500
+        },
+        "large": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        },
+        "mid": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        }
+      },
+      "customer": {
+        "C1": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        },
+        "C2": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        },
+        "C3": {
+          "gross": 0,
+          "refunds": 500,
+          "net": -500
+        },
+        "C4": {
+          "gross": 2000,
+          "refunds": 0,
+          "net": 2000
+        },
+        "C5": {
+          "gross": 0,
+          "refunds": 0,
+          "net": 0
+        }
+      },
+      "order": {
+        "O1": {
+          "refunds": 0
+        },
+        "O2": {
+          "refunds": 0
+        },
+        "O3": {
+          "refunds": 0
+        },
+        "O4": {
+          "refunds": 0
+        },
+        "O5": {
+          "refunds": 0
+        },
+        "O6": {
+          "refunds": 0
+        },
+        "O7": {
+          "refunds": 0
+        },
+        "O8": {
+          "refunds": 0
+        },
+        "O9": {
+          "refunds": 0
+        },
+        "O10": {
+          "refunds": 500
+        },
+        "O11": {
+          "refunds": 0
+        },
+        "O12": {
+          "refunds": 0
+        },
+        "O13": {
+          "refunds": 0
+        }
+      }
+    }
+  }
+}

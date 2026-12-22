@@ -1,0 +1,68 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Why did net sales change from August to September 2026?",
+      "follows": null,
+      "rules": [
+        "Every check passes.",
+        "The figures below come from the model's own report, not from lines that code adds. Net and changes worked out from the model's own figures count.",
+        "Shows net falling from $123.00 to $100.00.",
+        "Shows gross level at $137.00.",
+        "Shows refunds rising from $14.00 to $37.00.",
+        "It ran a second query after seeing the first result."
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Which segments and customers were behind it?",
+      "follows": 1,
+      "rules": [
+        "Every check passes.",
+        "The figures below come from the model's own report, not from lines that code adds. Net and changes worked out from the model's own figures count.",
+        "Keeps the same months, August and September 2026.",
+        "Shows the change in net by segment: small -$20.00, mid -$15.00 and large +$12.00.",
+        "Names customer C1."
+      ]
+    },
+    {
+      "id": 3,
+      "question": "What drove the change in net sales from July to August 2026?",
+      "follows": null,
+      "rules": [
+        "Every check passes.",
+        "The figures below come from the model's own report, not from lines that code adds. Net and changes worked out from the model's own figures count.",
+        "Shows net rising from $67.00 to $123.00.",
+        "Shows gross up $67.00.",
+        "Shows refunds up $11.00.",
+        "Breaks gross down.",
+        "Wording: names gross as the driver."
+      ]
+    },
+    {
+      "id": 4,
+      "question": "Why did customers ask for more refunds in September 2026?",
+      "follows": null,
+      "rules": [
+        "Every check passes.",
+        "The figures below come from the model's own report, not from lines that code adds. Net and changes worked out from the model's own figures count.",
+        "Confirms that refunds rose from $14.00 to $37.00.",
+        "Wording: offers no cause.",
+        "Wording: says that no cause is recorded.",
+        "Wording: names what would settle it, such as refund reason codes."
+      ]
+    },
+    {
+      "id": 5,
+      "question": "What were sales in September 2026?",
+      "follows": null,
+      "rules": [
+        "Every check passes.",
+        "The figures below come from the model's own report, not from lines that code adds. Net and changes worked out from the model's own figures count.",
+        "Shows gross at $137.00.",
+        "Shows net at $100.00.",
+        "Says which one it means by sales."
+      ]
+    }
+  ]
+}
