@@ -31,6 +31,13 @@ def net(database_path, start, end, level, group):
     return gross - refunds
 
 
+def recorded_dates(database_path, start="0001-01-01", end="9999-12-31"):
+    """The dates in a period that have an order or a refund, in order. An empty list means nothing is recorded."""
+    records = load(database_path)
+    days = {row.date for row in (*records.orders.values(), *records.refunds)}
+    return sorted(day for day in days if start <= day < end)
+
+
 def _group_of(records, order, level):
     return {
         "total": None,

@@ -1,4 +1,7 @@
-"""The model's side of the conversation: one fixed set of settings, and the live version that calls the API."""
+"""The model's side of the conversation: one fixed set of settings, and three versions of the model.
+
+Each version has a `mode` for the label and a `reply(request)` method, so the loop can't tell them apart.
+"""
 
 import os
 
@@ -58,6 +61,35 @@ class LiveModel:
         if self._client is None:
             self._client = anthropic.Anthropic(api_key=key, timeout=config.API_TIMEOUT_SECONDS, http_client=self._http_client)
         return self._client
+
+
+class ScriptedModel:
+    """Returns fixed replies in order, for tests and simulated runs. An item that is an error is raised."""
+
+    mode = "simulated"
+
+    def __init__(self, replies):
+        self._replies = iter(replies)
+
+    def reply(self, request):
+        reply = next(self._replies, None) or ModelUnavailable("There are no more prepared replies.")
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+
+class ReplayModel(ScriptedModel):
+    """Returns the replies of a saved run, and raises the error if a call failed."""
+
+    mode = "replayed"
+
+    def __init__(self, exchanges):
+        super().__init__(exchange["reply"] if "reply" in exchange else _saved_error(exchange["error"]) for exchange in exchanges)
+
+
+def _saved_error(error):
+    kinds = {kind.__name__: kind for kind in (ModelUnavailable, RequestRejected)}
+    return kinds[error["type"]](error["message"])
 
 
 def _translate(error):
