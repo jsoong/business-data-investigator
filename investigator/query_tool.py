@@ -119,7 +119,7 @@ def _explain(error, refused):
     if isinstance(error, sqlite3.ProgrammingError) and "one statement" in str(error):
         return _outcome("refused", f"Refused: {error}")  # Python has no code for this, only these words
     if getattr(error, "sqlite_errorcode", None) == sqlite3.SQLITE_INTERRUPT:
-        return _outcome("timed_out", f"Stopped: the query ran for longer than {config.QUERY_SECONDS} second.")
+        return _outcome("timed_out", f"Stopped at the time limit of {config.QUERY_SECONDS} s.")
     return _outcome("failed", str(error))
 
 
@@ -129,14 +129,16 @@ def _read_result(cursor):
         raise ValueError("There is no query in this SQL.")
     columns = [column[0] for column in cursor.description]
     rows, size = [], _size(columns)
+    if size > config.RESULT_BYTES:
+        raise ValueError(f"The column names alone are over {config.RESULT_BYTES // 1024} KB.")
     for row in cursor:
         if len(rows) == config.RESULT_ROWS:
-            return _cut_off(columns, rows, f"a result can hold at most {config.RESULT_ROWS} rows")
+            return _cut_off(columns, rows, f"{config.RESULT_ROWS} rows")
         for column, value in zip(columns, row):
             _check_value(column, value)
         size += _size(row)
         if size > config.RESULT_BYTES:
-            return _cut_off(columns, rows, f"a result can hold at most {config.RESULT_BYTES // 1024} KB")
+            return _cut_off(columns, rows, f"{config.RESULT_BYTES // 1024} KB for a whole result")
         rows.append(list(row))
     return _outcome("worked" if rows else "no_rows", columns=columns, rows=rows)
 
@@ -153,8 +155,8 @@ def _size(values):
     return len(json.dumps(values, ensure_ascii=False).encode())
 
 
-def _cut_off(columns, rows, reason):
-    return _outcome("cut_off", f"Cut off after {len(rows)} rows, because {reason}. More rows exist.", columns, rows)
+def _cut_off(columns, rows, limit):
+    return _outcome("cut_off", f"Cut off at the limit of {limit}. Rows shown: {len(rows)}, and more exist.", columns, rows)
 
 
 def _outcome(status, error=None, columns=(), rows=()):

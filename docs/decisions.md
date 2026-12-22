@@ -33,3 +33,15 @@ One date error can't be seen from refunds alone: a range shifted a day at both e
 - **The live check answers the model's query with totals from `metrics.py`, and doesn't run its SQL.** The query tool is built in the next stage, and this check is about what the API accepts.
 - **The live check fails if the model reports without calling the tool.** The tool can't be forced, and a skipped call would leave it untested. The third model call is only for a failed format or an extra query.
 - **`LiveModel` raises `ModelUnavailable` for an outage, a rate limit, a rejected key, a billing problem or no key, and `RequestRejected` for other API errors.** The first exits with 3. The second is a mistake in the app, so it exits with 1 and prints the API's words.
+
+## Stage 3: read-only query tool
+
+- **The attempt counter is the length of the log.** An attempt is logged before it runs, so no error can give one back, and there is no second counter to drift.
+- **An attempt over the limit gets a query ID too.** It is logged and answered like any other, so a follow-up's numbers continue after it.
+- **`tool.log` holds the whole conversation, and `tool.record()` returns only the current question.** A follow-up can cite an earlier query, but each question is saved in its own file. `record()` also works out the hash afterwards, so call it when the question ends, however it ended.
+- **A second statement is recognised by Python's words, “one statement”.** Python gives that error no code, and raises the same type for a `?` placeholder, which is a mistake and counts as failed. A frozen test fails if the words ever change. Refusals by the allow-list still come from its flag.
+- **The reason for a cut-off goes in `error`.** The fixed result has no other field for it, and both the model and the page read that one.
+- **A result's size is counted as JSON, with its column names.** That is how it's saved, and close to what the model is sent. If the first row alone is too large, the result is cut off with no rows. If the column names alone are too large, the query fails.
+- **SQLite checks the time every 10 of its own steps.** It can't stop in the middle of one step, and at 1,000 a deliberately slow `LIKE` ran for 83 seconds. At 10 it stopped after about 2, so one very slow step can still pass the 1-second limit.
+- **Waiting for a locked file is limited to the same 1 second.** Python's default is 5, and the time limit doesn't cover waiting.
+- **`EXPLAIN SELECT` is allowed.** It reads nothing outside the three tables, and refusing it would need a rule of its own.
