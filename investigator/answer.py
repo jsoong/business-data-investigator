@@ -34,7 +34,8 @@ def write_answer(database, report, figures, checks):
     """Return the run's status, its reason and its answer."""
     periods = [_describe(database, *place) for place in sorted({(period["start"], period["end"]) for period in report["reading"]["periods"]})]
     recorded = [period for period in periods if period["first_record"]]
-    answer = {"headline": None, "metric": report["reading"]["metric"], "periods": periods, "notes": [*_notes(periods), *load(database).warnings]}
+    notes = [*_notes(periods), *load(database).warnings]
+    answer = {"headline": None, "metric": report["reading"]["metric"], "periods": periods, "notes": notes}
     if not recorded:
         answer["headline"] = f"Nothing is recorded in {' or '.join(period['name'] for period in periods)}."
         return {"status": NO_RECORDS, "reason": answer["headline"], "answer": answer}
@@ -48,6 +49,7 @@ def write_answer(database, report, figures, checks):
     compared = [recorded[0], recorded[-1]] if recorded[0]["end"] <= recorded[-1]["start"] else []
     table = _table(figures, periods, compared)
     counts = [count for check in checks for count in check.get("counts", [])]
+    notes += _gaps(checks, clean)
     answer.update(
         headline=_headline(answer["metric"], table[0], periods, compared),
         compared=[period["name"] for period in compared],
@@ -76,6 +78,13 @@ def _notes(periods):
             yield f"Nothing is recorded in {period['name']}."
         elif first == period["last_record"] and date.fromisoformat(period["end"]) - date.fromisoformat(period["start"]) > ONE_DAY:
             yield f"Every record in {period['name']} is dated {first}, so the data may cover only part of it."
+
+
+def _gaps(checks, clean):
+    """What a partial breakdown leaves out. The report named the groups, or Add up would have failed."""
+    for level in (level for check in checks for level in check.get("levels", []) if level["gap"]):
+        when = period_name(level["start"], level["end"])
+        yield f"The {level['level']}s shown leave out {money(level['gap'])} of {level['measure']} in {when}: {', '.join(clean(level['left_out']))}."
 
 
 def _failures(figures, checks):

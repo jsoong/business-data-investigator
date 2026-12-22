@@ -45,3 +45,31 @@ One date error can't be seen from refunds alone: a range shifted a day at both e
 - **SQLite checks the time every 10 of its own steps.** It can't stop in the middle of one step, and at 1,000 a deliberately slow `LIKE` ran for 83 seconds. At 10 it stopped after about 2, so one very slow step can still pass the 1-second limit.
 - **Waiting for a locked file is limited to the same 1 second.** Python's default is 5, and the time limit doesn't cover waiting.
 - **`EXPLAIN SELECT` is allowed.** It reads nothing outside the three tables, and refusing it would need a rule of its own.
+
+## Stage 4: investigation loop, answer checks, saving and replay
+
+- **A run is a plain dict and the only state.** A follow-up rebuilds its conversation and query log from the saved runs before it, so it works the same after a restart, from a command and in a replay.
+- **A run's ID is its path under `runs/`, such as `demo/1-net-sales`.** Evaluation sets repeat file names, so a bare name could find the wrong parent.
+- **Follow-ups and replays send the settings of the saved request, not today's.** The API rejects a changed prompt in mid-conversation, and a later prompt change can't alter how an old run replays.
+- **A follow-up needs a parent that ended with a report.** After a refusal or an outage there is no finished conversation to continue. It borrows totals only from a parent that ended as Checked.
+- **The one extra chance covers both kinds of bad report.** A failed format followed by missing totals ends as Incomplete, not in a third try.
+- **An empty list of periods, or one that doesn't end after it starts, counts as a failed format.** The schema can't say either.
+- **A request the API rejects ends as Incomplete with exit code 1.** It is a mistake in the app, and Model unavailable would tell the runner to wait and try again.
+- **If the database file changes while a question runs, the question ends as Incomplete.** Its queries may have read two versions.
+- **Match accepts a zero from any complete query that has the named column.** A grouped query often returns August but no September row for a group, and Match can't tell which row is which month. Recalculate still has to get zero.
+- **“Counts and rates” is a fourth check, listed only when a report has some.** The other three always run.
+- **A failed answer holds back all of the model's sentences, not only the explanation.** What to check next could rest on the wrong figure too.
+- **The headline compares the first and last period that hold records.** If periods overlap, it states each one and gives no change.
+- **A customer is named only when it moved in the same direction as the total.** If it moved further than the total did, both changes are given. The order line appears only when refunds moved most.
+- **A period longer than a day gets a warning when all its records fall on one day.** That covers October and leaves the seed's September alone. Every period also states its first and last recorded date.
+- **A four-digit number counts as a year only within a year of the records or the periods asked about.** On the seed, “refunds rose by 2000” is an amount. “14 orders” after a month is a count, not a day.
+- **The prompt adds three rules of its own.** A question that says something changed but names one period is compared with the period before it. A “why” question looks at least one level below the total. A question about which groups moved net sales reports gross and refunds for each.
+- **Replay compares statuses, rows, the report, figures, checks, the table, the database hash and the number of model calls.** It ignores times, SQLite's error texts, which differ between versions, and the wording of lines that code writes. A listed difference also covers the parts of its field.
+- **`replay --all` fails when there is nothing to replay.** An empty folder proves nothing.
+- **`demo` keeps the last answers until it has a new one.** Running it without a key would otherwise delete the saved demo.
+- **`code_version` is the last commit that changed `investigator/` or `prompts/`.** Commits that only save runs don't change it.
+- **`answer.py` and `simulate.py` aren't in the spec's layout.** What code writes from checked figures is separate from the checks, and the prepared replies serve both `simulate` and the tests.
+
+### Known issue
+
+`investigator/` has about 1,550 lines, over the 1,200-line aim and under the runner's limit of 1,600. No file is over 250. The page and the evaluation are still to come, so the next stage will need to save lines elsewhere.

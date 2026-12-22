@@ -54,7 +54,8 @@ A follow-up question continues the same conversation with six new attempts. Keep
 - Never report net or a change. Code works those out from your figures.
 
 **`other_figures`**
-- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure.
+- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure, so don't count rows yourself.
+- Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.
 
 **`explanation`, `unknowns` and `next_check`**
 - Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.

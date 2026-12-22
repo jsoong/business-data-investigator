@@ -124,8 +124,10 @@ class NumberFilter:
         year = "|".join(str(number) for number in range(min(near, default=1) - 1, max(near, default=0) + 2))
         month = "(?:" + "|".join([*calendar.month_name[1:], *calendar.month_abbr[1:], "Sept"]) + r")\.?"
         day = r"(?:0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?"
-        dates = [rf"(?:{year})-(?:0[1-9]|1[0-2])(?:-\d\d)?", rf"{month} {day}(?:,? (?:{year}))?", rf"{day} (?:of )?{month}(?: (?:{year}))?", year]
-        unit = r"\s*(?:%|per ?cent|cents?\b|dollars?\b|USD|orders\b|refunds\b|customers\b|times\b)"
+        things = r"(?!\s*(?:orders|refunds|customers|times)\b)"  # in “In August 14 orders”, 14 is a count
+        dates = [rf"(?:{year})-(?:0[1-9]|1[0-2])(?:-\d\d)?", rf"{month} {day},? (?:{year})", rf"{day} (?:of )?{month} (?:{year})", year]
+        dates += [rf"{month} {day}{things}", rf"{day} (?:of )?{month}{things}"]
+        unit = r"\s*(?:%|per ?cent|cents?\b|dollars?\b|USD)"
         keep = rf"(?<!\w)(?:(?:{'|'.join([*ids, r'Q\d+'])})(?!\w)|(?:{'|'.join(dates)})(?!\w|[.,]\d|{unit}))"
         digit = "[\\d\u00bc-\u00be\u2150-\u215e]"  # and fractions such as ½
         number = rf"(?:(?<!\w)[-−+]\s?)?(?:[$€£]\s?[-−]?)?\w*{digit}\w*(?:[.,:/]?{digit}\w*)*(?:\s?%)?"

@@ -142,6 +142,10 @@ def test_a_gap_passes_only_if_the_report_names_what_it_left_out_there(partial, p
     [level] = run["checks"][2]["levels"]
     assert (level["added"], level["total"], level["gap"]) == (3000, 3700, 700)  # shown either way
     assert verdicts(run) == {"Match": True, "Recalculate": True, "Add up": passes}
+    if passes:
+        assert run["answer"]["notes"] == ["The customers shown leave out $7.00 of refunds in September 2026: C3, C5."]
+    else:
+        assert run["answer"]["failures"] == [{"check": "Add up", "what": "refunds added up by customer in September 2026", "reported": "$30.00", "recalculated": "$37.00"}]
 
 
 def test_the_same_figure_reported_twice_counts_once():
@@ -245,6 +249,9 @@ def test_a_count_is_traced_and_labelled_and_a_wrong_one_fails(value, passes):
         ("Net fell −$20.00 (−14.6 %), from 1,234.50 to 2000 cents.", "Net fell # (#), from # to # cents."),
         ("Refunds rose by 2000 in September 2026.", "Refunds rose by # in September 2026."),
         ("O3, RF2 and C1 in Q2 on 2026-09-20.", "O3, RF2 and C1 in Q2 on 2026-09-20."),
+        ("In September 2026 refunds rose, and August 2026 orders didn’t.", "In September 2026 refunds rose, and August 2026 orders didn’t."),
+        ("O3 was refunded on September 20 and 21 September 2026", "O3 was refunded on September 20 and 21 September 2026"),
+        ("September 20 refunds of 2026 dollars, or 2026%", "September # refunds of # dollars, or #"),
         ("C1-C3 and O3’s refunds, mid-2026", "C1-C3 and O3’s refunds, mid-2026"),
         ("From 5 September to Sept. 21, 2026, or 2025", "From 5 September to Sept. 21, 2026, or 2025"),
         ("In August 14 orders came in, 3x more, ½ of them USD37", "In August # orders came in, # more, # of them #"),
