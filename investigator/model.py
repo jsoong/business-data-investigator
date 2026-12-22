@@ -3,6 +3,7 @@
 Each version has a `mode` for the label and a `reply(request)` method, so the loop can't tell them apart.
 """
 
+import json
 import os
 
 import anthropic
@@ -50,9 +51,15 @@ class LiveModel:
     def reply(self, request):
         """Return the API's reply as a plain dict that can be saved and sent back unchanged."""
         try:
-            return self.connect().messages.create(**request).to_dict(mode="json")
+            message = self.connect().messages.create(**request)
         except anthropic.APIError as error:
             raise _translate(error) from error
+        except json.JSONDecodeError:
+            message = None
+        reply = message.to_dict(mode="json") if isinstance(message, anthropic.types.Message) else {}
+        if not (reply.get("stop_reason") and isinstance(reply.get("content"), list)):  # such as a sign-in page from a proxy
+            raise ModelUnavailable("Something answered in place of the API, or its reply was damaged.")
+        return reply
 
     def connect(self):
         """The API client. Raises ModelUnavailable if there is no key."""

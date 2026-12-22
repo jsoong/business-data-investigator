@@ -34,7 +34,7 @@ def read_report(text):
 
 
 def _mismatches(value, schema, place):
-    """Yield each difference between a value and a schema. It covers only the keywords used above."""
+    """Yield each difference between a value and a schema. It covers only the keywords these schemas use."""
     types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
     if not any(_has_type(value, name) for name in types):
         yield f"{place} isn't {' or '.join(types)}"
@@ -58,6 +58,6 @@ def _has_type(value, name):
     if name == "null":
         return value is None
     if name in ("integer", "number"):  # Python counts True as a number, and accepts NaN in JSON
-        is_number = isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+        is_number = isinstance(value, (int, float)) and not isinstance(value, bool) and abs(value) < math.inf
         return is_number and (name == "number" or value == int(value))
     return isinstance(value, {"object": dict, "array": list, "string": str}[name])

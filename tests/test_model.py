@@ -147,6 +147,12 @@ def test_a_bad_report_says_what_is_wrong(path, value, problem):
     assert read_report(json.dumps(report))[1] == [problem]
 
 
+def test_an_amount_too_large_for_a_real_number_is_read_and_not_a_crash():
+    big = copy.deepcopy(REPORT)
+    big["figures"][0]["amount_cents"] = 10**400
+    assert read_report(json.dumps(big)) == (big, [])
+
+
 def test_a_missing_field_and_broken_json_are_problems():
     assert read_report(json.dumps({k: v for k, v in REPORT.items() if k != "unknowns"}))[1] == ["report.unknowns is missing"]
     assert read_report('{"reading": ')[0] is None
@@ -182,6 +188,15 @@ def test_each_kind_of_outage_says_what_happened(api, response, words):
     model, _ = api(response)
     with pytest.raises(ModelUnavailable, match=words):
         model.reply(build_request("rules", []))
+
+
+@pytest.mark.parametrize("body", [{"text": "<html>Sign in</html>", "headers": {"content-type": "text/html"}}, {"text": "{oops", "headers": {"content-type": "application/json"}}, {"json": {}}, {"json": []}])
+def test_a_reply_that_is_not_the_apis_ends_as_model_unavailable(monkeypatch, body):
+    monkeypatch.setenv(config.API_KEY_NAME, "<your-key>")
+    model = LiveModel(httpx2.Client(transport=httpx2.MockTransport(lambda request: httpx2.Response(200, **body))))
+    run = ask("Why did net sales change?", model)
+    assert (run["status"], run["answer"], run["mode"]) == ("Model unavailable", None, "live")
+    assert "in place of the API" in run["reason"]
 
 
 def test_a_stuck_call_ends_the_question_as_model_unavailable(api):
