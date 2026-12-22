@@ -30,7 +30,7 @@ A local app where a person asks why sales changed. A Claude model investigates t
 
 ## Set up
 
-You need Git and Python 3.11 or later. The project was built on 3.13. Run every command from the repository's folder.
+You need Git and Python 3.11 or later. The steps below were run in clean clones on Windows with Python 3.13 and on Ubuntu with Python 3.14. They haven't been tried on macOS. Run every command from the repository's folder.
 
 **Windows, in PowerShell**
 
