@@ -1,0 +1,2816 @@
+{
+ "id": "eval-after/1-1",
+ "question": "Why did net sales change from August to September 2026?",
+ "data": "extended",
+ "mode": "live",
+ "parent": null,
+ "status": "Checked",
+ "reason": null,
+ "answer": {
+  "headline": "Net sales fell $23.00 in September 2026, to $100.00. Gross stayed at $137.00, and refunds rose from $14.00 to $37.00.",
+  "metric": "net",
+  "periods": [
+   {
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "name": "August 2026",
+    "first_record": "2026-08-01",
+    "last_record": "2026-08-20"
+   },
+   {
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "name": "September 2026",
+    "first_record": "2026-09-01",
+    "last_record": "2026-09-21"
+   }
+  ],
+  "notes": [],
+  "compared": [
+   "August 2026",
+   "September 2026"
+  ],
+  "table": [
+   {
+    "level": "total",
+    "group": null,
+    "amounts": [
+     {
+      "net": 12300,
+      "gross": 13700,
+      "refunds": 1400
+     },
+     {
+      "net": 10000,
+      "gross": 13700,
+      "refunds": 3700
+     }
+    ],
+    "change": {
+     "net": -2300,
+     "gross": 0,
+     "refunds": 2300
+    }
+   },
+   {
+    "level": "segment",
+    "group": "large",
+    "amounts": [
+     {
+      "net": 5000,
+      "gross": 5000,
+      "refunds": 0
+     },
+     {
+      "net": 6200,
+      "gross": 6200,
+      "refunds": 0
+     }
+    ],
+    "change": {
+     "net": 1200,
+     "gross": 1200,
+     "refunds": 0
+    }
+   },
+   {
+    "level": "segment",
+    "group": "mid",
+    "amounts": [
+     {
+      "net": 1200,
+      "gross": 1200,
+      "refunds": 0
+     },
+     {
+      "net": -300,
+      "gross": 0,
+      "refunds": 300
+     }
+    ],
+    "change": {
+     "net": -1500,
+     "gross": -1200,
+     "refunds": 300
+    }
+   },
+   {
+    "level": "segment",
+    "group": "small",
+    "amounts": [
+     {
+      "net": 6100,
+      "gross": 7500,
+      "refunds": 1400
+     },
+     {
+      "net": 4100,
+      "gross": 7500,
+      "refunds": 3400
+     }
+    ],
+    "change": {
+     "net": -2000,
+     "gross": 0,
+     "refunds": 2000
+    }
+   },
+   {
+    "level": "order",
+    "group": "O1",
+    "amounts": [
+     {
+      "net": null,
+      "gross": null,
+      "refunds": 1000
+     },
+     {
+      "net": null,
+      "gross": null,
+      "refunds": null
+     }
+    ],
+    "change": {
+     "net": null,
+     "gross": null,
+     "refunds": null
+    }
+   },
+   {
+    "level": "order",
+    "group": "O3",
+    "amounts": [
+     {
+      "net": null,
+      "gross": null,
+      "refunds": null
+     },
+     {
+      "net": null,
+      "gross": null,
+      "refunds": 3000
+     }
+    ],
+    "change": {
+     "net": null,
+     "gross": null,
+     "refunds": null
+    }
+   },
+   {
+    "level": "order",
+    "group": "O5",
+    "amounts": [
+     {
+      "net": null,
+      "gross": null,
+      "refunds": 400
+     },
+     {
+      "net": null,
+      "gross": null,
+      "refunds": null
+     }
+    ],
+    "change": {
+     "net": null,
+     "gross": null,
+     "refunds": null
+    }
+   },
+   {
+    "level": "order",
+    "group": "O7",
+    "amounts": [
+     {
+      "net": null,
+      "gross": null,
+      "refunds": null
+     },
+     {
+      "net": null,
+      "gross": null,
+      "refunds": 400
+     }
+    ],
+    "change": {
+     "net": null,
+     "gross": null,
+     "refunds": null
+    }
+   },
+   {
+    "level": "order",
+    "group": "O9",
+    "amounts": [
+     {
+      "net": null,
+      "gross": null,
+      "refunds": null
+     },
+     {
+      "net": null,
+      "gross": null,
+      "refunds": 300
+     }
+    ],
+    "change": {
+     "net": null,
+     "gross": null,
+     "refunds": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "level": "customer",
+    "group": "C1",
+    "measure": "refunds",
+    "text": "C1 accounts for $20.00 of the $23.00 rise in refunds.",
+    "note": "worked out by code, not queried"
+   },
+   {
+    "level": "order",
+    "group": "O3",
+    "measure": "refunds",
+    "text": "Order O3 holds $30.00 of the $37.00 refunded in September 2026.",
+    "note": null
+   }
+  ],
+  "counts": [
+   {
+    "label": "Refunds recorded against O3 in September 2026",
+    "value": 2,
+    "unit": "refunds",
+    "group": "O3",
+    "query_id": "Q3",
+    "column": "refund_count",
+    "match": true,
+    "note": "traced, not recalculated"
+   }
+  ],
+  "assumptions": [
+   {
+    "assumption": "Plain “sales” is read as net sales, which is gross sales less refunds.",
+    "topic": "measure"
+   },
+   {
+    "assumption": "Refunds count in the period of their refund date, even when the order was placed earlier.",
+    "topic": "refund timing"
+   }
+  ],
+  "explanation": [
+   {
+    "sentence": "Net sales fell from August to September because refunds rose while total gross sales were unchanged.",
+    "measure": "net"
+   },
+   {
+    "sentence": "The small segment accounts for most of the higher refunds, and order O3, placed in September by customer C1, has the largest refund amount.",
+    "measure": "refunds"
+   },
+   {
+    "sentence": "The mid segment also had refunds in September, on order O9, which was placed in August.",
+    "measure": "refunds"
+   },
+   {
+    "sentence": "Within the flat gross total, the large segment rose and the mid segment had no orders in September, while the small segment was unchanged.",
+    "measure": "gross"
+   }
+  ],
+  "unknowns": [
+   {
+    "unknown": "The records don't show why any of these refunds were requested.",
+    "evidence": "Refund reason codes or support case notes for the refunded orders",
+    "topic": "refund reasons"
+   }
+  ],
+  "next_check": "Pull the reason codes or case notes for the refunds on order O3 first, then for those on O7 and O9.",
+  "numbers_removed": 0
+ },
+ "checks": [
+  {
+   "name": "Match",
+   "passed": true
+  },
+  {
+   "name": "Recalculate",
+   "passed": true
+  },
+  {
+   "name": "Add up",
+   "passed": true,
+   "levels": [
+    {
+     "measure": "gross",
+     "start": "2026-08-01",
+     "end": "2026-09-01",
+     "level": "segment",
+     "added": 13700,
+     "total": 13700,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    },
+    {
+     "measure": "refunds",
+     "start": "2026-08-01",
+     "end": "2026-09-01",
+     "level": "segment",
+     "added": 1400,
+     "total": 1400,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    },
+    {
+     "measure": "gross",
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "level": "segment",
+     "added": 13700,
+     "total": 13700,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    },
+    {
+     "measure": "refunds",
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "level": "segment",
+     "added": 3700,
+     "total": 3700,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    },
+    {
+     "measure": "refunds",
+     "start": "2026-08-01",
+     "end": "2026-09-01",
+     "level": "order",
+     "added": 1400,
+     "total": 1400,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    },
+    {
+     "measure": "refunds",
+     "start": "2026-09-01",
+     "end": "2026-10-01",
+     "level": "order",
+     "added": 3700,
+     "total": 3700,
+     "gap": 0,
+     "left_out": [],
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Counts and rates",
+   "passed": true,
+   "counts": [
+    {
+     "label": "Refunds recorded against O3 in September 2026",
+     "value": 2,
+     "unit": "refunds",
+     "group": "O3",
+     "query_id": "Q3",
+     "column": "refund_count",
+     "match": true,
+     "note": "traced, not recalculated"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "measure": "gross",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "total",
+   "group": null,
+   "amount_cents": 13700,
+   "query_id": "Q1",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 13700
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "total",
+   "group": null,
+   "amount_cents": 1400,
+   "query_id": "Q1",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 1400
+  },
+  {
+   "measure": "gross",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "total",
+   "group": null,
+   "amount_cents": 13700,
+   "query_id": "Q1",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 13700
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "total",
+   "group": null,
+   "amount_cents": 3700,
+   "query_id": "Q1",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 3700
+  },
+  {
+   "measure": "gross",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "large",
+   "amount_cents": 5000,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 5000
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "large",
+   "amount_cents": 0,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 0
+  },
+  {
+   "measure": "gross",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "mid",
+   "amount_cents": 1200,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 1200
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "mid",
+   "amount_cents": 0,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 0
+  },
+  {
+   "measure": "gross",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "small",
+   "amount_cents": 7500,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 7500
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "segment",
+   "group": "small",
+   "amount_cents": 1400,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 1400
+  },
+  {
+   "measure": "gross",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "large",
+   "amount_cents": 6200,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 6200
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "large",
+   "amount_cents": 0,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 0
+  },
+  {
+   "measure": "gross",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "mid",
+   "amount_cents": 0,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 0
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "mid",
+   "amount_cents": 300,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 300
+  },
+  {
+   "measure": "gross",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "small",
+   "amount_cents": 7500,
+   "query_id": "Q2",
+   "column": "gross_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 7500
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "segment",
+   "group": "small",
+   "amount_cents": 3400,
+   "query_id": "Q2",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 3400
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "order",
+   "group": "O1",
+   "amount_cents": 1000,
+   "query_id": "Q3",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 1000
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-08-01",
+   "end": "2026-09-01",
+   "level": "order",
+   "group": "O5",
+   "amount_cents": 400,
+   "query_id": "Q3",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 400
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "order",
+   "group": "O3",
+   "amount_cents": 3000,
+   "query_id": "Q3",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 3000
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "order",
+   "group": "O7",
+   "amount_cents": 400,
+   "query_id": "Q3",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 400
+  },
+  {
+   "measure": "refunds",
+   "start": "2026-09-01",
+   "end": "2026-10-01",
+   "level": "order",
+   "group": "O9",
+   "amount_cents": 300,
+   "query_id": "Q3",
+   "column": "refunds_cents",
+   "inherited": false,
+   "match": true,
+   "recalculated": 300
+  }
+ ],
+ "report": {
+  "reading": {
+   "metric": "net",
+   "periods": [
+    {
+     "start": "2026-08-01",
+     "end": "2026-09-01"
+    },
+    {
+     "start": "2026-09-01",
+     "end": "2026-10-01"
+    }
+   ],
+   "assumptions": [
+    {
+     "assumption": "Plain “sales” is read as net sales, which is gross sales less refunds.",
+     "topic": "measure"
+    },
+    {
+     "assumption": "Refunds count in the period of their refund date, even when the order was placed earlier.",
+     "topic": "refund timing"
+    }
+   ]
+  },
+  "figures": [
+   {
+    "measure": "gross",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "total",
+    "group": null,
+    "amount_cents": 13700,
+    "query_id": "Q1",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "total",
+    "group": null,
+    "amount_cents": 1400,
+    "query_id": "Q1",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "total",
+    "group": null,
+    "amount_cents": 13700,
+    "query_id": "Q1",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "total",
+    "group": null,
+    "amount_cents": 3700,
+    "query_id": "Q1",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "large",
+    "amount_cents": 5000,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "large",
+    "amount_cents": 0,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "mid",
+    "amount_cents": 1200,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "mid",
+    "amount_cents": 0,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "small",
+    "amount_cents": 7500,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "segment",
+    "group": "small",
+    "amount_cents": 1400,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "large",
+    "amount_cents": 6200,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "large",
+    "amount_cents": 0,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "mid",
+    "amount_cents": 0,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "mid",
+    "amount_cents": 300,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "gross",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "small",
+    "amount_cents": 7500,
+    "query_id": "Q2",
+    "column": "gross_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "segment",
+    "group": "small",
+    "amount_cents": 3400,
+    "query_id": "Q2",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "order",
+    "group": "O1",
+    "amount_cents": 1000,
+    "query_id": "Q3",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "level": "order",
+    "group": "O5",
+    "amount_cents": 400,
+    "query_id": "Q3",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "order",
+    "group": "O3",
+    "amount_cents": 3000,
+    "query_id": "Q3",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "order",
+    "group": "O7",
+    "amount_cents": 400,
+    "query_id": "Q3",
+    "column": "refunds_cents"
+   },
+   {
+    "measure": "refunds",
+    "start": "2026-09-01",
+    "end": "2026-10-01",
+    "level": "order",
+    "group": "O9",
+    "amount_cents": 300,
+    "query_id": "Q3",
+    "column": "refunds_cents"
+   }
+  ],
+  "other_figures": [
+   {
+    "label": "Refunds recorded against O3 in September 2026",
+    "value": 2,
+    "unit": "refunds",
+    "group": "O3",
+    "query_id": "Q3",
+    "column": "refund_count"
+   }
+  ],
+  "partial_levels": [],
+  "explanation": [
+   {
+    "sentence": "Net sales fell from August to September because refunds rose while total gross sales were unchanged.",
+    "measure": "net"
+   },
+   {
+    "sentence": "The small segment accounts for most of the higher refunds, and order O3, placed in September by customer C1, has the largest refund amount.",
+    "measure": "refunds"
+   },
+   {
+    "sentence": "The mid segment also had refunds in September, on order O9, which was placed in August.",
+    "measure": "refunds"
+   },
+   {
+    "sentence": "Within the flat gross total, the large segment rose and the mid segment had no orders in September, while the small segment was unchanged.",
+    "measure": "gross"
+   }
+  ],
+  "unknowns": [
+   {
+    "unknown": "The records don't show why any of these refunds were requested.",
+    "evidence": "Refund reason codes or support case notes for the refunded orders",
+    "topic": "refund reasons"
+   }
+  ],
+  "next_check": "Pull the reason codes or case notes for the refunds on order O3 first, then for those on O7 and O9."
+ },
+ "queries": [
+  {
+   "query_id": "Q1",
+   "sql": "SELECT '2026-08' AS period, (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-08-01' AND order_date<'2026-09-01') AS gross_cents, (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-08-01' AND refund_date<'2026-09-01') AS refunds_cents UNION ALL SELECT '2026-09', (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-09-01' AND order_date<'2026-10-01'), (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-09-01' AND refund_date<'2026-10-01')",
+   "purpose": "Total gross and refunds for August and September",
+   "attempts_left": 5,
+   "status": "worked",
+   "columns": [
+    "period",
+    "gross_cents",
+    "refunds_cents"
+   ],
+   "rows": [
+    [
+     "2026-08",
+     13700,
+     1400
+    ],
+    [
+     "2026-09",
+     13700,
+     3700
+    ]
+   ],
+   "error": null,
+   "seconds": 0.001
+  },
+  {
+   "query_id": "Q2",
+   "sql": "WITH p(period,s,e) AS (VALUES ('2026-08','2026-08-01','2026-09-01'),('2026-09','2026-09-01','2026-10-01')), seg AS (SELECT DISTINCT segment FROM customers) SELECT p.period, seg.segment, (SELECT COALESCE(SUM(o.amount_cents),0) FROM orders o JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND o.order_date>=p.s AND o.order_date<p.e) AS gross_cents, (SELECT COALESCE(SUM(r.amount_cents),0) FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND r.refund_date>=p.s AND r.refund_date<p.e) AS refunds_cents FROM p CROSS JOIN seg ORDER BY 1,2",
+   "purpose": "Q1 shows refunds rose with gross flat; split both by segment",
+   "attempts_left": 4,
+   "status": "worked",
+   "columns": [
+    "period",
+    "segment",
+    "gross_cents",
+    "refunds_cents"
+   ],
+   "rows": [
+    [
+     "2026-08",
+     "large",
+     5000,
+     0
+    ],
+    [
+     "2026-08",
+     "mid",
+     1200,
+     0
+    ],
+    [
+     "2026-08",
+     "small",
+     7500,
+     1400
+    ],
+    [
+     "2026-09",
+     "large",
+     6200,
+     0
+    ],
+    [
+     "2026-09",
+     "mid",
+     0,
+     300
+    ],
+    [
+     "2026-09",
+     "small",
+     7500,
+     3400
+    ]
+   ],
+   "error": null,
+   "seconds": 0.002
+  },
+  {
+   "query_id": "Q3",
+   "sql": "SELECT CASE WHEN r.refund_date<'2026-09-01' THEN '2026-08' ELSE '2026-09' END AS period, r.order_id, o.customer_id, c.segment, o.order_date, SUM(r.amount_cents) AS refunds_cents, COUNT(*) AS refund_count FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE r.refund_date>='2026-08-01' AND r.refund_date<'2026-10-01' GROUP BY 1,2,3,4,5 ORDER BY 1,2",
+   "purpose": "Q2 shows refunds up in small and mid; find the orders behind them",
+   "attempts_left": 3,
+   "status": "worked",
+   "columns": [
+    "period",
+    "order_id",
+    "customer_id",
+    "segment",
+    "order_date",
+    "refunds_cents",
+    "refund_count"
+   ],
+   "rows": [
+    [
+     "2026-08",
+     "O1",
+     "C1",
+     "small",
+     "2026-08-05",
+     1000,
+     1
+    ],
+    [
+     "2026-08",
+     "O5",
+     "C3",
+     "small",
+     "2026-07-01",
+     400,
+     1
+    ],
+    [
+     "2026-09",
+     "O3",
+     "C1",
+     "small",
+     "2026-09-05",
+     3000,
+     2
+    ],
+    [
+     "2026-09",
+     "O7",
+     "C3",
+     "small",
+     "2026-08-01",
+     400,
+     1
+    ],
+    [
+     "2026-09",
+     "O9",
+     "C5",
+     "mid",
+     "2026-08-14",
+     300,
+     1
+    ]
+   ],
+   "error": null,
+   "seconds": 0.001
+  }
+ ],
+ "asked_at": "2026-12-22T18:52:18+00:00",
+ "model": {
+  "id": "claude-sonnet-5-6",
+  "max_tokens": 16000,
+  "effort": "medium"
+ },
+ "prompt_hash": "ab7d825efbf5085d074899dfbdb9c4e06711ae7e1e2ee054b659c432360af118",
+ "code_version": "9dbf6d6",
+ "exchanges": [
+  {
+   "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 16000,
+    "system": "You explain why sales changed. The reader works in finance and will act on your answer.\n\nYou query a SQLite database through `run_query`, one query at a time, and finish with a report. Code then looks up every figure in your report in the query you cite, and works it out again from the raw rows. If one figure can't be found or is wrong, the reader doesn't see your explanation, so report exactly what the results show.\n\n## The data\n\n```sql\nCREATE TABLE customers (customer_id TEXT PRIMARY KEY, segment TEXT NOT NULL);\nCREATE TABLE orders (order_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(customer_id), order_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\nCREATE TABLE refunds (refund_id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(order_id), refund_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\n```\n\n<!-- metric rules -->\n## Metric rules\n\n1. Use customers, orders, and refunds. IDs link refunds to orders and orders to customers; one order can have multiple refunds.\n2. Gross sales for a period sum orders by order_date. Refunds for that period sum refunds by refund_date. Net sales equal gross sales minus refunds. Use UTC dates and half-open periods: start included, end excluded.\n3. Use integer USD cents. Group order and refund totals separately before combining them; joining raw refund rows to orders can repeat order amounts.\n4. Assign refunds to the segment of the customer on the original order. The records show amounts and dates, not why a customer requested a refund.\n<!-- /metric rules -->\n\n## How to investigate\n\n1. Start with total gross and total refunds for every period. One query can return both.\n2. Choose each later query from the last result. Follow whichever measure moved.\n3. Narrow from total to segment, customer and order only as far as the question needs. When it asks why something changed, look at least one level below the total before you report.\n4. In `purpose`, say in one short line what the query checks and which earlier result prompted it.\n5. Each question has six attempts, and a failed or refused query uses one. Read the error before you try again. When `attempts_left` is 0, report from what you have.\n\nIf the question says something changed but names only one period, compare it with the period of the same length just before it, and list that as an assumption. If it names one period and no change, report that period alone.\n\nA follow-up question continues the same conversation with six new attempts. Keep the periods and the measure unless the person changes them. Cite an earlier query instead of running it again.\n\n## Queries the checks can trace\n\n- The database is SQLite. Keep amounts in whole cents in every query, and never divide by 100.\n- Return one row per group and period, with the group's name in its own column, as the database spells it. The checks can't trace a pivoted column, or a filter that doesn't name its group.\n- Let the query do every sum. A figure must appear in a result exactly as you report it, so don't add up rows yourself.\n- Give each result column a plain name, and cite that name exactly.\n\n## The report\n\n**`reading`**\n- Say which measure you used. Plain “sales” means net sales, and an assumption says that you read it that way.\n- List every period the question asks about, even one with nothing recorded. The end date is excluded.\n- Leave units out of the assumptions, because the page states them.\n\n**`figures`**\n- Always include total gross and total refunds for every period, even when the question is only about refunds. A follow-up on the same periods can leave them out, but it still reports at least one figure of its own.\n- Cite the query behind each figure. An earlier question's query counts.\n- When you break something down by segment, report every segment, with 0 for one that has no orders or no refunds.\n- When the question is which groups moved net sales, report both gross and refunds for each group in every period. A level total can hide groups that moved in opposite directions.\n- When you list only some customers or orders, say what you left out in `partial_levels`, for each measure and period.\n- Never report net or a change. Code works those out from your figures.\n\n**`other_figures`**\n- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure, so don't count rows yourself.\n- Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.\n\n**`explanation`, `unknowns` and `next_check`**\n- Give at most four items in `explanation`.\n- Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.\n- Say what moved, and where. Name the groups and orders your figures support, and nothing they don't.\n- Give no reason for refunds, and don't suggest a possible one. Say that none is recorded, and name the data that would settle it, such as refund reason codes.\n",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Dataset: extended. Its records run from 2026-07-01 to 2026-10-01.\n\nQuestion: Why did net sales change from August to September 2026?"
+     }
+    ],
+    "tools": [
+     {
+      "name": "run_query",
+      "description": "Run one read-only SQLite SELECT on the tables customers, orders and refunds. The reply holds query_id, status, columns, rows, error and attempts_left. Each question allows 6 attempts, and failed or refused queries use one too. A result is cut off after 100 rows, and its status then says cut_off.",
+      "strict": true,
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "sql": {
+         "type": "string",
+         "description": "One SELECT statement"
+        },
+        "purpose": {
+         "type": "string",
+         "description": "One short line: what this query checks, and which earlier result prompted it"
+        }
+       },
+       "required": [
+        "sql",
+        "purpose"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ],
+    "tool_choice": {
+     "type": "auto",
+     "disable_parallel_tool_use": true
+    },
+    "output_config": {
+     "effort": "medium",
+     "format": {
+      "type": "json_schema",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "reading": {
+         "type": "object",
+         "properties": {
+          "metric": {
+           "type": "string",
+           "enum": [
+            "net",
+            "gross",
+            "refunds"
+           ],
+           "description": "What the question's measure was taken to mean"
+          },
+          "periods": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "start": {
+              "type": "string",
+              "format": "date",
+              "description": "First date included, YYYY-MM-DD"
+             },
+             "end": {
+              "type": "string",
+              "format": "date",
+              "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+             }
+            },
+            "required": [
+             "start",
+             "end"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "assumptions": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "assumption": {
+              "type": "string",
+              "description": "One assumption, without units"
+             },
+             "topic": {
+              "type": "string",
+              "description": "One or two words"
+             }
+            },
+            "required": [
+             "assumption",
+             "topic"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "metric",
+          "periods",
+          "assumptions"
+         ],
+         "additionalProperties": false
+        },
+        "figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "Never net or a change"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "total",
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "What the figure covers"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The segment, customer ID or order ID. Null for the total"
+           },
+           "amount_cents": {
+            "type": "integer",
+            "description": "Whole cents, as the query returned it"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "measure",
+           "start",
+           "end",
+           "level",
+           "group",
+           "amount_cents",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "other_figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "description": "What was counted or worked out"
+           },
+           "value": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "description": "Such as orders or percent"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The group it covers. Null for everything"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "label",
+           "value",
+           "unit",
+           "group",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "partial_levels": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "groups_left_out": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Groups left out on purpose"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure they were left out of"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "The level the groups belong to"
+           }
+          },
+          "required": [
+           "groups_left_out",
+           "measure",
+           "start",
+           "end",
+           "level"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "explanation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "sentence": {
+            "type": "string",
+            "description": "One plain sentence on what moved, with no amounts"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "net",
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure the sentence is about"
+           }
+          },
+          "required": [
+           "sentence",
+           "measure"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "unknowns": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "unknown": {
+            "type": "string",
+            "description": "What the records can't show"
+           },
+           "evidence": {
+            "type": "string",
+            "description": "The evidence that would settle it"
+           },
+           "topic": {
+            "type": "string",
+            "description": "One or two words"
+           }
+          },
+          "required": [
+           "unknown",
+           "evidence",
+           "topic"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "next_check": {
+         "type": "string",
+         "description": "One sentence on what to check next"
+        }
+       },
+       "required": [
+        "reading",
+        "figures",
+        "other_figures",
+        "partial_levels",
+        "explanation",
+        "unknowns",
+        "next_check"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "reply": {
+    "id": "msg_011CiHGZzqLf4hTGZ1Fw9A2h",
+    "container": null,
+    "content": [
+     {
+      "id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+      "caller": {
+       "type": "direct"
+      },
+      "input": {
+       "sql": "SELECT '2026-08' AS period, (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-08-01' AND order_date<'2026-09-01') AS gross_cents, (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-08-01' AND refund_date<'2026-09-01') AS refunds_cents UNION ALL SELECT '2026-09', (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-09-01' AND order_date<'2026-10-01'), (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-09-01' AND refund_date<'2026-10-01')",
+       "purpose": "Total gross and refunds for August and September"
+      },
+      "name": "run_query",
+      "type": "tool_use"
+     }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 4846,
+     "output_tokens": 364,
+     "output_tokens_details": {
+      "thinking_tokens": 0
+     },
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   }
+  },
+  {
+   "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 16000,
+    "system": "You explain why sales changed. The reader works in finance and will act on your answer.\n\nYou query a SQLite database through `run_query`, one query at a time, and finish with a report. Code then looks up every figure in your report in the query you cite, and works it out again from the raw rows. If one figure can't be found or is wrong, the reader doesn't see your explanation, so report exactly what the results show.\n\n## The data\n\n```sql\nCREATE TABLE customers (customer_id TEXT PRIMARY KEY, segment TEXT NOT NULL);\nCREATE TABLE orders (order_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(customer_id), order_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\nCREATE TABLE refunds (refund_id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(order_id), refund_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\n```\n\n<!-- metric rules -->\n## Metric rules\n\n1. Use customers, orders, and refunds. IDs link refunds to orders and orders to customers; one order can have multiple refunds.\n2. Gross sales for a period sum orders by order_date. Refunds for that period sum refunds by refund_date. Net sales equal gross sales minus refunds. Use UTC dates and half-open periods: start included, end excluded.\n3. Use integer USD cents. Group order and refund totals separately before combining them; joining raw refund rows to orders can repeat order amounts.\n4. Assign refunds to the segment of the customer on the original order. The records show amounts and dates, not why a customer requested a refund.\n<!-- /metric rules -->\n\n## How to investigate\n\n1. Start with total gross and total refunds for every period. One query can return both.\n2. Choose each later query from the last result. Follow whichever measure moved.\n3. Narrow from total to segment, customer and order only as far as the question needs. When it asks why something changed, look at least one level below the total before you report.\n4. In `purpose`, say in one short line what the query checks and which earlier result prompted it.\n5. Each question has six attempts, and a failed or refused query uses one. Read the error before you try again. When `attempts_left` is 0, report from what you have.\n\nIf the question says something changed but names only one period, compare it with the period of the same length just before it, and list that as an assumption. If it names one period and no change, report that period alone.\n\nA follow-up question continues the same conversation with six new attempts. Keep the periods and the measure unless the person changes them. Cite an earlier query instead of running it again.\n\n## Queries the checks can trace\n\n- The database is SQLite. Keep amounts in whole cents in every query, and never divide by 100.\n- Return one row per group and period, with the group's name in its own column, as the database spells it. The checks can't trace a pivoted column, or a filter that doesn't name its group.\n- Let the query do every sum. A figure must appear in a result exactly as you report it, so don't add up rows yourself.\n- Give each result column a plain name, and cite that name exactly.\n\n## The report\n\n**`reading`**\n- Say which measure you used. Plain “sales” means net sales, and an assumption says that you read it that way.\n- List every period the question asks about, even one with nothing recorded. The end date is excluded.\n- Leave units out of the assumptions, because the page states them.\n\n**`figures`**\n- Always include total gross and total refunds for every period, even when the question is only about refunds. A follow-up on the same periods can leave them out, but it still reports at least one figure of its own.\n- Cite the query behind each figure. An earlier question's query counts.\n- When you break something down by segment, report every segment, with 0 for one that has no orders or no refunds.\n- When the question is which groups moved net sales, report both gross and refunds for each group in every period. A level total can hide groups that moved in opposite directions.\n- When you list only some customers or orders, say what you left out in `partial_levels`, for each measure and period.\n- Never report net or a change. Code works those out from your figures.\n\n**`other_figures`**\n- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure, so don't count rows yourself.\n- Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.\n\n**`explanation`, `unknowns` and `next_check`**\n- Give at most four items in `explanation`.\n- Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.\n- Say what moved, and where. Name the groups and orders your figures support, and nothing they don't.\n- Give no reason for refunds, and don't suggest a possible one. Say that none is recorded, and name the data that would settle it, such as refund reason codes.\n",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Dataset: extended. Its records run from 2026-07-01 to 2026-10-01.\n\nQuestion: Why did net sales change from August to September 2026?"
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "SELECT '2026-08' AS period, (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-08-01' AND order_date<'2026-09-01') AS gross_cents, (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-08-01' AND refund_date<'2026-09-01') AS refunds_cents UNION ALL SELECT '2026-09', (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-09-01' AND order_date<'2026-10-01'), (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-09-01' AND refund_date<'2026-10-01')",
+         "purpose": "Total gross and refunds for August and September"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"period\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08\", 13700, 1400], [\"2026-09\", 13700, 3700]], \"error\": null, \"attempts_left\": 5}"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "run_query",
+      "description": "Run one read-only SQLite SELECT on the tables customers, orders and refunds. The reply holds query_id, status, columns, rows, error and attempts_left. Each question allows 6 attempts, and failed or refused queries use one too. A result is cut off after 100 rows, and its status then says cut_off.",
+      "strict": true,
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "sql": {
+         "type": "string",
+         "description": "One SELECT statement"
+        },
+        "purpose": {
+         "type": "string",
+         "description": "One short line: what this query checks, and which earlier result prompted it"
+        }
+       },
+       "required": [
+        "sql",
+        "purpose"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ],
+    "tool_choice": {
+     "type": "auto",
+     "disable_parallel_tool_use": true
+    },
+    "output_config": {
+     "effort": "medium",
+     "format": {
+      "type": "json_schema",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "reading": {
+         "type": "object",
+         "properties": {
+          "metric": {
+           "type": "string",
+           "enum": [
+            "net",
+            "gross",
+            "refunds"
+           ],
+           "description": "What the question's measure was taken to mean"
+          },
+          "periods": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "start": {
+              "type": "string",
+              "format": "date",
+              "description": "First date included, YYYY-MM-DD"
+             },
+             "end": {
+              "type": "string",
+              "format": "date",
+              "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+             }
+            },
+            "required": [
+             "start",
+             "end"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "assumptions": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "assumption": {
+              "type": "string",
+              "description": "One assumption, without units"
+             },
+             "topic": {
+              "type": "string",
+              "description": "One or two words"
+             }
+            },
+            "required": [
+             "assumption",
+             "topic"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "metric",
+          "periods",
+          "assumptions"
+         ],
+         "additionalProperties": false
+        },
+        "figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "Never net or a change"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "total",
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "What the figure covers"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The segment, customer ID or order ID. Null for the total"
+           },
+           "amount_cents": {
+            "type": "integer",
+            "description": "Whole cents, as the query returned it"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "measure",
+           "start",
+           "end",
+           "level",
+           "group",
+           "amount_cents",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "other_figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "description": "What was counted or worked out"
+           },
+           "value": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "description": "Such as orders or percent"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The group it covers. Null for everything"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "label",
+           "value",
+           "unit",
+           "group",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "partial_levels": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "groups_left_out": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Groups left out on purpose"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure they were left out of"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "The level the groups belong to"
+           }
+          },
+          "required": [
+           "groups_left_out",
+           "measure",
+           "start",
+           "end",
+           "level"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "explanation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "sentence": {
+            "type": "string",
+            "description": "One plain sentence on what moved, with no amounts"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "net",
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure the sentence is about"
+           }
+          },
+          "required": [
+           "sentence",
+           "measure"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "unknowns": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "unknown": {
+            "type": "string",
+            "description": "What the records can't show"
+           },
+           "evidence": {
+            "type": "string",
+            "description": "The evidence that would settle it"
+           },
+           "topic": {
+            "type": "string",
+            "description": "One or two words"
+           }
+          },
+          "required": [
+           "unknown",
+           "evidence",
+           "topic"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "next_check": {
+         "type": "string",
+         "description": "One sentence on what to check next"
+        }
+       },
+       "required": [
+        "reading",
+        "figures",
+        "other_figures",
+        "partial_levels",
+        "explanation",
+        "unknowns",
+        "next_check"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "reply": {
+    "id": "msg_011CiHGaAoNHvSL2JB5jC3Ck",
+    "container": null,
+    "content": [
+     {
+      "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDOmvAT1v/pWBIrIFXBoM0BPzXHkYOiBWk5oeIjDABS2vphUprnrRuD8V15/PbkFYBjIDTuABgBBL/4cHU+jXnJDUzC1Ob7jCFDc/10Eq2AXV/RARP4+3HfnrD98i1ZSHeoI8utVdjuTlwC2HnJx87DsYYIzggwJ7rne0/fO3+slSLnchr4OBRthDl+2iGI9Or78GNwkBcIraPaSXHOLb/wSKo7DeJIZ+WZAd85qBXTBOMBy7j+1+lwH0+GjSDUPOkkfXSGYtMSSKM1jq0sNtT1RaZi9ynyIaqhgCzc5u1083NgSnbUE0FWfZCPYR5cFqfTMTG2BH1CsFYfbdoF7nkfexYxyF1vNhyee/DOcDXjryScrOucgq6Aowkc8BSTAX3i7LCDQO3LrnbeTA7ChZCHFv14x37xgZksG2aqU9vnUdo/m17poura8DNakDklvTJ623JiypzDmnEMrYKnB68BTr0klGtRt2s+0Ek9z5hcPDBgj9TCjf85+Lxo/6dW5zuogThoPGTQOX1+39rnCDE7CTREC+JJvR5fezes+KO5+0LgYqPD3aUiY/ERlk3WeuemQYhpk4881rPg8nOyCRl28NP2hP5SsQ67VJu2mNXjXl8lVI+MjYY75m5CeFeE4sh34kIA3qJbQtwgxo2h1bka48ji/DzUWbWk9Qbgndv5YzBJO4M+DEwWhpgV4UBD92qypofywTWBnEkmr1pETm16M4UMJ3IcibJGNlV/gXPHrgbfIvxfPz21kHzLiELUss8XeANGtd7l2bkcEDg9LD5i8ckSYUK3xcfEEqmb45h5VDTPWO05QoB90slgZ51lZdGs2QbSIB9er2DgVIAVzXlPU2Z5Gjn/gV46WNcPHOqK4EES0TRF2b1Ww04FiDOV8GxrfqjBfN+1kKst8Cy4PIi9VxDzO+HuBiDlzqSeFh4WWAG8Fx9Mv7Nglp2Mui63A0Xu5WH4vZxAikf1xUVfpyttRbh3bABIzwxbRMcrXTMgTKaZha/KSiey077m8WoU7XkR12StaUQfGczVmJfLl781+s9JXBEIZHkpCDmqIh81a0jOT/ZUsI3hgB",
+      "thinking": "",
+      "type": "thinking"
+     },
+     {
+      "id": "toolu_01ArS3zs6CR4M6efAyLVxqTc",
+      "caller": {
+       "type": "direct"
+      },
+      "input": {
+       "sql": "WITH p(period,s,e) AS (VALUES ('2026-08','2026-08-01','2026-09-01'),('2026-09','2026-09-01','2026-10-01')), seg AS (SELECT DISTINCT segment FROM customers) SELECT p.period, seg.segment, (SELECT COALESCE(SUM(o.amount_cents),0) FROM orders o JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND o.order_date>=p.s AND o.order_date<p.e) AS gross_cents, (SELECT COALESCE(SUM(r.amount_cents),0) FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND r.refund_date>=p.s AND r.refund_date<p.e) AS refunds_cents FROM p CROSS JOIN seg ORDER BY 1,2",
+       "purpose": "Q1 shows refunds rose with gross flat; split both by segment"
+      },
+      "name": "run_query",
+      "type": "tool_use"
+     }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 5309,
+     "output_tokens": 474,
+     "output_tokens_details": {
+      "thinking_tokens": 61
+     },
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   }
+  },
+  {
+   "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 16000,
+    "system": "You explain why sales changed. The reader works in finance and will act on your answer.\n\nYou query a SQLite database through `run_query`, one query at a time, and finish with a report. Code then looks up every figure in your report in the query you cite, and works it out again from the raw rows. If one figure can't be found or is wrong, the reader doesn't see your explanation, so report exactly what the results show.\n\n## The data\n\n```sql\nCREATE TABLE customers (customer_id TEXT PRIMARY KEY, segment TEXT NOT NULL);\nCREATE TABLE orders (order_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(customer_id), order_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\nCREATE TABLE refunds (refund_id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(order_id), refund_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\n```\n\n<!-- metric rules -->\n## Metric rules\n\n1. Use customers, orders, and refunds. IDs link refunds to orders and orders to customers; one order can have multiple refunds.\n2. Gross sales for a period sum orders by order_date. Refunds for that period sum refunds by refund_date. Net sales equal gross sales minus refunds. Use UTC dates and half-open periods: start included, end excluded.\n3. Use integer USD cents. Group order and refund totals separately before combining them; joining raw refund rows to orders can repeat order amounts.\n4. Assign refunds to the segment of the customer on the original order. The records show amounts and dates, not why a customer requested a refund.\n<!-- /metric rules -->\n\n## How to investigate\n\n1. Start with total gross and total refunds for every period. One query can return both.\n2. Choose each later query from the last result. Follow whichever measure moved.\n3. Narrow from total to segment, customer and order only as far as the question needs. When it asks why something changed, look at least one level below the total before you report.\n4. In `purpose`, say in one short line what the query checks and which earlier result prompted it.\n5. Each question has six attempts, and a failed or refused query uses one. Read the error before you try again. When `attempts_left` is 0, report from what you have.\n\nIf the question says something changed but names only one period, compare it with the period of the same length just before it, and list that as an assumption. If it names one period and no change, report that period alone.\n\nA follow-up question continues the same conversation with six new attempts. Keep the periods and the measure unless the person changes them. Cite an earlier query instead of running it again.\n\n## Queries the checks can trace\n\n- The database is SQLite. Keep amounts in whole cents in every query, and never divide by 100.\n- Return one row per group and period, with the group's name in its own column, as the database spells it. The checks can't trace a pivoted column, or a filter that doesn't name its group.\n- Let the query do every sum. A figure must appear in a result exactly as you report it, so don't add up rows yourself.\n- Give each result column a plain name, and cite that name exactly.\n\n## The report\n\n**`reading`**\n- Say which measure you used. Plain “sales” means net sales, and an assumption says that you read it that way.\n- List every period the question asks about, even one with nothing recorded. The end date is excluded.\n- Leave units out of the assumptions, because the page states them.\n\n**`figures`**\n- Always include total gross and total refunds for every period, even when the question is only about refunds. A follow-up on the same periods can leave them out, but it still reports at least one figure of its own.\n- Cite the query behind each figure. An earlier question's query counts.\n- When you break something down by segment, report every segment, with 0 for one that has no orders or no refunds.\n- When the question is which groups moved net sales, report both gross and refunds for each group in every period. A level total can hide groups that moved in opposite directions.\n- When you list only some customers or orders, say what you left out in `partial_levels`, for each measure and period.\n- Never report net or a change. Code works those out from your figures.\n\n**`other_figures`**\n- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure, so don't count rows yourself.\n- Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.\n\n**`explanation`, `unknowns` and `next_check`**\n- Give at most four items in `explanation`.\n- Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.\n- Say what moved, and where. Name the groups and orders your figures support, and nothing they don't.\n- Give no reason for refunds, and don't suggest a possible one. Say that none is recorded, and name the data that would settle it, such as refund reason codes.\n",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Dataset: extended. Its records run from 2026-07-01 to 2026-10-01.\n\nQuestion: Why did net sales change from August to September 2026?"
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "SELECT '2026-08' AS period, (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-08-01' AND order_date<'2026-09-01') AS gross_cents, (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-08-01' AND refund_date<'2026-09-01') AS refunds_cents UNION ALL SELECT '2026-09', (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-09-01' AND order_date<'2026-10-01'), (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-09-01' AND refund_date<'2026-10-01')",
+         "purpose": "Total gross and refunds for August and September"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"period\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08\", 13700, 1400], [\"2026-09\", 13700, 3700]], \"error\": null, \"attempts_left\": 5}"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDOmvAT1v/pWBIrIFXBoM0BPzXHkYOiBWk5oeIjDABS2vphUprnrRuD8V15/PbkFYBjIDTuABgBBL/4cHU+jXnJDUzC1Ob7jCFDc/10Eq2AXV/RARP4+3HfnrD98i1ZSHeoI8utVdjuTlwC2HnJx87DsYYIzggwJ7rne0/fO3+slSLnchr4OBRthDl+2iGI9Or78GNwkBcIraPaSXHOLb/wSKo7DeJIZ+WZAd85qBXTBOMBy7j+1+lwH0+GjSDUPOkkfXSGYtMSSKM1jq0sNtT1RaZi9ynyIaqhgCzc5u1083NgSnbUE0FWfZCPYR5cFqfTMTG2BH1CsFYfbdoF7nkfexYxyF1vNhyee/DOcDXjryScrOucgq6Aowkc8BSTAX3i7LCDQO3LrnbeTA7ChZCHFv14x37xgZksG2aqU9vnUdo/m17poura8DNakDklvTJ623JiypzDmnEMrYKnB68BTr0klGtRt2s+0Ek9z5hcPDBgj9TCjf85+Lxo/6dW5zuogThoPGTQOX1+39rnCDE7CTREC+JJvR5fezes+KO5+0LgYqPD3aUiY/ERlk3WeuemQYhpk4881rPg8nOyCRl28NP2hP5SsQ67VJu2mNXjXl8lVI+MjYY75m5CeFeE4sh34kIA3qJbQtwgxo2h1bka48ji/DzUWbWk9Qbgndv5YzBJO4M+DEwWhpgV4UBD92qypofywTWBnEkmr1pETm16M4UMJ3IcibJGNlV/gXPHrgbfIvxfPz21kHzLiELUss8XeANGtd7l2bkcEDg9LD5i8ckSYUK3xcfEEqmb45h5VDTPWO05QoB90slgZ51lZdGs2QbSIB9er2DgVIAVzXlPU2Z5Gjn/gV46WNcPHOqK4EES0TRF2b1Ww04FiDOV8GxrfqjBfN+1kKst8Cy4PIi9VxDzO+HuBiDlzqSeFh4WWAG8Fx9Mv7Nglp2Mui63A0Xu5WH4vZxAikf1xUVfpyttRbh3bABIzwxbRMcrXTMgTKaZha/KSiey077m8WoU7XkR12StaUQfGczVmJfLl781+s9JXBEIZHkpCDmqIh81a0jOT/ZUsI3hgB",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "id": "toolu_01ArS3zs6CR4M6efAyLVxqTc",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "WITH p(period,s,e) AS (VALUES ('2026-08','2026-08-01','2026-09-01'),('2026-09','2026-09-01','2026-10-01')), seg AS (SELECT DISTINCT segment FROM customers) SELECT p.period, seg.segment, (SELECT COALESCE(SUM(o.amount_cents),0) FROM orders o JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND o.order_date>=p.s AND o.order_date<p.e) AS gross_cents, (SELECT COALESCE(SUM(r.amount_cents),0) FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND r.refund_date>=p.s AND r.refund_date<p.e) AS refunds_cents FROM p CROSS JOIN seg ORDER BY 1,2",
+         "purpose": "Q1 shows refunds rose with gross flat; split both by segment"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01ArS3zs6CR4M6efAyLVxqTc",
+        "content": "{\"query_id\": \"Q2\", \"status\": \"worked\", \"columns\": [\"period\", \"segment\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08\", \"large\", 5000, 0], [\"2026-08\", \"mid\", 1200, 0], [\"2026-08\", \"small\", 7500, 1400], [\"2026-09\", \"large\", 6200, 0], [\"2026-09\", \"mid\", 0, 300], [\"2026-09\", \"small\", 7500, 3400]], \"error\": null, \"attempts_left\": 4}"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "run_query",
+      "description": "Run one read-only SQLite SELECT on the tables customers, orders and refunds. The reply holds query_id, status, columns, rows, error and attempts_left. Each question allows 6 attempts, and failed or refused queries use one too. A result is cut off after 100 rows, and its status then says cut_off.",
+      "strict": true,
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "sql": {
+         "type": "string",
+         "description": "One SELECT statement"
+        },
+        "purpose": {
+         "type": "string",
+         "description": "One short line: what this query checks, and which earlier result prompted it"
+        }
+       },
+       "required": [
+        "sql",
+        "purpose"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ],
+    "tool_choice": {
+     "type": "auto",
+     "disable_parallel_tool_use": true
+    },
+    "output_config": {
+     "effort": "medium",
+     "format": {
+      "type": "json_schema",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "reading": {
+         "type": "object",
+         "properties": {
+          "metric": {
+           "type": "string",
+           "enum": [
+            "net",
+            "gross",
+            "refunds"
+           ],
+           "description": "What the question's measure was taken to mean"
+          },
+          "periods": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "start": {
+              "type": "string",
+              "format": "date",
+              "description": "First date included, YYYY-MM-DD"
+             },
+             "end": {
+              "type": "string",
+              "format": "date",
+              "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+             }
+            },
+            "required": [
+             "start",
+             "end"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "assumptions": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "assumption": {
+              "type": "string",
+              "description": "One assumption, without units"
+             },
+             "topic": {
+              "type": "string",
+              "description": "One or two words"
+             }
+            },
+            "required": [
+             "assumption",
+             "topic"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "metric",
+          "periods",
+          "assumptions"
+         ],
+         "additionalProperties": false
+        },
+        "figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "Never net or a change"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "total",
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "What the figure covers"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The segment, customer ID or order ID. Null for the total"
+           },
+           "amount_cents": {
+            "type": "integer",
+            "description": "Whole cents, as the query returned it"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "measure",
+           "start",
+           "end",
+           "level",
+           "group",
+           "amount_cents",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "other_figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "description": "What was counted or worked out"
+           },
+           "value": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "description": "Such as orders or percent"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The group it covers. Null for everything"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "label",
+           "value",
+           "unit",
+           "group",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "partial_levels": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "groups_left_out": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Groups left out on purpose"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure they were left out of"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "The level the groups belong to"
+           }
+          },
+          "required": [
+           "groups_left_out",
+           "measure",
+           "start",
+           "end",
+           "level"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "explanation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "sentence": {
+            "type": "string",
+            "description": "One plain sentence on what moved, with no amounts"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "net",
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure the sentence is about"
+           }
+          },
+          "required": [
+           "sentence",
+           "measure"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "unknowns": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "unknown": {
+            "type": "string",
+            "description": "What the records can't show"
+           },
+           "evidence": {
+            "type": "string",
+            "description": "The evidence that would settle it"
+           },
+           "topic": {
+            "type": "string",
+            "description": "One or two words"
+           }
+          },
+          "required": [
+           "unknown",
+           "evidence",
+           "topic"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "next_check": {
+         "type": "string",
+         "description": "One sentence on what to check next"
+        }
+       },
+       "required": [
+        "reading",
+        "figures",
+        "other_figures",
+        "partial_levels",
+        "explanation",
+        "unknowns",
+        "next_check"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "reply": {
+    "id": "msg_011CiHGaPXLfofC3mbkd8ohG",
+    "container": null,
+    "content": [
+     {
+      "signature": "CAQS/gUKEAgkGAI4AUIIdGhpbmtpbmcSDJi8vbPYYnJr5TuqrBoMKA6ZV0gWtpImWnpJIjBd0N7nG/B5CKdMdTV8BMrCF2/TqBBAs/vzmcJQ3d3L+cuXuZFr+fpm9M0MjncTjxIqmwV9Ridvh4J+TuYSPTulj2gAOjMyoCayI7cBpn1gRkoUyg22MM0LqgXRSiisHbOUXV1LD/xQ6d6QSQzmRTAN0FWmm1CgCt8+L6rPrWXrZITWyIUAsgy3f/PjDQFcMo3eiABhIZQgLtMhA+bjcAnXG2+cu4t2w25qgnGtGnzsMS1diI4rIOw/3Bq4KDubiTkKZBQvYgirVmetzrBrhdPqgyzWeAI48/FhbTjQRLdjRwimbptkUNaItSgmHQzjPxfz7eE7MiQvK7HSR1mXF8r/fTaCZduF9gyuZCZEdqrJZnA39WVfeev8QYwx5zWWwuF6jgAGAo3fmiO6lyTkSKnqiDalDflY8lEUlj29wMUFD5TmR99nsRlC0RPiVWPgCKd6XppXo0kzAeLiJe5IAXuB37qcGx8AWIPqewIbM/fb+VESREe6TSPKH2J56B9BAUNc4S3vhG+XzFdXYPM+nTA9EjfVx29g4yJ8XPA8+DvGw33YEAgWs30+uXBxpyJvhdzqXm732D9FPTP6TWToaomdfcbOvpcz6FMDjDaha/TaOxggYDAcN4c4neLdLPlG/eRx2hptOqySSwQMrjjDvE0/xdwdSfi6Fi8CBvkxGeM+cXyqnU2XPgj7LomUFRUYEhINZxroDKziK7xTlpZf1O8a54PCk8B0T37Hl+w/FLXOumeINJQlWpug1dr2iFPWsK/NoOWI1GOaVAt+EHJL/x2ZndC2lX9sO7O//r8MMc4zt3bjY2kpxGw8vneGLTVjZ3qeXHQLL5zW5NAkszuxpVweOI+EOApRPkpa3OdtmpW+Sc5oT6auhm3xQCn1nk7ctn8OvGBB9PRNXyHem2jjuYbP3bEnu79yVnR2+9UlwLXx5mdkH+aeSFJlPbiajh6iGAE=",
+      "thinking": "",
+      "type": "thinking"
+     },
+     {
+      "id": "toolu_01UZbXusgSCjy2ETQrhDrPKb",
+      "caller": {
+       "type": "direct"
+      },
+      "input": {
+       "sql": "SELECT CASE WHEN r.refund_date<'2026-09-01' THEN '2026-08' ELSE '2026-09' END AS period, r.order_id, o.customer_id, c.segment, o.order_date, SUM(r.amount_cents) AS refunds_cents, COUNT(*) AS refund_count FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE r.refund_date>='2026-08-01' AND r.refund_date<'2026-10-01' GROUP BY 1,2,3,4,5 ORDER BY 1,2",
+       "purpose": "Q2 shows refunds up in small and mid; find the orders behind them"
+      },
+      "name": "run_query",
+      "type": "tool_use"
+     }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 5961,
+     "output_tokens": 319,
+     "output_tokens_details": {
+      "thinking_tokens": 21
+     },
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   }
+  },
+  {
+   "request": {
+    "model": "claude-sonnet-5-6",
+    "max_tokens": 16000,
+    "system": "You explain why sales changed. The reader works in finance and will act on your answer.\n\nYou query a SQLite database through `run_query`, one query at a time, and finish with a report. Code then looks up every figure in your report in the query you cite, and works it out again from the raw rows. If one figure can't be found or is wrong, the reader doesn't see your explanation, so report exactly what the results show.\n\n## The data\n\n```sql\nCREATE TABLE customers (customer_id TEXT PRIMARY KEY, segment TEXT NOT NULL);\nCREATE TABLE orders (order_id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(customer_id), order_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\nCREATE TABLE refunds (refund_id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(order_id), refund_date TEXT NOT NULL, amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0));\n```\n\n<!-- metric rules -->\n## Metric rules\n\n1. Use customers, orders, and refunds. IDs link refunds to orders and orders to customers; one order can have multiple refunds.\n2. Gross sales for a period sum orders by order_date. Refunds for that period sum refunds by refund_date. Net sales equal gross sales minus refunds. Use UTC dates and half-open periods: start included, end excluded.\n3. Use integer USD cents. Group order and refund totals separately before combining them; joining raw refund rows to orders can repeat order amounts.\n4. Assign refunds to the segment of the customer on the original order. The records show amounts and dates, not why a customer requested a refund.\n<!-- /metric rules -->\n\n## How to investigate\n\n1. Start with total gross and total refunds for every period. One query can return both.\n2. Choose each later query from the last result. Follow whichever measure moved.\n3. Narrow from total to segment, customer and order only as far as the question needs. When it asks why something changed, look at least one level below the total before you report.\n4. In `purpose`, say in one short line what the query checks and which earlier result prompted it.\n5. Each question has six attempts, and a failed or refused query uses one. Read the error before you try again. When `attempts_left` is 0, report from what you have.\n\nIf the question says something changed but names only one period, compare it with the period of the same length just before it, and list that as an assumption. If it names one period and no change, report that period alone.\n\nA follow-up question continues the same conversation with six new attempts. Keep the periods and the measure unless the person changes them. Cite an earlier query instead of running it again.\n\n## Queries the checks can trace\n\n- The database is SQLite. Keep amounts in whole cents in every query, and never divide by 100.\n- Return one row per group and period, with the group's name in its own column, as the database spells it. The checks can't trace a pivoted column, or a filter that doesn't name its group.\n- Let the query do every sum. A figure must appear in a result exactly as you report it, so don't add up rows yourself.\n- Give each result column a plain name, and cite that name exactly.\n\n## The report\n\n**`reading`**\n- Say which measure you used. Plain “sales” means net sales, and an assumption says that you read it that way.\n- List every period the question asks about, even one with nothing recorded. The end date is excluded.\n- Leave units out of the assumptions, because the page states them.\n\n**`figures`**\n- Always include total gross and total refunds for every period, even when the question is only about refunds. A follow-up on the same periods can leave them out, but it still reports at least one figure of its own.\n- Cite the query behind each figure. An earlier question's query counts.\n- When you break something down by segment, report every segment, with 0 for one that has no orders or no refunds.\n- When the question is which groups moved net sales, report both gross and refunds for each group in every period. A level total can hide groups that moved in opposite directions.\n- When you list only some customers or orders, say what you left out in `partial_levels`, for each measure and period.\n- Never report net or a change. Code works those out from your figures.\n\n**`other_figures`**\n- Counts and rates go here, and never amounts of money. Each must appear in a query's result, like any other figure, so don't count rows yourself.\n- Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.\n\n**`explanation`, `unknowns` and `next_check`**\n- Give at most four items in `explanation`.\n- Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.\n- Say what moved, and where. Name the groups and orders your figures support, and nothing they don't.\n- Give no reason for refunds, and don't suggest a possible one. Say that none is recorded, and name the data that would settle it, such as refund reason codes.\n",
+    "messages": [
+     {
+      "role": "user",
+      "content": "Dataset: extended. Its records run from 2026-07-01 to 2026-10-01.\n\nQuestion: Why did net sales change from August to September 2026?"
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "SELECT '2026-08' AS period, (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-08-01' AND order_date<'2026-09-01') AS gross_cents, (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-08-01' AND refund_date<'2026-09-01') AS refunds_cents UNION ALL SELECT '2026-09', (SELECT COALESCE(SUM(amount_cents),0) FROM orders WHERE order_date>='2026-09-01' AND order_date<'2026-10-01'), (SELECT COALESCE(SUM(amount_cents),0) FROM refunds WHERE refund_date>='2026-09-01' AND refund_date<'2026-10-01')",
+         "purpose": "Total gross and refunds for August and September"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01EL81BSs2SmtgLy4Kkcqryd",
+        "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"period\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08\", 13700, 1400], [\"2026-09\", 13700, 3700]], \"error\": null, \"attempts_left\": 5}"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "signature": "CAQSuwYKEAgkGAI4AUIIdGhpbmtpbmcSDOmvAT1v/pWBIrIFXBoM0BPzXHkYOiBWk5oeIjDABS2vphUprnrRuD8V15/PbkFYBjIDTuABgBBL/4cHU+jXnJDUzC1Ob7jCFDc/10Eq2AXV/RARP4+3HfnrD98i1ZSHeoI8utVdjuTlwC2HnJx87DsYYIzggwJ7rne0/fO3+slSLnchr4OBRthDl+2iGI9Or78GNwkBcIraPaSXHOLb/wSKo7DeJIZ+WZAd85qBXTBOMBy7j+1+lwH0+GjSDUPOkkfXSGYtMSSKM1jq0sNtT1RaZi9ynyIaqhgCzc5u1083NgSnbUE0FWfZCPYR5cFqfTMTG2BH1CsFYfbdoF7nkfexYxyF1vNhyee/DOcDXjryScrOucgq6Aowkc8BSTAX3i7LCDQO3LrnbeTA7ChZCHFv14x37xgZksG2aqU9vnUdo/m17poura8DNakDklvTJ623JiypzDmnEMrYKnB68BTr0klGtRt2s+0Ek9z5hcPDBgj9TCjf85+Lxo/6dW5zuogThoPGTQOX1+39rnCDE7CTREC+JJvR5fezes+KO5+0LgYqPD3aUiY/ERlk3WeuemQYhpk4881rPg8nOyCRl28NP2hP5SsQ67VJu2mNXjXl8lVI+MjYY75m5CeFeE4sh34kIA3qJbQtwgxo2h1bka48ji/DzUWbWk9Qbgndv5YzBJO4M+DEwWhpgV4UBD92qypofywTWBnEkmr1pETm16M4UMJ3IcibJGNlV/gXPHrgbfIvxfPz21kHzLiELUss8XeANGtd7l2bkcEDg9LD5i8ckSYUK3xcfEEqmb45h5VDTPWO05QoB90slgZ51lZdGs2QbSIB9er2DgVIAVzXlPU2Z5Gjn/gV46WNcPHOqK4EES0TRF2b1Ww04FiDOV8GxrfqjBfN+1kKst8Cy4PIi9VxDzO+HuBiDlzqSeFh4WWAG8Fx9Mv7Nglp2Mui63A0Xu5WH4vZxAikf1xUVfpyttRbh3bABIzwxbRMcrXTMgTKaZha/KSiey077m8WoU7XkR12StaUQfGczVmJfLl781+s9JXBEIZHkpCDmqIh81a0jOT/ZUsI3hgB",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "id": "toolu_01ArS3zs6CR4M6efAyLVxqTc",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "WITH p(period,s,e) AS (VALUES ('2026-08','2026-08-01','2026-09-01'),('2026-09','2026-09-01','2026-10-01')), seg AS (SELECT DISTINCT segment FROM customers) SELECT p.period, seg.segment, (SELECT COALESCE(SUM(o.amount_cents),0) FROM orders o JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND o.order_date>=p.s AND o.order_date<p.e) AS gross_cents, (SELECT COALESCE(SUM(r.amount_cents),0) FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE c.segment=seg.segment AND r.refund_date>=p.s AND r.refund_date<p.e) AS refunds_cents FROM p CROSS JOIN seg ORDER BY 1,2",
+         "purpose": "Q1 shows refunds rose with gross flat; split both by segment"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01ArS3zs6CR4M6efAyLVxqTc",
+        "content": "{\"query_id\": \"Q2\", \"status\": \"worked\", \"columns\": [\"period\", \"segment\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08\", \"large\", 5000, 0], [\"2026-08\", \"mid\", 1200, 0], [\"2026-08\", \"small\", 7500, 1400], [\"2026-09\", \"large\", 6200, 0], [\"2026-09\", \"mid\", 0, 300], [\"2026-09\", \"small\", 7500, 3400]], \"error\": null, \"attempts_left\": 4}"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "signature": "CAQS/gUKEAgkGAI4AUIIdGhpbmtpbmcSDJi8vbPYYnJr5TuqrBoMKA6ZV0gWtpImWnpJIjBd0N7nG/B5CKdMdTV8BMrCF2/TqBBAs/vzmcJQ3d3L+cuXuZFr+fpm9M0MjncTjxIqmwV9Ridvh4J+TuYSPTulj2gAOjMyoCayI7cBpn1gRkoUyg22MM0LqgXRSiisHbOUXV1LD/xQ6d6QSQzmRTAN0FWmm1CgCt8+L6rPrWXrZITWyIUAsgy3f/PjDQFcMo3eiABhIZQgLtMhA+bjcAnXG2+cu4t2w25qgnGtGnzsMS1diI4rIOw/3Bq4KDubiTkKZBQvYgirVmetzrBrhdPqgyzWeAI48/FhbTjQRLdjRwimbptkUNaItSgmHQzjPxfz7eE7MiQvK7HSR1mXF8r/fTaCZduF9gyuZCZEdqrJZnA39WVfeev8QYwx5zWWwuF6jgAGAo3fmiO6lyTkSKnqiDalDflY8lEUlj29wMUFD5TmR99nsRlC0RPiVWPgCKd6XppXo0kzAeLiJe5IAXuB37qcGx8AWIPqewIbM/fb+VESREe6TSPKH2J56B9BAUNc4S3vhG+XzFdXYPM+nTA9EjfVx29g4yJ8XPA8+DvGw33YEAgWs30+uXBxpyJvhdzqXm732D9FPTP6TWToaomdfcbOvpcz6FMDjDaha/TaOxggYDAcN4c4neLdLPlG/eRx2hptOqySSwQMrjjDvE0/xdwdSfi6Fi8CBvkxGeM+cXyqnU2XPgj7LomUFRUYEhINZxroDKziK7xTlpZf1O8a54PCk8B0T37Hl+w/FLXOumeINJQlWpug1dr2iFPWsK/NoOWI1GOaVAt+EHJL/x2ZndC2lX9sO7O//r8MMc4zt3bjY2kpxGw8vneGLTVjZ3qeXHQLL5zW5NAkszuxpVweOI+EOApRPkpa3OdtmpW+Sc5oT6auhm3xQCn1nk7ctn8OvGBB9PRNXyHem2jjuYbP3bEnu79yVnR2+9UlwLXx5mdkH+aeSFJlPbiajh6iGAE=",
+        "thinking": "",
+        "type": "thinking"
+       },
+       {
+        "id": "toolu_01UZbXusgSCjy2ETQrhDrPKb",
+        "caller": {
+         "type": "direct"
+        },
+        "input": {
+         "sql": "SELECT CASE WHEN r.refund_date<'2026-09-01' THEN '2026-08' ELSE '2026-09' END AS period, r.order_id, o.customer_id, c.segment, o.order_date, SUM(r.amount_cents) AS refunds_cents, COUNT(*) AS refund_count FROM refunds r JOIN orders o USING(order_id) JOIN customers c USING(customer_id) WHERE r.refund_date>='2026-08-01' AND r.refund_date<'2026-10-01' GROUP BY 1,2,3,4,5 ORDER BY 1,2",
+         "purpose": "Q2 shows refunds up in small and mid; find the orders behind them"
+        },
+        "name": "run_query",
+        "type": "tool_use"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_01UZbXusgSCjy2ETQrhDrPKb",
+        "content": "{\"query_id\": \"Q3\", \"status\": \"worked\", \"columns\": [\"period\", \"order_id\", \"customer_id\", \"segment\", \"order_date\", \"refunds_cents\", \"refund_count\"], \"rows\": [[\"2026-08\", \"O1\", \"C1\", \"small\", \"2026-08-05\", 1000, 1], [\"2026-08\", \"O5\", \"C3\", \"small\", \"2026-07-01\", 400, 1], [\"2026-09\", \"O3\", \"C1\", \"small\", \"2026-09-05\", 3000, 2], [\"2026-09\", \"O7\", \"C3\", \"small\", \"2026-08-01\", 400, 1], [\"2026-09\", \"O9\", \"C5\", \"mid\", \"2026-08-14\", 300, 1]], \"error\": null, \"attempts_left\": 3}"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "run_query",
+      "description": "Run one read-only SQLite SELECT on the tables customers, orders and refunds. The reply holds query_id, status, columns, rows, error and attempts_left. Each question allows 6 attempts, and failed or refused queries use one too. A result is cut off after 100 rows, and its status then says cut_off.",
+      "strict": true,
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "sql": {
+         "type": "string",
+         "description": "One SELECT statement"
+        },
+        "purpose": {
+         "type": "string",
+         "description": "One short line: what this query checks, and which earlier result prompted it"
+        }
+       },
+       "required": [
+        "sql",
+        "purpose"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ],
+    "tool_choice": {
+     "type": "auto",
+     "disable_parallel_tool_use": true
+    },
+    "output_config": {
+     "effort": "medium",
+     "format": {
+      "type": "json_schema",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "reading": {
+         "type": "object",
+         "properties": {
+          "metric": {
+           "type": "string",
+           "enum": [
+            "net",
+            "gross",
+            "refunds"
+           ],
+           "description": "What the question's measure was taken to mean"
+          },
+          "periods": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "start": {
+              "type": "string",
+              "format": "date",
+              "description": "First date included, YYYY-MM-DD"
+             },
+             "end": {
+              "type": "string",
+              "format": "date",
+              "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+             }
+            },
+            "required": [
+             "start",
+             "end"
+            ],
+            "additionalProperties": false
+           }
+          },
+          "assumptions": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "assumption": {
+              "type": "string",
+              "description": "One assumption, without units"
+             },
+             "topic": {
+              "type": "string",
+              "description": "One or two words"
+             }
+            },
+            "required": [
+             "assumption",
+             "topic"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "metric",
+          "periods",
+          "assumptions"
+         ],
+         "additionalProperties": false
+        },
+        "figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "Never net or a change"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "total",
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "What the figure covers"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The segment, customer ID or order ID. Null for the total"
+           },
+           "amount_cents": {
+            "type": "integer",
+            "description": "Whole cents, as the query returned it"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "measure",
+           "start",
+           "end",
+           "level",
+           "group",
+           "amount_cents",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "other_figures": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "description": "What was counted or worked out"
+           },
+           "value": {
+            "type": "number"
+           },
+           "unit": {
+            "type": "string",
+            "description": "Such as orders or percent"
+           },
+           "group": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "description": "The group it covers. Null for everything"
+           },
+           "query_id": {
+            "type": "string",
+            "description": "The query whose result holds this value, such as Q1"
+           },
+           "column": {
+            "type": "string",
+            "description": "The result column that holds this value, exactly as the query named it"
+           }
+          },
+          "required": [
+           "label",
+           "value",
+           "unit",
+           "group",
+           "query_id",
+           "column"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "partial_levels": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "groups_left_out": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Groups left out on purpose"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure they were left out of"
+           },
+           "start": {
+            "type": "string",
+            "format": "date",
+            "description": "First date included, YYYY-MM-DD"
+           },
+           "end": {
+            "type": "string",
+            "format": "date",
+            "description": "First date after the period, so it is excluded, YYYY-MM-DD"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "segment",
+             "customer",
+             "order"
+            ],
+            "description": "The level the groups belong to"
+           }
+          },
+          "required": [
+           "groups_left_out",
+           "measure",
+           "start",
+           "end",
+           "level"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "explanation": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "sentence": {
+            "type": "string",
+            "description": "One plain sentence on what moved, with no amounts"
+           },
+           "measure": {
+            "type": "string",
+            "enum": [
+             "net",
+             "gross",
+             "refunds"
+            ],
+            "description": "The measure the sentence is about"
+           }
+          },
+          "required": [
+           "sentence",
+           "measure"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "unknowns": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "unknown": {
+            "type": "string",
+            "description": "What the records can't show"
+           },
+           "evidence": {
+            "type": "string",
+            "description": "The evidence that would settle it"
+           },
+           "topic": {
+            "type": "string",
+            "description": "One or two words"
+           }
+          },
+          "required": [
+           "unknown",
+           "evidence",
+           "topic"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "next_check": {
+         "type": "string",
+         "description": "One sentence on what to check next"
+        }
+       },
+       "required": [
+        "reading",
+        "figures",
+        "other_figures",
+        "partial_levels",
+        "explanation",
+        "unknowns",
+        "next_check"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   },
+   "reply": {
+    "id": "msg_011CiHGaYgWGr2fqQPdRBEXV",
+    "container": null,
+    "content": [
+     {
+      "signature": "CAQSmA8KEAgkGAI4AUIIdGhpbmtpbmcSDCQMrlPk4v/qE4Hz8BoMLUqNBy6y7sbpQfS1IjCh9unVjw6C1ya21/ESUQWCmzoHrpEl48gG0RCRy5adkHAaxXub73o4vjc0MTsmKqoqtQ4MpN886iAqmJFnzJ1h3uEzb/a4/e3LB+wDjTT2yz/GHYKjGP3optIg6BG7q/MHGH9wq+KIN5RRQuFI7QDXQFpNCNRfHcxwSiFfpw9lQfPMJ1cG1N5INcHyODXLbIKkb2WORVYmlH9FqY9gfSG1I38gYEKNy17YA3o7Q0xIYmrNzbLotB/XOaqX7tqJ8kMzIMwPlByDSEeSckTbpYR4Q9DW+8JmYEGeqY+qwMCdm0XCWeVJHXqlqL4ZKILxYftucQcEfGHgak0mSTKBV1Uq1d+EMI0CN6F8c0xJLAmhmFpbZtf8Pencd6Z9qZieRm9CdqXx+/o+/GRji0AEk96vS6wam+mJQx6hAUjzcTzyklYjIiZdslQghcyMQNKnA9TgsX+xzKaMX9oBdozAj9/NY4fGSglv3RjRTTFmXYmLeMPUDI1vkK/HVbD356W8C4YNjxEvijVt7jH4anMMY24/QKNkftLcNROwlwdbZRy76MJ2vb2QsmacUbS03C5jI1o1exBqld640rc0ex8h7aQtBfyFch/I3k1FBrI0TgpmQkXXbspMZ/Huwb/fWxQfmCh1WZ+06cLzzlhNY72UhWCyW2ZKHoztISwUeuYvvL88Dg/z+R+9+e3VY9ODchfwdFL/M9rlrrFAqpGR/1W2Gx7S7QEI4IExULGyXxzXoHJbvObMvlhBa0TqKarBRosQiLyCf9jDBIkj9VU/5CkP7O9y6VhH0WY9va9y8ABwlckwDz+J6yRQ16bWHE18ozvQbwecWSA9gsgnmd0hCdHk7MOVKHMewA5Td4ErUjcSqVrlEI9qzRm3FmYKWt+AY+wZnpWdyLkXXJsk7vAESErTAQEjfaM5YO6FOzyN+l4Hx41eyiFf0TGykQ8OTTeU3TJNW+QjhUfYeyREp9GXsdfqQUMbUA8RNEYtqIy3yqf0dl7uJjgMqKdgI6Jafqv91NH7okPDiq95jYvOvtrKPf0Rq4IWlzARQ8N7IzLt5DD5cAVww3ne8g0kOzK2fh2iDkQ+2NBXlHLX6s1UrPFZhO4/TR8vGMj/uUkzIIH0kLXrnOSXB/91J3eGmG+NNfZr4JKTQ+0uhXwdU2dkFui0dpJo1+2G+4Cc8x8saHUIpHFM4RzII4A+G6acsV8PRR7XeParYB1/9ry5J+R2YWQPB2EYVAOGH6y6W+m9j587hSC1m8eY3yToTImbw6DhDiQcDeszJKLF4orUJJF0oqLCwtj8aNhvjuXkJUTod11fOINduGTtbLAo2AeLk0RXOlvjhL1SCr6kmfSI7usPSHHePw7/bmcpA46DvO3p721TF5VSkhXNOQMDe4CVw4oAF5BZm6nyf/80R1QZ17Hk7SphCp0Dot5po2F/f3Unu8a8305lMeK/0FktYVvMhyacboIERWcPZZuymGrhngmolF3Pd6l9ZUdeDFTHzpuTaKAeu5yfVuBSrpWfRfWtjn5BFGScQr+1W+lusig8M3wmfkw3cy3ZVYeAEPmkueXpnQwyqrbHlopEijxAo9JaO65d982eXl0BxGtn2mdDuG/aFxD67rBO5Esz9ppy2UKBxbh0yLS6sIrtiLUflmHybipi49JczvKmx7qx3/VzDp3DihF7tBKAEEtvoij9McGrfyaWZlfNcbw4IPKLBMUblBruXcdMiIs+VLZ/QoCQ1u/GQkzxE1GgElTdL2GF0JVkFIHXPvQP2Sd/eXhj4k9CDZyODjeagKw+Lwew1mkwvtaBIV5cPVHmcF1cQLpv90IwFUDusqxmsOrtujStF2TAcU2MnYot4h0Fa9FwSZbhyY3tjIOAZbSF+5rwlvWhGv/VAajWOy+j1rkpzytTTdI5RfgwKlH+nmcUsrKP0mGkBa/8bXxYMk0DjvXTc+BBa1cQjSlPZxXsHFT3TOdq9T1s76mAKPDPfh3ekABOBTG8FxNr8P3y1BolHZxaAHnntiU/kq3bQezAVzy/mS5qhKXRFCAycc29i+ROT5jpYD/+DSg4/yF88gztsMl6c3ccb9M3w1pxhvt39pcUzDcyGeaggALNwWox9NxarHqErqZ5WXm2gkdcKP/0YQNTFzBrBC73Xf+xnA/BkxRrbfBneG++4SQilImXcbq9VuIZtR9dMQXCa/r4OyhqQ7oY5dhR2xuY3pt3+UVeiQKkKC5lRcfO7zkC7XQtNK+6ODyTrlw4LN5EiUQ3lYkfSGOp8zdjYDlUE3M9r4FQYf+eIJZYA4ctMiQxisWr1EK8nLrVAh9GvETd1AxkzQ8sdJDO325dcxw/x/FrnSPqsm912c8jnWGI74xv8muFBRanJ/yPpi6fvyxKEspwPAyIumaxypJJDOqt6RywEY253fCINFUWid2cgiatIRvqVUL06hNUF1bObG2d0C/3Ung31qp7IoWGj9XUEf3/VFSiL6JbLEJtRnpkN+V/+Wnul9Hv96/d4Fq0S5qNkEJmaTvSSNZ0KO5TR95vooEYAQ==",
+      "thinking": "",
+      "type": "thinking"
+     },
+     {
+      "text": "{\"reading\":{\"metric\":\"net\",\"periods\":[{\"start\":\"2026-08-01\",\"end\":\"2026-09-01\"},{\"start\":\"2026-09-01\",\"end\":\"2026-10-01\"}],\"assumptions\":[{\"assumption\":\"Plain “sales” is read as net sales, which is gross sales less refunds.\",\"topic\":\"measure\"},{\"assumption\":\"Refunds count in the period of their refund date, even when the order was placed earlier.\",\"topic\":\"refund timing\"}]},\"figures\":[{\"measure\":\"gross\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"total\",\"group\":null,\"amount_cents\":13700,\"query_id\":\"Q1\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"total\",\"group\":null,\"amount_cents\":1400,\"query_id\":\"Q1\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"total\",\"group\":null,\"amount_cents\":13700,\"query_id\":\"Q1\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"total\",\"group\":null,\"amount_cents\":3700,\"query_id\":\"Q1\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"large\",\"amount_cents\":5000,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"large\",\"amount_cents\":0,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"mid\",\"amount_cents\":1200,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"mid\",\"amount_cents\":0,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"small\",\"amount_cents\":7500,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"segment\",\"group\":\"small\",\"amount_cents\":1400,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"large\",\"amount_cents\":6200,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"large\",\"amount_cents\":0,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"mid\",\"amount_cents\":0,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"mid\",\"amount_cents\":300,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"gross\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"small\",\"amount_cents\":7500,\"query_id\":\"Q2\",\"column\":\"gross_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"segment\",\"group\":\"small\",\"amount_cents\":3400,\"query_id\":\"Q2\",\"column\":\"refunds_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"order\",\"group\":\"O1\",\"amount_cents\":1000,\"query_id\":\"Q3\",\"column\":\"refunds_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-08-01\",\"end\":\"2026-09-01\",\"level\":\"order\",\"group\":\"O5\",\"amount_cents\":400,\"query_id\":\"Q3\",\"column\":\"refunds_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"order\",\"group\":\"O3\",\"amount_cents\":3000,\"query_id\":\"Q3\",\"column\":\"refunds_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"order\",\"group\":\"O7\",\"amount_cents\":400,\"query_id\":\"Q3\",\"column\":\"refunds_cents\"},{\"measure\":\"refunds\",\"start\":\"2026-09-01\",\"end\":\"2026-10-01\",\"level\":\"order\",\"group\":\"O9\",\"amount_cents\":300,\"query_id\":\"Q3\",\"column\":\"refunds_cents\"}],\"other_figures\":[{\"label\":\"Refunds recorded against O3 in September 2026\",\"value\":2,\"unit\":\"refunds\",\"group\":\"O3\",\"query_id\":\"Q3\",\"column\":\"refund_count\"}],\"partial_levels\":[],\"explanation\":[{\"sentence\":\"Net sales fell from August to September because refunds rose while total gross sales were unchanged.\",\"measure\":\"net\"},{\"sentence\":\"The small segment accounts for most of the higher refunds, and order O3, placed in September by customer C1, has the largest refund amount.\",\"measure\":\"refunds\"},{\"sentence\":\"The mid segment also had refunds in September, on order O9, which was placed in August.\",\"measure\":\"refunds\"},{\"sentence\":\"Within the flat gross total, the large segment rose and the mid segment had no orders in September, while the small segment was unchanged.\",\"measure\":\"gross\"}],\"unknowns\":[{\"unknown\":\"The records don't show why any of these refunds were requested.\",\"evidence\":\"Refund reason codes or support case notes for the refunded orders\",\"topic\":\"refund reasons\"}],\"next_check\":\"Pull the reason codes or case notes for the refunds on order O3 first, then for those on O7 and O9.\"}",
+      "type": "text"
+     }
+    ],
+    "diagnostics": null,
+    "model": "claude-sonnet-5-6",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "global",
+     "input_tokens": 6531,
+     "output_tokens": 2450,
+     "output_tokens_details": {
+      "thinking_tokens": 427
+     },
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   }
+  }
+ ],
+ "database_hash_before": "7c64d7272ccd0a7244fcc3e1c7c2345f04b49f05f9730cbf97b6e35af473306b",
+ "database_hash_after": "7c64d7272ccd0a7244fcc3e1c7c2345f04b49f05f9730cbf97b6e35af473306b",
+ "tokens": {
+  "input": 22647,
+  "output": 3607
+ },
+ "seconds": 21.5
+}
