@@ -58,6 +58,8 @@ def _steps(answer):
 def exports(runs):
     """The two reports on a saved answer, by file ending. The model's raw report stays out, because its sentences weren't cleaned."""
     *earlier, run = [{name: value for name, value in run.items() if name not in ("exchanges", "report")} for run in runs]
+    for asked in (*earlier, run):  # the answer holds the same counts, with the numbers in their labels removed
+        asked["checks"] = [{name: value for name, value in check.items() if name != "counts"} for check in asked["checks"]]
     document = {"definitions": DEFINITIONS, **run, "earlier_questions": earlier}
     text = json.dumps(document, indent=1, ensure_ascii=False).encode("utf-8", "backslashreplace").decode("utf-8")
     return {"html": answer_page(runs, exported=True), "json": text + "\n"}

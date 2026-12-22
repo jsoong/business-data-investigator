@@ -139,6 +139,16 @@ def test_counts_sit_below_the_table_with_their_label(post):
     assert text.index("Refunds in September 2026: 2 refunds (traced, not recalculated, from Q2 )") > text.index("An amount with a link")
 
 
+def test_a_count_names_its_group_and_no_export_holds_an_amount_from_its_label(post, browser):
+    counting = query("SELECT 'small' AS segment, 2 AS refund_count")
+    count = {"label": "Refunds, up $29.99", "value": 2, "unit": "refunds", "group": "small", "query_id": "Q2", "column": "refund_count"}
+    page = post([query(TOTALS), counting, report(BOTH, RIGHT, other_figures=[count])])
+    assert "Refunds, up [number removed] (small): 2 refunds" in words(page)
+    [run] = store.all_runs()
+    for shown in (page, *(browser.get(f"/export/{ending}/{run}").text for ending in ("html", "json"))):
+        assert "29.99" not in shown
+
+
 @pytest.mark.parametrize("run", store.all_runs())
 def test_every_link_to_a_query_finds_it_even_from_an_earlier_question(run):
     page = saved_page(run)
@@ -301,9 +311,10 @@ def test_another_site_cannot_ask_a_question_or_read_the_page(browser):
     assert len(store.all_runs()) == 1
 
 
-def test_an_unknown_run_and_one_outside_the_folder_are_not_found(browser, tmp_path):
+def test_an_unknown_run_and_one_outside_the_folder_are_not_found(browser, tmp_path, monkeypatch):
     (tmp_path / "secret.json").write_text('{"exchanges": [], "parent": null}', encoding="utf-8")
-    for run in ("nope", "../secret", "%2e%2e/secret", (tmp_path / "secret").as_posix()):
+    monkeypatch.chdir(tmp_path)  # a path is looked up from the current folder too, but only for a command
+    for run in ("nope", "secret.json", "../secret", "%2e%2e/secret", (tmp_path / "secret").as_posix()):
         assert browser.get(f"/run/{run}", follow_redirects=True).status_code == 404, run  # “//” redirects to “/” first, as on Linux
         assert browser.post("/ask", data={"question": "x", "parent": run}).status_code == 404, run
 

@@ -88,10 +88,7 @@ def replay(run):
 
 
 def _compared(run):
-    """What a replay must reproduce. Times differ, and so do SQLite's error texts between versions.
-
-    The wording of a line that code writes may change, but not the amounts in it.
-    """
+    """What a replay must reproduce. Times and SQLite's error texts differ, and code may word a line differently, with the same amounts."""
     answer = run["answer"] or {}
     written = re.findall(r"−?\$[\d.,]*\d", str([answer.get(name) for name in ("headline", "notes", "drivers", "failures")]))
     parts = {name: run[name] for name in ("status", "report", "figures", "checks", "database_hash_before", "database_hash_after")}

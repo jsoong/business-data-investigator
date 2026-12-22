@@ -60,9 +60,10 @@ def create_app():
 
 def _conversation(run):
     """The page opens only what is under runs/, though a command may name any path."""
-    if not (config.RUNS / f"{run}.json").resolve().is_relative_to(config.RUNS):
+    path = os.path.abspath(config.RUNS / f"{run}.json")
+    if not (os.path.isfile(path) and path.startswith(f"{config.RUNS}{os.sep}")):
         raise store.NoRun(f"There is no saved run called {run}.")
-    return store.conversation(run)
+    return store.conversation(path)
 
 
 def _message(title, message, code):
