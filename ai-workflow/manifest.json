@@ -1,0 +1,484 @@
+{
+  "categories": {
+    "development_tools_and_models": {
+      "status": "used",
+      "files": [
+        "ai-workflow/build-log.json",
+        "ai-workflow/owner-facts.json"
+      ],
+      "notes": "Claude Code 2.1.355 with claude-opus-5-6 built the project, at high or xhigh effort by stage. Before the build, Claude Opus 5.6 and Gemini 4 Neon helped to plan it. The version, interface and settings of those planning tools are not recorded."
+    },
+    "plugins_and_extensions": {
+      "status": "not-used",
+      "files": [],
+      "notes": "The sessions loaded project settings only (--setting-sources project), and those name no plugin or extension."
+    },
+    "application_models_and_parameters": {
+      "status": "used",
+      "files": [
+        "investigator/config.py",
+        "investigator/model.py",
+        "investigator/report_schema.json",
+        "requirements.txt"
+      ],
+      "notes": "claude-sonnet-5-6 through the anthropic SDK 2.24.0. Set: max_tokens 16000, effort medium, a JSON schema for the report, tool_choice auto with parallel tool use off, and a 180-second timeout. Not set: temperature, top_p and top_k. This SDK version's messages.create() has no such parameters."
+    },
+    "skills": {
+      "status": "not-used",
+      "files": [],
+      "notes": "No skill was written or loaded for this project."
+    },
+    "agent_instructions_and_subagents": {
+      "status": "used",
+      "files": [
+        "CLAUDE.md"
+      ],
+      "notes": "CLAUDE.md held the project's rules for every session. No subagent was defined, and the sessions' tool list has none that starts one."
+    },
+    "hooks_and_scripts": {
+      "status": "used",
+      "files": [
+        "ai-workflow/autobuild/autobuild.py"
+      ],
+      "notes": "The build runner is a Python script. It started each session, checked the result, made the live API calls, merged the branch and logged the time. No Claude Code hook was used."
+    },
+    "prompts_and_rules": {
+      "status": "used",
+      "files": [
+        "ai-workflow/build-spec.md",
+        "ai-workflow/autobuild/prompts",
+        "prompts/system.md",
+        "prompts/live-check.md",
+        "runs/eval-before/owner-change.md"
+      ],
+      "notes": "The spec and the stage prompts steered the build. prompts/system.md steers the app's model, and prompts/live-check.md is used only by the live check."
+    },
+    "tool_and_mcp_settings": {
+      "status": "used",
+      "files": [
+        "investigator/run_query_tool.json"
+      ],
+      "notes": "Claude Code had PowerShell, Bash, Read, Edit, Write, Grep and Glob. No MCP server was used: --strict-mcp-config was on, and no server was named. The app gives its own model one tool, run_query."
+    },
+    "permissions_and_environment_names": {
+      "status": "used",
+      "files": [
+        ".claude/settings.json",
+        ".env.example"
+      ],
+      "notes": "The settings deny pushing, remote commands, edits to the frozen files and reading .env. The app reads ANTHROPIC_API_KEY and MODEL_ID. For each session, the runner set CLAUDE_CODE_RETRY_WATCHDOG, CLAUDE_CODE_USE_POWERSHELL_TOOL, CLAUDE_CODE_DISABLE_AUTO_MEMORY, DISABLE_AUTOUPDATER and BASH_DEFAULT_TIMEOUT_MS, and removed every name that starts with ANTHROPIC_. The sessions had no API key."
+    }
+  },
+  "configuration_records": [
+    {
+      "name": "Project rules for Claude Code",
+      "category": "agent_instructions_and_subagents",
+      "purpose": "Packages, where each rule lives, code size, and how to write a made-up key",
+      "original_path_or_scope": "CLAUDE.md",
+      "saved_path": "CLAUDE.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Claude Code permissions",
+      "category": "permissions_and_environment_names",
+      "purpose": "Stops a session from pushing or from editing the frozen files, and starts worktrees from the current commit",
+      "original_path_or_scope": ".claude/settings.json",
+      "saved_path": ".claude/settings.json",
+      "version_or_commit": "8e22b44",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Names of the environment variables",
+      "category": "permissions_and_environment_names",
+      "purpose": "Lists the two names the app reads, without values",
+      "original_path_or_scope": ".env.example",
+      "saved_path": ".env.example",
+      "version_or_commit": "Added in the documents stage",
+      "used_during": "Setting up the app",
+      "status": "used",
+      "redactions": [
+        "The API key's value. The runner keeps the key in its own state folder, outside this repository."
+      ]
+    },
+    {
+      "name": "Build runner",
+      "category": "hooks_and_scripts",
+      "purpose": "Runs one Claude Code session per stage, checks it, makes the live calls, merges and logs the time",
+      "original_path_or_scope": "A folder beside the repository. This is a copy to read: it needs files from that folder to run.",
+      "saved_path": "ai-workflow/autobuild/autobuild.py",
+      "version_or_commit": "8e22b44, then 79798b2, which counts planning toward the eight hours",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": [
+        "The runner's state folder, which holds the API key, the session logs and a notification topic, isn't in this repository."
+      ]
+    },
+    {
+      "name": "Build specification",
+      "category": "prompts_and_rules",
+      "purpose": "The requirements, fixed interfaces and rules for unattended work",
+      "original_path_or_scope": "ai-workflow/build-spec.md",
+      "saved_path": "ai-workflow/build-spec.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Prompt for every stage",
+      "category": "prompts_and_rules",
+      "purpose": "Sent before each stage's own prompt",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/_every-stage.md",
+      "saved_path": "ai-workflow/autobuild/prompts/_every-stage.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: answer-key",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/01-answer-key.md",
+      "saved_path": "ai-workflow/autobuild/prompts/01-answer-key.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 1",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: data-core",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/02-data-core.md",
+      "saved_path": "ai-workflow/autobuild/prompts/02-data-core.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 2",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: query-tool",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/03-query-tool.md",
+      "saved_path": "ai-workflow/autobuild/prompts/03-query-tool.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 3",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: engine",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/04-engine.md",
+      "saved_path": "ai-workflow/autobuild/prompts/04-engine.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 4",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: page",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/05-page.md",
+      "saved_path": "ai-workflow/autobuild/prompts/05-page.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 5",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: one-change",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/06-one-change.md",
+      "saved_path": "ai-workflow/autobuild/prompts/06-one-change.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 6",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: extras",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/07-extras.md",
+      "saved_path": "ai-workflow/autobuild/prompts/07-extras.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 7",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: documents",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/08-documents.md",
+      "saved_path": "ai-workflow/autobuild/prompts/08-documents.md",
+      "version_or_commit": "8e22b44, then 79798b2, which counts planning toward the eight hours",
+      "used_during": "Stage 8",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Stage prompt: audit",
+      "category": "prompts_and_rules",
+      "purpose": "What this stage had to build, and what the runner would check",
+      "original_path_or_scope": "ai-workflow/autobuild/prompts/09-audit.md",
+      "saved_path": "ai-workflow/autobuild/prompts/09-audit.md",
+      "version_or_commit": "8e22b44",
+      "used_during": "Stage 9",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The owner's change",
+      "category": "prompts_and_rules",
+      "purpose": "The owner's reading of the first 15 live answers, and the one change they chose",
+      "original_path_or_scope": "runs/eval-before/owner-change.md",
+      "saved_path": "runs/eval-before/owner-change.md",
+      "version_or_commit": "4e41345",
+      "used_during": "Stage 6",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The app's system prompt",
+      "category": "prompts_and_rules",
+      "purpose": "The metric rules, how to investigate, and what a report must hold",
+      "original_path_or_scope": "prompts/system.md",
+      "saved_path": "prompts/system.md",
+      "version_or_commit": "8c03a08, e8e133b, 273fddc, then 9dbf6d6 (the one measured change)",
+      "used_during": "The app's live runs",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The live check's prompt",
+      "category": "prompts_and_rules",
+      "purpose": "Asks for one query and a short report, to test the API settings",
+      "original_path_or_scope": "prompts/live-check.md",
+      "saved_path": "prompts/live-check.md",
+      "version_or_commit": "b6ffa9d. The live check ran at b3364f4, when the same text was in investigator/live_check.py",
+      "used_during": "Stage 2",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The app's settings and limits",
+      "category": "application_models_and_parameters",
+      "purpose": "The model, its effort and output limit, and every limit on a question or a query",
+      "original_path_or_scope": "investigator/config.py",
+      "saved_path": "investigator/config.py",
+      "version_or_commit": "e5a5dc4, 14ef06d, c680e6e, then b6ffa9d",
+      "used_during": "The app's live runs",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The request to the model",
+      "category": "application_models_and_parameters",
+      "purpose": "Builds the one set of settings that every call sends",
+      "original_path_or_scope": "investigator/model.py",
+      "saved_path": "investigator/model.py",
+      "version_or_commit": "First added in a236361. Its history is in Git",
+      "used_during": "The app's live runs",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The report's JSON schema",
+      "category": "application_models_and_parameters",
+      "purpose": "The shape the API makes the model's report match",
+      "original_path_or_scope": "investigator/report_schema.json",
+      "saved_path": "investigator/report_schema.json",
+      "version_or_commit": "7ce3bdb. Before that, the schema was in investigator/schemas.py",
+      "used_during": "The app's live runs",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Pinned packages",
+      "category": "application_models_and_parameters",
+      "purpose": "anthropic 2.24.0, flask 3.1.3 and pytest 9.2.0",
+      "original_path_or_scope": "requirements.txt",
+      "saved_path": "requirements.txt",
+      "version_or_commit": "8e22b44",
+      "used_during": "Every stage and the app",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "The app's query tool definition",
+      "category": "tool_and_mcp_settings",
+      "purpose": "Tells the model how to call run_query, with strict input",
+      "original_path_or_scope": "investigator/run_query_tool.json",
+      "saved_path": "investigator/run_query_tool.json",
+      "version_or_commit": "b6ffa9d. Before that, it was in investigator/schemas.py",
+      "used_during": "The app's live runs",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Build log",
+      "category": "development_tools_and_models",
+      "purpose": "The runner's own record of each stage's command, model, effort, version, time and live steps",
+      "original_path_or_scope": "ai-workflow/build-log.json",
+      "saved_path": "ai-workflow/build-log.json",
+      "version_or_commit": "Updated after every stage",
+      "used_during": "Every stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Owner's facts",
+      "category": "development_tools_and_models",
+      "purpose": "Planning time, and which assistants helped before the build",
+      "original_path_or_scope": "ai-workflow/owner-facts.json",
+      "saved_path": "ai-workflow/owner-facts.json",
+      "version_or_commit": "8e22b44, then 11805af",
+      "used_during": "The documents stage",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Checks on GitHub",
+      "category": "hooks_and_scripts",
+      "purpose": "Runs the tests and the replay on Windows and Ubuntu, without a key",
+      "original_path_or_scope": ".github/workflows/checks.yml",
+      "saved_path": ".github/workflows/checks.yml",
+      "version_or_commit": "1808d7e",
+      "used_during": "Meant for each push. No run on GitHub is recorded",
+      "status": "not-used",
+      "redactions": []
+    },
+    {
+      "name": "Personal Claude Code settings",
+      "category": "permissions_and_environment_names",
+      "purpose": "None applied: the sessions loaded project settings only, and auto memory was off",
+      "original_path_or_scope": "The owner's user folder",
+      "saved_path": null,
+      "version_or_commit": "Not applicable",
+      "used_during": "No stage",
+      "status": "not-used",
+      "redactions": []
+    },
+    {
+      "name": "Planning conversations",
+      "category": "development_tools_and_models",
+      "purpose": "The chats in which Claude Opus 5.6 and Gemini 4 Neon drafted and reviewed the spec",
+      "original_path_or_scope": "Outside this repository",
+      "saved_path": null,
+      "version_or_commit": "Not recorded",
+      "used_during": "Before the build",
+      "status": "not-exportable",
+      "redactions": [
+        "The chats aren't included. ai-workflow/owner-facts.json says what each assistant did."
+      ]
+    }
+  ],
+  "build_stages": [
+    {
+      "stage": "answer-key",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "high",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort high --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-01-answer-key",
+      "clock_minutes": 2.1,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 2
+    },
+    {
+      "stage": "data-core",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "high",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort high --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-02-data-core",
+      "clock_minutes": 4.8,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 3
+    },
+    {
+      "stage": "query-tool",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "xhigh",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort xhigh --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-03-query-tool",
+      "clock_minutes": 8.2,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 2
+    },
+    {
+      "stage": "engine",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "xhigh",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort xhigh --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-04-engine",
+      "clock_minutes": 24.1,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 7
+    },
+    {
+      "stage": "page",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "high",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort high --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-05-page",
+      "clock_minutes": 24.7,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 1,
+      "commits": 7
+    },
+    {
+      "stage": "one-change",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "xhigh",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort xhigh --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-06-one-change",
+      "clock_minutes": 7.0,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 5
+    },
+    {
+      "stage": "extras",
+      "status": "done",
+      "model": "claude-opus-5-6",
+      "effort": "high",
+      "claude_code": "2.1.355",
+      "command": "claude -p --model claude-opus-5-6 --effort high --permission-mode auto --permission-prompts none --tools PowerShell,Bash,Read,Edit,Write,Grep,Glob --strict-mcp-config --autocompact 700k --setting-sources project --output-format stream-json --verbose --worktree bdi-07-extras",
+      "clock_minutes": 11.0,
+      "usage_limit_wait_minutes": 0.0,
+      "sessions": 1,
+      "repairs": 0,
+      "commits": 5
+    }
+  ],
+  "build_stages_note": "Copied from ai-workflow/build-log.json when the documents stage ran. The runner logs a stage after merging it, so the documents and audit stages are only in that file.",
+  "replay_command": "python -m investigator replay --all",
+  "workflow_example_path": "ai-workflow/README.md"
+}
