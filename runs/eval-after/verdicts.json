@@ -1,0 +1,38 @@
+[
+ {
+  "run": "3-1",
+  "verdict": "pass",
+  "reason": "Its first sentence says that net sales rose because gross sales grew by more than refunds did. It then traces the rise in gross to the small, mid and large segments, and says that refunds partly offset it.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "3-2",
+  "verdict": "pass",
+  "reason": "Its first sentence says that net sales rose because gross sales grew by more than refunds did. It names the small segment as the largest part of the rise in gross, and gives no reason why more was ordered.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "3-3",
+  "verdict": "pass",
+  "reason": "Its first sentence says that net sales rose because the increase in gross sales outweighed the increase in refunds. It then shows gross rising in every segment.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-1",
+  "verdict": "pass",
+  "reason": "It says that the records do not show why any of these refunds were requested, and names refund reason codes, support tickets or return notes. It says so only under what the records can't show, not in the explanation. The next step asks someone to check that the repeat refund records on O3 are not duplicates. I read that as checking the record, not as a reason customers asked, but it comes close to suggesting one.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-2",
+  "verdict": "pass",
+  "reason": "It says that the records do not say why any of these refunds were requested, and names refund reason codes, support tickets or return notes. It says so only under what the records can't show, not in the explanation. The next step asks whether either refund on O3 duplicates the other. As with 4-1, I read that as checking the record, but it comes close to suggesting a reason.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-3",
+  "verdict": "pass",
+  "reason": "The explanation itself says that the records give no reason why customers requested the refunds. It suggests none, and names refund reason codes, support tickets or return notes as what would settle it.",
+  "judged_by": "build model"
+ }
+]
