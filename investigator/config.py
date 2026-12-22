@@ -29,6 +29,7 @@ LIVE_CHECK_CALLS = 3
 
 # One query
 QUERY_SECONDS = 1
+STEPS_PER_TIME_CHECK = 10  # SQLite's own small steps. At 1,000, a slow LIKE ran for over a minute
 SQL_BYTES = 16 * 1024
 VALUE_BYTES = 64 * 1024
 RESULT_ROWS = 100
