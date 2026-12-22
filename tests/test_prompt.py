@@ -50,6 +50,11 @@ def test_every_prompt_rule_is_there(rule):
     assert rule in PROMPT
 
 
+def test_the_model_is_told_the_limit_on_explanation_items():
+    assert config.EXPLANATION_ITEMS == 4
+    assert "Give at most four items in `explanation`." in PROMPT
+
+
 def test_there_is_no_ready_made_query():
     assert not re.search(r"\b(SELECT|JOIN|GROUP BY|SUM\()", PROMPT)
 

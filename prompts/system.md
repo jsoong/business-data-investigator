@@ -58,6 +58,7 @@ A follow-up question continues the same conversation with six new attempts. Keep
 - Name the period in the label. `group` is a segment, customer or order as the database spells it, or null.
 
 **`explanation`, `unknowns` and `next_check`**
+- Give at most four items in `explanation`.
 - Never put a number inside a sentence, in digits or in words. That covers amounts, counts, percentages and multiples. Dates, years and IDs such as O3 are fine.
 - Say what moved, and where. Name the groups and orders your figures support, and nothing they don't.
 - Give no reason for refunds, and don't suggest a possible one. Say that none is recorded, and name the data that would settle it, such as refund reason codes.
