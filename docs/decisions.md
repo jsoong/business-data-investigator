@@ -147,3 +147,13 @@ These came up while reading the runs. None was changed, so that the effect of th
 **Tests**
 
 - **Two export tests quoted the first recording of the demo, and failed after it was recorded again.** They now compare the export with the saved run. They still need a sentence that says no reason is recorded.
+- **The test for a path outside `runs/` follows redirects.** On Linux such a path starts with `/`, and Flask redirects `//` to `/` before the page answers 404. The page never opened the file. Running the tests on Ubuntu found this.
+
+**R13, the workflow**
+
+- **It runs on every push and pull request, with Python 3.13 and read-only access.** One system's failure doesn't stop the other, and the replay runs even if a test fails.
+
+### Known issues
+
+- The workflow hasn't run on GitHub, because sessions don't push. Its test and replay commands were run from clean clones on Windows and on Ubuntu under WSL, each with a new Python 3.13 environment and no key. The workflow file itself wasn't linted.
+- S6, P9 and E6 aren't built. `investigator/` has 1,598 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. The stage says to do P10 and R13 only when it is that close. So there is no `verify` command, a double click still asks twice, and tokens and time are in the saved runs but not on the page.

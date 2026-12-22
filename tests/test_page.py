@@ -304,7 +304,7 @@ def test_another_site_cannot_ask_a_question_or_read_the_page(browser):
 def test_an_unknown_run_and_one_outside_the_folder_are_not_found(browser, tmp_path):
     (tmp_path / "secret.json").write_text('{"exchanges": [], "parent": null}', encoding="utf-8")
     for run in ("nope", "../secret", "%2e%2e/secret", (tmp_path / "secret").as_posix()):
-        assert browser.get(f"/run/{run}").status_code == 404, run
+        assert browser.get(f"/run/{run}", follow_redirects=True).status_code == 404, run  # “//” redirects to “/” first, as on Linux
         assert browser.post("/ask", data={"question": "x", "parent": run}).status_code == 404, run
 
 
