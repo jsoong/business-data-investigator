@@ -61,7 +61,7 @@ Left out: the API key, the session logs and a notification topic. The runner kee
 
 > 8 of the 15 answers failed, all because the explanation had more than four items. The app enforces that limit, but the prompt never mentions it. Change: tell the model in prompts/system.md to give at most four explanation items. Keep the limit in the code as it is. Ask all five questions again so I can compare before and after.
 
-**The configuration that affected it.** The [stage 6 prompt](autobuild/prompts/06-one-change.md) allowed one change only, so its effect could be measured. The permissions stopped the session from editing the pass rules' source data, and the runner checked that no saved answer was altered.
+**The configuration that affected it.** The [stage 6 prompt](autobuild/prompts/06-one-change.md) allowed one change only, so its effect could be measured. The runner checked that neither the pass rules nor any saved answer was altered.
 
 **How the result was checked.** The session read all 15 saved runs before it changed anything, and found the same cause. The runner then asked the same five questions three times each, and code scored them by rules written before the app.
 
@@ -95,7 +95,7 @@ This feeds the saved replies back in, runs every query again and repeats every c
 
 **What the runner does.** `autobuild.py` starts a Claude Code session for a stage and waits for it to finish. It then runs the tests and that stage's own checks, makes the live API calls, merges the branch and writes the log. If a check fails, it sends the output back to the session. It isn't a hook: nothing starts it when you open this repository.
 
-**It can't be run from here.** The copy in this repository is for reading. It expects files from its original folder, such as the starter pack and its saved state. Running it would also start paid sessions that act without asking, so read it first.
+**It can't be run from here.** The copy in this repository is for reading. It expects files from its original folder, such as the starter pack and its saved state. It also starts Claude Code sessions that act without asking, so read it before you adapt it.
 
 **To run a stage's prompt yourself,** open Claude Code in a clone. It loads `CLAUDE.md` and `.claude/settings.json` by itself. Then paste `_every-stage.md`, followed by the stage's prompt. A new session won't write the same code.
 
@@ -105,5 +105,5 @@ This feeds the saved replies back in, runs every query again and repeats every c
 - **The sessions had no API key.** Only the runner made live calls, so a session couldn't tune the app against the live model or write an answer itself.
 - **The answer key came before the app code.** The commit order shows it, so the key wasn't fitted to what the app returned.
 - **No skill, subagent, hook or MCP server was added.** None was needed.
-- **The same model family wrote the spec, the tests and the code.** A mistake they share could pass every check. The owner's hand sums and the supplied seed results are the checks from outside.
-- **What I'd change:** have a person judge the wording of the answers, and use more questions, before anyone relies on the results.
+- **The same model family wrote the spec, the tests and the code.** A mistake they share could pass every check. The supplied seed results and the owner's hand sums are the checks from outside it, and Claude listed the amounts for those sums.
+- **What to change next:** have a person judge the wording of the answers, and use more questions, before anyone relies on the results.

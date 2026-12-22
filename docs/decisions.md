@@ -157,3 +157,14 @@ These came up while reading the runs. None was changed, so that the effect of th
 
 - The workflow hasn't run on GitHub, because sessions don't push. Its test and replay commands were run from clean clones on Windows and on Ubuntu under WSL, each with a new Python 3.13 environment and no key. The workflow file itself wasn't linted.
 - S6, P9 and E6 aren't built. `investigator/` has 1,598 lines of Python, over the 1,200-line aim and just under the runner's limit of 1,600. The stage says to do P10 and R13 only when it is that close. So there is no `verify` command, a double click still asks twice, and tokens and time are in the saved runs but not on the page.
+
+## Stage 8: documents
+
+- **The README's business answer uses the seed.** Its totals are the ones supplied with the exercise, so a reviewer can check them without trusting this project's own data or key.
+- **The time table holds what is known so far, until the runner replaces it.** It covers stages 1 to 7. The owner's review time is marked “not recorded”.
+- **The change in the planning figure is stated.** `owner-facts.json` went from 6.5 hours to 4.5 in commit `11805af`, before the first stage. It matters to the eight-hour limit, and no source gives the reason.
+- **The usage note says that the setup script checks the owner's sums as they are typed.** “Checked by hand” alone would suggest a fully blind check.
+- **The manifest holds a copy of each stage's command, model, effort, version and time.** It has one more field than the template, `build_stages`. The documents and audit stages are only in the build log, because the runner logs a stage after merging it.
+- **`.env.example` says that the app doesn't load a `.env` file.** Someone could otherwise fill one in and wonder why the key isn't found.
+- **An answer that hints at a duplicate refund still passes the wording rules, provisionally.** That is how 4-2 was judged in the first set, so 4-1 and 4-2 in the second are judged the same way. A stricter reader could fail them.
+- **The walkthrough's example of a failed check uses the extended data.** Its figures then match a saved run. The seed's raw join is only on the `/raw-join` page.
