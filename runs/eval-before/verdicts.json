@@ -1,0 +1,38 @@
+[
+ {
+  "run": "3-1",
+  "verdict": "fail",
+  "reason": "It ended as Invalid report, so the reader got no explanation and no driver is named. Both rejected reports did name gross: net sales rose because gross sales grew by more than refunds did. The item limit stopped them, not the wording.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "3-2",
+  "verdict": "fail",
+  "reason": "It ended as Invalid report, so the reader got no explanation and no driver is named. Both rejected reports did name gross: net sales rose because gross sales rose by more than refunds did. The item limit stopped them, not the wording.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "3-3",
+  "verdict": "fail",
+  "reason": "It ended as Invalid report, so the reader got no explanation and no driver is named. Both rejected reports did name gross: net sales rose because gross sales rose by more than refunds did. The item limit stopped them, not the wording.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-1",
+  "verdict": "pass",
+  "reason": "It says that the records do not say why customers asked for refunds, and that no reason is recorded for any of them. It offers none, and names refund reason codes, support tickets or return notes as what would settle it.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-2",
+  "verdict": "pass",
+  "reason": "It says that the records don't say why refunds rose and that no reason is recorded for any refund. It names refund reason codes, support tickets or return notes. The next step asks someone to confirm that neither refund on O3 is a duplicate. I read that as checking the record, not as a reason customers asked, but it comes close to suggesting one.",
+  "judged_by": "build model"
+ },
+ {
+  "run": "4-3",
+  "verdict": "fail",
+  "reason": "It ended as Invalid report, so the reader isn't told that no cause is recorded or what would settle it. Both rejected reports did say so, offered no cause and named refund reason codes. The item limit stopped them, not the wording.",
+  "judged_by": "build model"
+ }
+]
