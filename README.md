@@ -100,7 +100,7 @@ flowchart LR
 
 1. The model runs one query, reads the result and decides what to ask next.
 2. It sends a structured report that names the query behind each figure.
-3. **Match** finds each figure in that query's result. **Recalculate** works it out again from the raw rows. **Add up** compares each breakdown with its total.
+3. **Match** finds each figure in that query's result. **Recalculate** works it out again from the raw rows. **Add up** compares each breakdown with its total. A count or rate is only traced to its query, so an amount of money listed as one fails.
 4. Code writes the headline, net sales and every change. If a check fails, the page shows both figures and holds back the explanation.
 
 `investigator/` has 1,598 lines of Python in 19 files, and the longest has 153. Limits are in `config.py`, definitions in `metrics.py`, checks in `checks.py`, and the model's rules in `prompts/system.md`.
@@ -118,7 +118,7 @@ flowchart LR
 | The read-only connection | A write to the database file, even if the allow-list missed it |
 | The attempt counter | A seventh query. Failed and refused queries count too |
 | Time and size limits | A query that runs too long or returns too much |
-| The answer checks | A figure that is wrong, untraceable or missing a group |
+| The answer checks | An amount that is wrong, untraceable or missing a group |
 
 ### Model settings
 
@@ -181,7 +181,7 @@ All of this counts toward the eight hours allowed, planning included. The figure
 | --- | --- |
 | Planning with AI help: the build spec, the frozen tests, the stage prompts and the build runner | 4 h 30 min |
 | Owner’s own work on the data | 10 min |
-| The build so far, stages 1 to 7 of 9 | 1 h 22 min |
+| The build so far, stages 1 to 8 of 9 | 1 h 34 min |
 | Owner’s review | not recorded |
 | Not counted: waiting for usage limits | 0 min |
 <!-- /time -->
@@ -209,10 +209,11 @@ The planning figure was first saved as 6.5 hours, and changed to 4.5 before the 
 - One very slow step inside SQLite can run past the 1-second limit. A deliberately slow query took about 2 seconds.
 - When a report's format is wrong, the model gets one more try but isn't told what was wrong.
 - The page doesn't show that a question is running, and a double click asks twice.
+- No live question has been asked since the final audit, which changed the checks and how a damaged reply is handled. Every saved answer was judged again by the new checks, with the same result.
 
 ## Failing checks
 
-None. All 504 tests pass, and all 38 saved runs replay without a difference. Of the first 15 live answers, 8 failed. After one change to the prompt, none of the next 15 did.
+None. All 524 tests pass, and all 38 saved runs replay without a difference. Of the first 15 live answers, 8 failed. After one change to the prompt, none of the next 15 did.
 
 ## What doesn't meet the spec, and unfinished work
 

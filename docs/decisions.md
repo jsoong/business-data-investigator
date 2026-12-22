@@ -62,9 +62,9 @@ One date error can't be seen from refunds alone: a range shifted a day at both e
 - **The headline compares the first and last period that hold records.** If periods overlap, it states each one and gives no change.
 - **A customer is named only when it moved in the same direction as the total.** If it moved further than the total did, both changes are given. The order line appears only when refunds moved most.
 - **A period longer than a day gets a warning when all its records fall on one day.** That covers October and leaves the seed's September alone. Every period also states its first and last recorded date.
-- **A four-digit number counts as a year only within a year of the records or the periods asked about.** On the seed, “refunds rose by 2000” is an amount. “14 orders” after a month is a count, not a day.
+- **A four-digit number counts as a year only within a year of the records, or if a period with nothing recorded starts in it.** The audit narrowed this. On the seed, “refunds rose by 2000” is an amount. “14 orders” after a month is a count, not a day.
 - **The prompt adds three rules of its own.** A question that says something changed but names one period is compared with the period before it. A “why” question looks at least one level below the total. A question about which groups moved net sales reports gross and refunds for each.
-- **Replay compares statuses, rows, the report, figures, checks, the table, the database hash and the number of model calls.** It ignores times, SQLite's error texts, which differ between versions, and the wording of lines that code writes. A listed difference also covers the parts of its field.
+- **Replay compares statuses, rows, the report, figures, checks, the table, the database hash and the number of model calls.** It ignores times, SQLite's error texts, which differ between versions, and the wording of lines that code writes. Since the audit, it compares the amounts in those lines. A listed difference also covers the parts of its field.
 - **`replay --all` fails when there is nothing to replay.** An empty folder proves nothing.
 - **`demo` keeps the last answers until it has a new one.** Running it without a key would otherwise delete the saved demo.
 - **`code_version` is the last commit that changed `investigator/` or `prompts/`.** Commits that only save runs don't change it.
@@ -85,7 +85,7 @@ At the end of this stage, `investigator/` had about 1,550 lines, over the 1,200-
 - **An answer without a report offers “ask again” in place of the follow-up box.** There is no conversation to continue.
 - **The page refuses a form sent from another site, and any address except this computer's.** Listening on `127.0.0.1` alone wouldn't stop another open tab from spending the owner's credit.
 - **The page opens only what is under `runs/`.** A command can still name any path.
-- **The JSON export leaves out the raw report and the API messages.** They hold the model's sentences before their numbers were removed, and the explanation of a failed answer. The saved run keeps both.
+- **The JSON export leaves out the raw report and the API messages.** They hold the model's sentences before their numbers were removed, and the explanation of a failed answer. Since the audit, it leaves out the raw labels of counts for the same reason. The saved run keeps both.
 - **Queries start closed, and a link to one opens it.** That needs a few lines of script. Without it, the link still goes to the right query.
 
 **The evaluation**
@@ -168,3 +168,26 @@ These came up while reading the runs. None was changed, so that the effect of th
 - **`.env.example` says that the app doesn't load a `.env` file.** Someone could otherwise fill one in and wonder why the key isn't found.
 - **An answer that hints at a duplicate refund still passes the wording rules, provisionally.** That is how 4-2 was judged in the first set, so 4-1 and 4-2 in the second are judged the same way. A stricter reader could fail them.
 - **The walkthrough's example of a failed check uses the extended data.** Its figures then match a saved run. The seed's raw join is only on the `/raw-join` page.
+
+## Stage 9: audit
+
+**What the audit broke, and the fix.** Each has a test that fails on the code before it.
+
+- **An edited copy of a run replayed as “Same”.** `replay` looked the run up by the ID saved inside the file, so it replayed the original. A run's ID now comes from where the file is.
+- **An edited headline replayed as “Same” too.** Replay now compares the amounts in the lines that code writes.
+- **A run whose parent was missing stopped `replay --all`.** It is now a difference, and the rest still replay.
+- **Money listed as a count was shown under Checked.** Counts are only traced, so a raw join's $150.00 passed. A count now fails if its unit or its column names money. The label decides only when there is no unit, because “orders in gross sales” is a real count.
+- **Any text in `partial_levels` excused a gap.** The groups it names must now hold exactly the missing amount. All the saved reports that use the field name each order, so none is judged differently.
+- **A very long period switched the number filter off.** Every year between the first and last period was kept, so a period from 0001 kept any whole number.
+- **A reply that wasn't the API's crashed the question.** A proxy's sign-in page is one example. Nothing was saved, and the page showed a server error. It now ends as Model unavailable.
+- **`/run/x.json` could open a saved run outside `runs/`,** from the folder the server was started in. The page now opens the path it checked.
+- **A count for one group didn't say which group.** The page now names it.
+
+**What held.** 68 writes, odd statements and reads of internal tables, each sent to copies of both databases, changed nothing. The commit order, the secret scan, the hand totals and every figure in the evaluation tables matched their sources.
+
+**Choices**
+
+- **`runs/known-differences.json` stays empty.** All 38 saved runs replay the same under the stricter checks.
+- **The prompt wasn't changed.** The second set of live answers measured it as it is, and sessions can't ask new ones.
+- **Room came from simplifying.** Recalculate no longer needs its own function, because the format check already rules out every error but an unknown group. `investigator/` is still 1,598 lines.
+- **S6, P9 and E6 stay unbuilt.** All three are marked Should, and the code is two lines under the runner's limit.

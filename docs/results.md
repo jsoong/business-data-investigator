@@ -3,7 +3,7 @@
 What was expected, what happened, and the file or command that proves it. Amounts in the first part are in US cents, as in the [reference cases](../expected/cases.md), which were written before any app code.
 
 - All five demonstration cases gave the expected result.
-- `python -m pytest -q` passes: 504 tests, on Windows with Python 3.13.
+- `python -m pytest -q` passes: 524 tests, on Windows with Python 3.13.
 - `python -m investigator replay --all` finds no difference in the 38 saved runs.
 - Of the first 15 live answers, 8 failed. After one change to the prompt, none of the next 15 did.
 
