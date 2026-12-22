@@ -1,0 +1,25 @@
+# The tests and a replay of every saved run, on both systems. Neither needs a key.
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false # a failure on one system shouldn't hide the result on the other
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m investigator replay --all
+        if: ${{ !cancelled() }} # so a failed test doesn't hide a failed replay
