@@ -1093,26 +1093,37 @@ def remove_merged_worktrees():
     git("worktree", "prune", check=False)
 
 
-def write_time_block():
-    """Put the final times into the README, between its markers."""
+def time_spent():
+    """Every part of the eight hours, in whole minutes. Planning counts too."""
     facts = read_json(STATE / "owner-facts.json", {})
-    clock, waited, data = progress.data["clock"] / 3600, progress.data["waited"] / 3600, (facts.get("data_prep_minutes") or 0) / 60
-    planning = facts.get("planning_hours")
+    return {
+        "Planning with AI help: the build spec, the frozen tests, the stage prompts and the build runner": round((facts.get("planning_hours") or 0) * 60),
+        "Owner’s own work on the data": round(facts.get("data_prep_minutes") or 0),
+        "The build: Claude Code sessions, checks and live runs": round(progress.data["clock"] / 60),
+        "Owner’s review: choosing the change, judging answers and checking the documents": facts.get("review_minutes"),
+    }
+
+
+def spell(minutes):
+    return f"{minutes // 60} h {minutes % 60:02} min" if minutes >= 60 else f"{minutes} min"
+
+
+def write_time_block():
+    """Put the final times into the README, between its markers. Running this again picks up review time added later."""
+    spent = time_spent()
     block = "\n".join([
         "<!-- time -->",
-        "| Time | Hours | Counts toward the eight |",
-        "| --- | --- | --- |",
-        f"| Unattended build: Claude Code sessions, checks and live runs | {clock:.1f} | Yes |",
-        f"| Owner’s own work on the data before the build | {data:.1f} | Yes |",
-        f"| **On the clock** | **{clock + data:.1f}** | of {CLOCK_HOURS} |",
-        f"| Waiting for usage limits and outages | {waited:.1f} | No |",
-        f"| Before the clock, with AI help: planning, the build spec, the frozen tests, the stage prompts and the build runner | {'not recorded' if planning is None else f'{planning:.1f}'} | No. Listed so you can judge |",
+        "| Time | Spent |",
+        "| --- | --- |",
+        *(f"| {what} | {'not recorded' if minutes is None else spell(round(minutes))} |" for what, minutes in spent.items()),
+        f"| **Total, of the {CLOCK_HOURS} hours allowed** | **{spell(sum(round(m) for m in spent.values() if m))}** |",
+        f"| Not counted: waiting for usage limits and outages | {spell(round(progress.data['waited'] / 60))} |",
         "<!-- /time -->",
     ])
     readme = REPO / "README.md"
     text = readme.read_text(encoding="utf-8")
     write_text(readme, re.sub(TIME_BLOCK, lambda _: block, text, count=1, flags=re.S))
-    commit("Record the final build time", "README.md")
+    commit("Record the time spent", "README.md")
 
 
 # ---------------------------------------------------------------- setup
@@ -1352,7 +1363,7 @@ def run(options):
                 git("push", "-q", "origin", "HEAD", check=False)
             progress.current = None
             progress.report(force=True)
-            progress.notify(f"The build is finished, with {progress.minutes() / 60:.1f} of {CLOCK_HOURS} hours on the clock. Next: “After it finishes” in START-HERE.md.")
+            progress.notify(f"The build is finished. Time so far, planning included: {spell(sum(round(m) for m in time_spent().values() if m))} of {CLOCK_HOURS} hours.")
         except KeyboardInterrupt:
             print("\nPaused. Run the same command to carry on from here.")
         finally:
