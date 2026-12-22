@@ -528,14 +528,14 @@
    "seconds": 0.001
   }
  ],
- "asked_at": "2026-12-22T18:05:07+00:00",
+ "asked_at": "2026-12-22T18:25:03+00:00",
  "model": {
   "id": "claude-sonnet-5-6",
   "max_tokens": 16000,
   "effort": "medium"
  },
  "prompt_hash": "8e12fc0a2942bae6d0df3ae0ef3a17b554fa607febb50fab9faee9fdcecd6c45",
- "code_version": "273fddc",
+ "code_version": "b6ffa9d",
  "exchanges": [
   {
    "request": {
@@ -885,11 +885,11 @@
     "content": [
      {
       "type": "tool_use",
-      "id": "toolu_11",
+      "id": "toolu_1",
       "name": "run_query",
       "input": {
-       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months",
-       "purpose": "Totals"
+       "purpose": "Totals",
+       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
       }
      }
     ],
@@ -915,11 +915,11 @@
       "content": [
        {
         "type": "tool_use",
-        "id": "toolu_11",
+        "id": "toolu_1",
         "name": "run_query",
         "input": {
-         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months",
-         "purpose": "Totals"
+         "purpose": "Totals",
+         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
         }
        }
       ]
@@ -929,7 +929,7 @@
       "content": [
        {
         "type": "tool_result",
-        "tool_use_id": "toolu_11",
+        "tool_use_id": "toolu_1",
         "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"start\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08-01\", 13700, 1400], [\"2026-09-01\", 13700, 3700]], \"error\": null, \"attempts_left\": 5}"
        }
       ]
@@ -1272,11 +1272,11 @@
     "content": [
      {
       "type": "tool_use",
-      "id": "toolu_12",
+      "id": "toolu_2",
       "name": "run_query",
       "input": {
-       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, c.segment, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(r.amount_cents) FROM refunds r JOIN orders USING (order_id) JOIN customers s USING (customer_id) WHERE s.segment = c.segment AND r.refund_date >= start AND r.refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop JOIN customers c USING (customer_id) GROUP BY 1, 2",
-       "purpose": "By segment, with a mistake: a segment without orders drops out"
+       "purpose": "By segment, with a mistake: a segment without orders drops out",
+       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, c.segment, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(r.amount_cents) FROM refunds r JOIN orders USING (order_id) JOIN customers s USING (customer_id) WHERE s.segment = c.segment AND r.refund_date >= start AND r.refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop JOIN customers c USING (customer_id) GROUP BY 1, 2"
       }
      }
     ],
@@ -1302,11 +1302,11 @@
       "content": [
        {
         "type": "tool_use",
-        "id": "toolu_11",
+        "id": "toolu_1",
         "name": "run_query",
         "input": {
-         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months",
-         "purpose": "Totals"
+         "purpose": "Totals",
+         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, (SELECT SUM(amount_cents) FROM orders WHERE order_date >= start AND order_date < stop) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months"
         }
        }
       ]
@@ -1316,7 +1316,7 @@
       "content": [
        {
         "type": "tool_result",
-        "tool_use_id": "toolu_11",
+        "tool_use_id": "toolu_1",
         "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"start\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08-01\", 13700, 1400], [\"2026-09-01\", 13700, 3700]], \"error\": null, \"attempts_left\": 5}"
        }
       ]
@@ -1326,11 +1326,11 @@
       "content": [
        {
         "type": "tool_use",
-        "id": "toolu_12",
+        "id": "toolu_2",
         "name": "run_query",
         "input": {
-         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, c.segment, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(r.amount_cents) FROM refunds r JOIN orders USING (order_id) JOIN customers s USING (customer_id) WHERE s.segment = c.segment AND r.refund_date >= start AND r.refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop JOIN customers c USING (customer_id) GROUP BY 1, 2",
-         "purpose": "By segment, with a mistake: a segment without orders drops out"
+         "purpose": "By segment, with a mistake: a segment without orders drops out",
+         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, c.segment, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(r.amount_cents) FROM refunds r JOIN orders USING (order_id) JOIN customers s USING (customer_id) WHERE s.segment = c.segment AND r.refund_date >= start AND r.refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop JOIN customers c USING (customer_id) GROUP BY 1, 2"
         }
        }
       ]
@@ -1340,7 +1340,7 @@
       "content": [
        {
         "type": "tool_result",
-        "tool_use_id": "toolu_12",
+        "tool_use_id": "toolu_2",
         "content": "{\"query_id\": \"Q2\", \"status\": \"worked\", \"columns\": [\"start\", \"segment\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08-01\", \"large\", 5000, null], [\"2026-08-01\", \"mid\", 1200, null], [\"2026-08-01\", \"small\", 7500, 1400], [\"2026-09-01\", \"large\", 6200, null], [\"2026-09-01\", \"small\", 7500, 3400]], \"error\": null, \"attempts_left\": 4}"
        }
       ]

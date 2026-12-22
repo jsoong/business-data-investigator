@@ -206,14 +206,14 @@
    "seconds": 0.001
   }
  ],
- "asked_at": "2026-12-22T18:05:07+00:00",
+ "asked_at": "2026-12-22T18:25:03+00:00",
  "model": {
   "id": "claude-sonnet-5-6",
   "max_tokens": 16000,
   "effort": "medium"
  },
  "prompt_hash": "8e12fc0a2942bae6d0df3ae0ef3a17b554fa607febb50fab9faee9fdcecd6c45",
- "code_version": "273fddc",
+ "code_version": "b6ffa9d",
  "exchanges": [
   {
    "request": {
@@ -563,11 +563,11 @@
     "content": [
      {
       "type": "tool_use",
-      "id": "toolu_10",
+      "id": "toolu_1",
       "name": "run_query",
       "input": {
-       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY start",
-       "purpose": "Totals, with a mistake: the join repeats an order that was refunded twice"
+       "purpose": "Totals, with a mistake: the join repeats an order that was refunded twice",
+       "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY start"
       }
      }
     ],
@@ -593,11 +593,11 @@
       "content": [
        {
         "type": "tool_use",
-        "id": "toolu_10",
+        "id": "toolu_1",
         "name": "run_query",
         "input": {
-         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY start",
-         "purpose": "Totals, with a mistake: the join repeats an order that was refunded twice"
+         "purpose": "Totals, with a mistake: the join repeats an order that was refunded twice",
+         "sql": "WITH months(start, stop) AS (VALUES ('2026-08-01', '2026-09-01'), ('2026-09-01', '2026-10-01')) SELECT start, SUM(o.amount_cents) AS gross_cents, (SELECT SUM(amount_cents) FROM refunds WHERE refund_date >= start AND refund_date < stop) AS refunds_cents FROM months JOIN orders o ON o.order_date >= start AND o.order_date < stop LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY start"
         }
        }
       ]
@@ -607,7 +607,7 @@
       "content": [
        {
         "type": "tool_result",
-        "tool_use_id": "toolu_10",
+        "tool_use_id": "toolu_1",
         "content": "{\"query_id\": \"Q1\", \"status\": \"worked\", \"columns\": [\"start\", \"gross_cents\", \"refunds_cents\"], \"rows\": [[\"2026-08-01\", 13700, 1400], [\"2026-09-01\", 18700, 3700]], \"error\": null, \"attempts_left\": 5}"
        }
       ]
