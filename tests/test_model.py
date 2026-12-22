@@ -7,6 +7,7 @@ import httpx2
 import pytest
 
 from investigator import config, live_check
+from investigator.loop import ask
 from investigator.model import LiveModel, ModelUnavailable, RequestRejected, build_request
 from investigator.schemas import REPORT_SCHEMA, RUN_QUERY_TOOL, read_report
 
@@ -125,6 +126,8 @@ def test_a_good_report_has_no_problems():
         (["figures", 0, "amount_cents"], float("nan"), "report.figures[0].amount_cents isn't integer"),
         (["figures", 0, "measure"], "net", "report.figures[0].measure isn't one of gross, refunds"),
         (["figures", 0, "start"], "2026-02-30", "report.figures[0].start isn't a real date written YYYY-MM-DD"),
+        (["figures", 0, "end"], "2026-09-01", "report.figures[0].end isn't after its start"),
+        (["reading", "periods"], [], "report.reading.periods is empty"),
         (["figures", 0, "note"], "x", "report.figures[0].note is not expected"),
         (["explanation"], REPORT["explanation"] * 5, "report.explanation has more than 4 items"),
     ],
@@ -173,6 +176,14 @@ def test_each_kind_of_outage_says_what_happened(api, response, words):
     model, _ = api(response)
     with pytest.raises(ModelUnavailable, match=words):
         model.reply(build_request("rules", []))
+
+
+def test_a_stuck_call_ends_the_question_as_model_unavailable(api):
+    model, sent = api(httpx2.ReadTimeout)
+    run = ask("Why did net sales change?", model)
+    assert (run["status"], run["mode"]) == ("Model unavailable", "live")
+    assert "timed out" in run["reason"]
+    assert {request.extensions["timeout"]["read"] for request in sent} == {180}
 
 
 def test_a_rejected_request_repeats_the_exact_error(api):

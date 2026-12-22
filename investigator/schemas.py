@@ -110,6 +110,8 @@ def read_report(text):
     problems = list(_mismatches(report, REPORT_SCHEMA, "report"))
     if not problems and len(report["explanation"]) > config.EXPLANATION_ITEMS:
         problems.append(f"report.explanation has more than {config.EXPLANATION_ITEMS} items")
+    if not problems and not report["reading"]["periods"]:
+        problems.append("report.reading.periods is empty")
     return report, problems
 
 
@@ -127,6 +129,8 @@ def _mismatches(value, schema, place):
             yield f"{place}.{name} is {'not expected' if name in value else 'missing'}"
         for name in schema["properties"].keys() & value.keys():
             yield from _mismatches(value[name], schema["properties"][name], f"{place}.{name}")
+        if {"start", "end"} <= value.keys() and str(value["start"]) >= str(value["end"]):
+            yield f"{place}.end isn't after its start"
     elif isinstance(value, list):
         for number, item in enumerate(value):
             yield from _mismatches(item, schema["items"], f"{place}[{number}]")

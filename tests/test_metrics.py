@@ -5,7 +5,7 @@ import json
 import pytest
 
 from investigator.config import DATABASES, ROOT
-from investigator.metrics import figure, net
+from investigator.metrics import MEASURES, figure, net
 
 KEY = json.loads((ROOT / "expected" / "answer_key.json").read_text(encoding="utf-8"))
 AUGUST = ("2026-08-01", "2026-09-01")
@@ -31,7 +31,8 @@ def test_every_value_in_the_key_is_recalculated(dataset):
     values = list(key_values(dataset))
     assert {value[3] for value in values} == {"total", "segment", "customer", "order"}
     for measure, start, end, level, group, cents in values:
-        found = net(path, start, end, level, group) if measure == "net" else figure(path, measure, start, end, level, group)
+        gross, refunds = (figure(path, part, start, end, level, group) for part in MEASURES)
+        found = {"gross": gross, "refunds": refunds, "net": net(gross, refunds)}[measure]
         assert (found, type(found)) == (cents, int), (measure, start, level, group)
 
 
