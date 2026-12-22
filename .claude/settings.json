@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "worktree": { "baseRef": "head" },
+  "idleCompaction": false,
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git remote *)",
+      "PowerShell(git remote *)",
+      "Edit(/data/seed/**)",
+      "Edit(/tests/test_acceptance.py)",
+      "Edit(/expected/owner_totals.json)",
+      "Edit(/expected/seed_hashes.json)",
+      "Edit(/ai-workflow/build-spec.md)",
+      "Edit(/ai-workflow/owner-facts.json)",
+      "Edit(/ai-workflow/build-log.json)",
+      "Edit(/ai-workflow/autobuild/**)",
+      "Read(.env)"
+    ]
+  }
+}

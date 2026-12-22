@@ -1,0 +1,7 @@
+{
+  "domain.md": "f8e2016e50a1b3ae90ceafc8328557fdfb1ca4f5e667fea7587075b48df1e6f8",
+  "expected-seed-results.json": "f0ea3f929c01a0ca3ab6fdd8fa9d68ac93409056d90415fe3c4f39cac345481e",
+  "schema.sql": "0d23aa21c10d9168f60ba70eeec8b3042533fb083c510c2159499e05b3322742",
+  "seed.json": "95d890aad4b3fdf74429871e091113dfde56a6f49826756cbdb0592773104fdd",
+  "seed.sqlite": "0bf01327fed81b4f058197cf745dd0440cd10587f3d2c6e2bb6bfe4ba45ed596"
+}

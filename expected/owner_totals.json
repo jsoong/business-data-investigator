@@ -1,0 +1,62 @@
+{
+  "checked_by_hand": true,
+  "date": "2026-12-22",
+  "totals": {
+    "2026-07": {
+      "small": {
+        "gross": 3000,
+        "refunds": 300
+      },
+      "large": {
+        "gross": 4000,
+        "refunds": 0
+      },
+      "mid": {
+        "gross": 0,
+        "refunds": 0
+      }
+    },
+    "2026-08": {
+      "small": {
+        "gross": 7500,
+        "refunds": 1400
+      },
+      "large": {
+        "gross": 5000,
+        "refunds": 0
+      },
+      "mid": {
+        "gross": 1200,
+        "refunds": 0
+      }
+    },
+    "2026-09": {
+      "small": {
+        "gross": 7500,
+        "refunds": 3400
+      },
+      "large": {
+        "gross": 6200,
+        "refunds": 0
+      },
+      "mid": {
+        "gross": 0,
+        "refunds": 300
+      }
+    },
+    "2026-10": {
+      "small": {
+        "gross": 2000,
+        "refunds": 500
+      },
+      "large": {
+        "gross": 0,
+        "refunds": 0
+      },
+      "mid": {
+        "gross": 0,
+        "refunds": 0
+      }
+    }
+  }
+}
