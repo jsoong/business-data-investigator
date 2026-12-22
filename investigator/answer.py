@@ -42,7 +42,7 @@ def write_answer(database, report, figures, checks):
     clean = NumberFilter(database, report)
     failed = [check["name"] for check in checks if not check["passed"]]
     if failed:
-        answer.update(headline="A figure failed a check, so the explanation is held back.", failures=clean(list(_failures(figures, checks))))
+        answer.update(headline="A figure failed a check, so the explanation is held back.", failures=[{**item, "what": clean(item["what"])} for item in _failures(figures, checks)])
         return {"status": CHECK_FAILED, "reason": f"Failed: {', '.join(failed)}.", "answer": answer}
 
     compared = [recorded[0], recorded[-1]] if recorded[0]["end"] <= recorded[-1]["start"] else []
@@ -79,10 +79,11 @@ def _notes(periods):
 
 
 def _failures(figures, checks):
-    """Whatever failed, with the reported and the recalculated amount side by side."""
+    """Everything that failed, with the reported and the recalculated amount side by side."""
 
     def failure(check, item, what, reported, recalculated):
-        return {"check": check, "what": f"{what} in {period_name(item['start'], item['end'])}", "reported": reported, "recalculated": recalculated}
+        found = "no such group" if recalculated is None else money(recalculated)
+        return {"check": check, "what": f"{what} in {period_name(item['start'], item['end'])}", "reported": money(reported), "recalculated": found}
 
     for item in figures:
         what = f"{item['group'] or 'total'} {item['measure']}"
@@ -96,7 +97,7 @@ def _failures(figures, checks):
                 yield failure(check["name"], level, f"{level['measure']} added up by {level['level']}", level["added"], level["total"])
         for count in check.get("counts", []):
             if not count["match"]:
-                yield {"check": check["name"], "what": f"{count['label']} from {count['query_id']}", "reported": count["value"], "recalculated": None}
+                yield {"check": check["name"], "what": f"{count['label']} from {count['query_id']}", "reported": str(count["value"]), "recalculated": "not recalculated"}
 
 
 def _table(figures, periods, compared):

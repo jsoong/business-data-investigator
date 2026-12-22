@@ -70,7 +70,7 @@ def test_one_cent_off_fails_match_and_recalculate():
     assert run["status"] == "Check failed"
     assert verdicts(run) == {"Match": False, "Recalculate": False, "Add up": True}
     [recalculated, matched] = run["answer"]["failures"]
-    assert recalculated == {"check": "Recalculate", "what": "total refunds in September 2026", "reported": 3001, "recalculated": 3000}
+    assert recalculated == {"check": "Recalculate", "what": "total refunds in September 2026", "reported": "$30.01", "recalculated": "$30.00"}
     assert matched["what"] == "total refunds from Q1 in September 2026"
 
 
@@ -232,7 +232,7 @@ def test_a_count_is_traced_and_labelled_and_a_wrong_one_fails(value, passes):
     if passes:
         assert run["answer"]["counts"][0]["note"] == "traced, not recalculated"
     else:
-        assert run["answer"]["failures"] == [{"check": "Counts and rates", "what": "Refunds in September from Q2", "reported": 3, "recalculated": None}]
+        assert run["answer"]["failures"] == [{"check": "Counts and rates", "what": "Refunds in September from Q2", "reported": "3", "recalculated": "not recalculated"}]
 
 
 # Numbers in sentences (C7)
