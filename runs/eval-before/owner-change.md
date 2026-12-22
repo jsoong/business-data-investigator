@@ -1,0 +1,1 @@
+8 of the 15 answers failed, all because the explanation had more than four items. The app enforces that limit, but the prompt never mentions it. Change: tell the model in prompts/system.md to give at most four explanation items. Keep the limit in the code as it is. Ask all five questions again so I can compare before and after.
